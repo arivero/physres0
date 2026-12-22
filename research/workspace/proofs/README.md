@@ -80,3 +80,7 @@ cd research/workspace/proofs
   as a unique `d`th-power family (`v^{-d/2}` structure in sqrt form).
 - `Claim1lean/VanVleckPrefactorBridge.lean`:
   determinant-prefactor (`|det|^{-1/2}`) product identities induced by Schur-complement block elimination.
+- `Claim1lean/GaussianSignaturePhase.lean`:
+  signature additivity and amplitude composition under Schur elimination, regulator bounds for the
+  indefinite Gaussian, joint limit through the commuting-limit wrapper (checked with Lean 4.35.0,
+  not yet with the pinned 4.27.0).

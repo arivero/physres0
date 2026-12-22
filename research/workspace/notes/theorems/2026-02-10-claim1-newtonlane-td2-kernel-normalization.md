@@ -120,3 +120,6 @@ High confidence for the Euclidean Gaussian `t^{-d/2}` exponent forcing mechanism
 4. Python: `python3.12`
 5. Lean: `/Users/arivero/.elan/bin/lean` via `lake` in `research/workspace/proofs`
 
+## Addition, 2026-12-22 (UTC): the oscillatory quadratic case
+
+The statements above remain Euclidean. The real-time quadratic case is now treated in [the indefinite Gaussian note](2026-12-22-claim1-indefinite-gaussian-signature-phase.md) (issue [#5](https://github.com/arivero/physres0/issues/5), unreviewed). With the Abel regulator $\rho\downarrow0$, the amplitude of a real symmetric invertible Hessian $H$ carries the phase $e^{i\pi\thinspace\mathrm{sig}H/4}$ next to $\lvert\det H\rvert^{-1/2}$, block elimination composes both, and normalized source functionals have a regulator error bounded by $\rho\lVert H^{-1}j\rVert^2/2\hbar$. Interacting actions and singular intermediate Hessians are outside that note.

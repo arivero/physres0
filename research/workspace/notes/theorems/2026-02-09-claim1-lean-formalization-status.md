@@ -126,6 +126,18 @@ Next Lean target: move from algebraic prefactor factorization/rigidity to a kern
    hypotheses/outputs),
 3. isolate the minimum hypotheses needed for an oscillatory `i0`-compatible prefactor statement.
 
+## Addition, 2026-12-22 (UTC): signature phase and regulator bounds
+
+`Claim1lean/GaussianSignaturePhase.lean` (issue [#5](https://github.com/arivero/physres0/issues/5), [note](2026-12-22-claim1-indefinite-gaussian-signature-phase.md)) adds:
+
+- additivity of the signature under Schur elimination and composition of the closed-form amplitude, including determinant, phase and source (`fresnelAmp_schur`),
+- the dimension-free regulator bound for normalized sources in diagonal form (`gaussW_sub_le`) and the companion amplitude bound (`gaussRatio_sub_one_le`),
+- the joint volume and regulator limit through `commuting_limit_of_exhaustion_and_regularization_envelopes` (`gaussW_joint_limit`).
+
+It was checked with Lean 4.35.0 and Mathlib v4.35.0, and has not been built with the pinned 4.27.0.
+
+For the queued target: items 1 and 2 are covered at the level of closed forms, and item 3 is answered for quadratic actions by the positive regulator $\rho$. The Gaussian kernel integral itself is still to be formalized.
+
 ## Validation Priority (Locked)
 
 For new Claim 1 theorem upgrades:
@@ -155,4 +167,5 @@ cd research/workspace/proofs
 /Users/arivero/.elan/bin/lake build Claim1lean.GaussianSemigroupNormalization
 /Users/arivero/.elan/bin/lake build Claim1lean.GaussianSemigroupScalingRigidity
 /Users/arivero/.elan/bin/lake build Claim1lean.VanVleckPrefactorBridge
+/Users/arivero/.elan/bin/lake build Claim1lean.GaussianSignaturePhase
 ```
