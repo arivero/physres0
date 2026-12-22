@@ -1,4 +1,6 @@
 """
+Superseded by radial_solver.py and matched_binding.py (issue #6). The trial function gives an upper bound on the energy at fixed coupling; matching its energy to a target overestimates the coupling, and the radius it returns is not the radius of the ground state at that binding energy.
+
 Improved variational calculation with multi-parameter trial wavefunctions.
 
 Strategy: Fix lambda from the reliable hydrogen (1-param) calculation,
@@ -20,7 +22,7 @@ from scipy.integrate import quad
 from scipy.optimize import minimize, minimize_scalar, brentq
 
 # Compatibility: numpy < 2.0 uses trapz, >= 2.0 uses trapezoid
-_trapz = getattr(np, 'trapezoid', np.trapz)
+_trapz = getattr(np, 'trapezoid', None) or np.trapz
 
 # ── Parameters ────────────────────────────────────────────────────────
 m_f = 1.0

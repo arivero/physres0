@@ -1,4 +1,6 @@
 """
+Superseded by radial_solver.py and matched_binding.py (issue #6). The trial function gives an upper bound on the energy at fixed coupling; matching its energy to a target overestimates the coupling, and the radius it returns is not the radius of the ground state at that binding energy.
+
 Is a fermionic composite a point?  (at current experimental limits)
 
 Model: two scalar bosons bound by fermionic exchange (one-loop).
@@ -16,7 +18,7 @@ See: fermion/2026-02-13-fermionic-composite-form-factor-suppression.md
 
 import numpy as np
 # Compatibility: numpy < 2.0 uses trapz, >= 2.0 uses trapezoid
-_trapz = getattr(np, 'trapezoid', np.trapz)
+_trapz = getattr(np, 'trapezoid', None) or np.trapz
 from scipy.integrate import quad
 from scipy.optimize import minimize_scalar, brentq
 

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+Superseded (February 2026 version of the paper): see matched_binding.py for the exact
+couplings, counts and onsets.  Kept as a record.
+
 Regge trajectory analysis for fermion-exchange vs boson-exchange composites.
 
 Uses the actual spectral-integral potentials (not simplified tails)
@@ -11,7 +14,7 @@ from scipy.optimize import minimize_scalar, brentq
 from scipy.integrate import quad
 
 # Compatibility
-_trapz = getattr(np, 'trapezoid', np.trapz)
+_trapz = getattr(np, 'trapezoid', None) or np.trapz
 
 # ======================================================================
 # Spectral functions (from fermionic_composite_form_factor_check.py)

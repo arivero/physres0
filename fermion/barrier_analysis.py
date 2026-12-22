@@ -2,7 +2,7 @@
 Barrier analysis: parity-forced centrifugal barrier in fermionic exchange.
 
 Addresses three key questions:
-1. What is the 2.9 GeV threshold? (minimum mediator mass for "pointlike")
+1. What mediator mass puts the composite at the muon size limit?
 2. What is the parity-forced barrier?
 3. Can something be trapped inside the barrier (alpha-decay analogy)?
 
@@ -15,7 +15,7 @@ The parity-forced centrifugal barrier arises because:
 This is analogous to the nuclear barrier in alpha decay:
   - Alpha particle inside nucleus: trapped by Coulomb + centrifugal barrier
   - Decays by quantum tunneling => exponentially long lifetime
-  - Here: spectral function suppressed by the barrier => compact bound state
+  - Here: spectral function suppressed near threshold
 
 The key insight: the barrier doesn't just suppress threshold production --
 it creates an effective potential barrier in the radial channel that
@@ -26,13 +26,13 @@ See: fermion/paper.tex
 
 import numpy as np
 from scipy.integrate import quad
-from scipy.optimize import minimize_scalar, brentq
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import json
+from pathlib import Path
 
-# Compatibility
-_trapz = getattr(np, 'trapezoid', np.trapz)
+import radial_solver as rs
 
 # ── Parameters ────────────────────────────────────────────────────────
 m_f = 1.0
@@ -41,38 +41,34 @@ M_red = 1.0
 hbar_c = 197.3269804  # MeV fm
 
 # ══════════════════════════════════════════════════════════════════════
-# PART 1: The 2.9 GeV threshold explained
+# PART 1: Minimum mediator mass
 # ══════════════════════════════════════════════════════════════════════
 
+reference = json.loads((Path(__file__).with_name("results")
+                        / "matched-binding.json").read_text())["reference"]
+R_yuk = reference["yukawa"]["R"]
+R_fer = reference["fermion"]["R"]
+r_limit = 2.4e-4                          # fm, muon charge radius (L3, hep-ex/0005028)
+m_f_ref = R_yuk * hbar_c / 0.659          # MeV, pion calibration
+r_fer_phys = R_fer * hbar_c / m_f_ref     # fm
+kappa_ref = np.sqrt(2 * 0.05)
+R_any = (1 / (np.sqrt(2) * kappa_ref),    # smallest radius at E = -0.05, and the one for a boson of mass 2 m_f
+         rs.ground_state(lambda r: rs.yukawa(r, 2.0), -0.05, 8.0).radius)
+m_f_min = [R * hbar_c / r_limit for R in R_any]   # MeV, for any spectral cutoff
+
 print("=" * 70)
-print("PART 1: The 2.9 GeV threshold")
+print("PART 1: Minimum mediator mass at E = -0.05")
 print("=" * 70)
-print("""
-The 2.9 GeV is NOT a physical threshold in the spectrum.
-It is the minimum mediator mass m_f such that the fermionic
-composite is undetectable by current experiments.
+print(f"""
+The minimum mediator mass is the m_f at which the fermion-loop radius
+equals the limit on the muon charge radius.
 
-Chain of logic:
-  1. Calibrate: Yukawa composite with m_f has R_yuk = sqrt(3)/alpha_yuk
-  2. Fermion composite with same m_f has R_fer = sqrt(3)/alpha_fer
-  3. Physical size: r_phys = R_nat * (hbar_c / m_f_phys)
-  4. Experimental limit: r < hbar_c / Lambda (Lambda > 8 TeV for muon)
-  5. => m_f > m_f_min where r_fer(m_f_min) = hbar_c / Lambda
-
-At pion calibration (m_f ~ 623 MeV):
-  - r_fer ~ 0.114 fm  (ABOVE muon limit of 0.025 fm)
-  - Would be detectable!
-
-At m_f ~ 2.9 GeV:
-  - r_fer ~ 0.025 fm  (AT the muon limit)
-  - Just barely undetectable
-
-Above 2.9 GeV:
-  - r_fer < 0.025 fm  (undetectable)
-  - At 100 GeV: r ~ 7e-4 fm (800x below limit)
+  Pion calibration mass:     m_f = {m_f_ref:.0f} MeV
+  Fermion radius there:      r_fer = {r_fer_phys:.3f} fm
+  Experimental limit:        r < {r_limit:.3e} fm
+  Minimum mediator mass:     {m_f_min[0]/1e6:.2f} to {m_f_min[1]/1e6:.2f} TeV (M = m_f, any cutoff)
 """)
 
-# Recompute for reference
 def rho_fermion(s):
     if s <= threshold: return 0.0
     delta = s - threshold
@@ -82,64 +78,17 @@ def rho_scalar(s):
     if s <= threshold: return 0.0
     return np.sqrt((s - threshold) / s) / (16 * np.pi)
 
-def V_spectral(r, rho_func, s_max=200.0):
-    def integrand(s):
-        return rho_func(s) * np.exp(-np.sqrt(s) * r)
-    result, _ = quad(integrand, threshold + 1e-10, s_max,
-                     limit=200, epsrel=1e-10)
-    return -result / (4 * np.pi * r * 2 * np.pi)
-
 N_pot = 400
 r_grid = np.linspace(0.01, 20.0, N_pot)
-dr = r_grid[1] - r_grid[0]
+S_MAX = 200.0
 
 print("Computing potentials...")
-V_yuk = -np.exp(-m_f * r_grid) / (4 * np.pi * r_grid)
-V_fer = np.array([V_spectral(r, rho_fermion) for r in r_grid])
-V_scl = np.array([V_spectral(r, rho_scalar) for r in r_grid])
+V_yuk = -rs.yukawa(r_grid)
+V_fer = -rs.loop(r_grid, rs.rho_fermion, S_MAX)
+V_scl = -rs.loop(r_grid, rs.rho_scalar, S_MAX)
 print("  done.")
 
-def V_expectation(alpha, V_arr):
-    w = r_grid**2 * np.exp(-2 * alpha * r_grid)
-    w_sum = _trapz(w, r_grid)
-    if w_sum < 1e-300: return 0.0
-    return _trapz(w * V_arr, r_grid) / w_sum
-
-def var_energy(alpha, V_arr, lam):
-    return alpha**2 / (2 * M_red) + lam * V_expectation(alpha, V_arr)
-
-def opt_alpha_energy(V_arr, lam):
-    res = minimize_scalar(lambda a: var_energy(a, V_arr, lam),
-                          bounds=(0.05, 200.0), method='bounded',
-                          options={'xatol': 1e-10})
-    return res.x, res.fun
-
-def find_lambda(V_arr, E_target):
-    def residual(log_lam):
-        _, E = opt_alpha_energy(V_arr, np.exp(log_lam))
-        return E - E_target
-    ll_lo, ll_hi = np.log(0.01), np.log(1e14)
-    r_lo, r_hi = residual(ll_lo), residual(ll_hi)
-    if r_lo * r_hi > 0: return None
-    return np.exp(brentq(residual, ll_lo, ll_hi, xtol=1e-8))
-
 E_ref = -0.05
-lam_yuk = find_lambda(V_yuk, E_ref)
-lam_fer = find_lambda(V_fer, E_ref)
-alpha_yuk, _ = opt_alpha_energy(V_yuk, lam_yuk)
-alpha_fer, _ = opt_alpha_energy(V_fer, lam_fer)
-R_yuk = np.sqrt(3.0) / alpha_yuk
-R_fer = np.sqrt(3.0) / alpha_fer
-
-m_f_ref = R_yuk * hbar_c / 0.659  # pion calibration
-r_fer_phys = R_fer * hbar_c / m_f_ref
-r_limit = hbar_c / 8000.0
-m_f_min = m_f_ref * np.sqrt(r_fer_phys**2 / r_limit**2)
-
-print(f"\n  Calibration mediator mass: m_f = {m_f_ref:.0f} MeV")
-print(f"  Fermion composite radius: r_fer = {r_fer_phys:.4f} fm")
-print(f"  Experimental limit: r < {r_limit:.4f} fm")
-print(f"  Minimum mediator mass: m_f > {m_f_min:.0f} MeV ({m_f_min/1000:.2f} GeV)")
 
 # ══════════════════════════════════════════════════════════════════════
 # PART 2: The parity-forced barrier — what it is physically
@@ -158,8 +107,8 @@ Consider the t-channel loop: a virtual particle of mass sqrt(s)
 Quantum numbers of the pair (scalar Yukawa coupling):
   - Spin: S=0 (scalar coupling selects 1S0 or 3P0 states)
   - For 0++ channel: need L=1 (P-wave)
-  - P = (-1)^{L+1} = (-1)^2 = +1 ✓
-  - C = (-1)^{L+S} = (-1)^1 = -1 ... wait, for scalar: C = +1
+  - Parity: P = (-1)^{L+1} = (-1)^2 = +1
+  - C = (-1)^{L+S} = +1 for L = S = 1
 
 Actually, more precisely:
   - Scalar coupling (g * phi * psi_bar psi):
@@ -196,7 +145,7 @@ for i, delta in enumerate([0.001, 0.01, 0.1, 1.0]):
 print("""
 The ratio rho_F/rho_S -> 0 as delta -> 0.
 The extra factor of delta near threshold is the centrifugal barrier.
-It suppresses contributions from the heaviest virtual pairs (near threshold).
+It suppresses the lightest virtual pairs, those just above threshold.
 """)
 
 # ══════════════════════════════════════════════════════════════════════
@@ -207,7 +156,7 @@ print(f"{'='*70}")
 print("PART 3: Alpha-decay analogy — resonances behind the barrier")
 print("=" * 70)
 print("""
-BRILLIANT ANALOGY! In nuclear alpha decay:
+In nuclear alpha decay:
 
   - The alpha particle is quasi-bound inside the nucleus
   - A potential barrier (Coulomb + centrifugal) prevents escape
@@ -237,7 +186,7 @@ Physical consequences:
      trapped behind the L=1 barrier. These would appear as:
      - Sharp peaks in rho(s) at specific s > 4*m_f^2
      - In the potential: additional short-range attraction
-     - => Even MORE compact bound states
+     - => A radius still bounded below by 1/(sqrt(2) kappa)
 
   3. COMPARISON TO CHARMONIUM:
      - J/psi is below DD_bar threshold: truly bound
@@ -277,16 +226,15 @@ print(f"    M_res^2 = {M_res**2:.2f},  threshold = {threshold:.2f}")
 print(f"    Width = {Gamma_res:.2f},  strength = {strength}")
 
 # Compute modified potential
-def V_with_resonance(r, s_max=200.0):
-    def integrand(s):
-        return rho_fermion_with_resonance(s, M_res, Gamma_res, strength) * \
-               np.exp(-np.sqrt(s) * r)
-    result, _ = quad(integrand, threshold + 1e-10, s_max,
-                     limit=200, epsrel=1e-10)
-    return -result / (4 * np.pi * r * 2 * np.pi)
+def rho_res(s):
+    BW = strength * (s - threshold)**1.5 / ((s - M_res**2)**2 + (M_res * Gamma_res)**2)
+    return rs.rho_fermion(s) + BW
+
+def V_with_resonance(r):
+    return rs.loop(r, rho_res, S_MAX)
 
 print("  Computing resonance-modified potential...")
-V_res = np.array([V_with_resonance(r) for r in r_grid])
+V_res = -V_with_resonance(r_grid)
 print("  done.")
 
 # Compare potentials
@@ -299,18 +247,14 @@ for r_val in [0.1, 0.5, 1.0, 2.0, 5.0]:
     ratio = v2 / v1 if abs(v1) > 1e-20 else 0
     print(f"  {r_grid[idx]:>5.2f}  {v1:>14.4e}  {v2:>14.4e}  {ratio:>8.3f}")
 
-# Bound state with resonance
-lam_res = find_lambda(V_res, E_ref)
-if lam_res is not None:
-    alpha_res, E_res = opt_alpha_energy(V_res, lam_res)
-    R_res = np.sqrt(3.0) / alpha_res
-    print(f"\n  Bound state with resonance:")
-    print(f"    lambda = {lam_res:.2e}, alpha = {alpha_res:.4f}, "
-          f"R_rms = {R_res:.4f}")
-    print(f"    Without resonance: R_rms = {R_fer:.4f}")
-    print(f"    With resonance is {R_fer/R_res:.2f}x more compact")
-else:
-    print("\n  No binding found with resonance potential")
+# Bound state with resonance, at the same binding energy
+state_res = rs.ground_state(V_with_resonance, E_ref, np.sqrt(S_MAX))
+R_res = state_res.radius
+R_min = 1 / (np.sqrt(2) * np.sqrt(-2 * E_ref))
+print(f"\n  Bound state with resonance:")
+print(f"    g = {state_res.g:.4f}, R_rms = {R_res:.4f}")
+print(f"    Without resonance: R_rms = {R_fer:.4f}")
+print(f"    Ratio with/without: {R_res/R_fer:.4f}  (smallest allowed radius {R_min:.4f})")
 
 # ══════════════════════════════════════════════════════════════════════
 # PART 4: Effective barrier height and tunneling probability
@@ -364,7 +308,7 @@ for dc in delta_cuts:
 print("""
 The barrier suppresses near-threshold contributions relative to scalar.
 At delta=0.1 (just above threshold), the fermion spectral function
-is ~100x smaller than the scalar one. This is the barrier in action.
+is 15x smaller than the scalar one (rho_F/rho_S = 2 delta/3).
 
 The far-from-threshold region is less suppressed because high-energy
 pairs don't feel the centrifugal barrier as much.
@@ -444,8 +388,8 @@ p_vals = np.linspace(0.01, 2.0, 100)
 # V_eff(r) = V(r) + L(L+1)/(2*mu*r^2)
 # Let's show this for a simple Yukawa
 V_yuk_fine = -np.exp(-m_f * r_fine) / (4 * np.pi * r_fine)
-V_centrifugal_L1 = 1.0 / (2 * M_red * r_fine**2)  # L=1
-V_centrifugal_L2 = 3.0 / (2 * M_red * r_fine**2)  # L=2
+V_centrifugal_L1 = 2.0 / (2 * M_red * r_fine**2)  # L(L+1) = 2
+V_centrifugal_L2 = 6.0 / (2 * M_red * r_fine**2)  # L(L+1) = 6
 
 lam_plot = 15.0  # coupling that gives binding
 V_eff_L0 = lam_plot * V_yuk_fine
@@ -463,19 +407,6 @@ ax.set_xlim(0, 5)
 ax.set_ylim(-1, 3)
 ax.legend(fontsize=9)
 ax.grid(True, alpha=0.3)
-
-# Show trapped state schematically
-# Find barrier top for L=1
-from scipy.optimize import minimize_scalar as ms
-res = ms(lambda r: -(lam_plot * (-np.exp(-m_f*r)/(4*np.pi*r)) +
-         1.0/(2*M_red*r**2)), bounds=(0.1, 3.0), method='bounded')
-r_barrier = res.x
-V_barrier = lam_plot * (-np.exp(-m_f*r_barrier)/(4*np.pi*r_barrier)) + \
-            1.0/(2*M_red*r_barrier**2)
-ax.annotate('barrier top', xy=(r_barrier, V_barrier),
-            xytext=(r_barrier+1, V_barrier+0.5),
-            arrowprops=dict(arrowstyle='->', color='red'),
-            fontsize=9, color='red')
 
 # Panel 2: Spectral functions with barrier effect
 ax = axes[0, 1]
@@ -514,9 +445,9 @@ ax.semilogy(r_grid[idx], np.abs(V_res[idx]), 'r:', lw=2, alpha=0.7,
 
 ax.set_xlabel('r (units of 1/m_f)')
 ax.set_ylabel('|V(r)| (unit coupling)')
-ax.set_title('Potentials: barrier makes fermion loop shorter-ranged')
+ax.set_title('Potentials at unit coupling')
 ax.set_xlim(0, 8)
-ax.set_ylim(1e-10, 1)
+ax.set_ylim(1e-10, 1e2)
 ax.legend(fontsize=9)
 ax.grid(True, alpha=0.3)
 
@@ -529,16 +460,18 @@ V_well[r_schematic < 0.8] = -3.0
 V_barrier_plot = 2.0 / r_schematic**2 - 1.5 * np.exp(-r_schematic)
 V_total = np.where(r_schematic < 0.8, -3.0, V_barrier_plot)
 
+E_level = 0.6                             # between the continuum threshold and the barrier top
+under = (r_schematic >= 0.8) & (V_total >= E_level)
+r_out = r_schematic[under][-1]            # outer turning point
 ax.plot(r_schematic, V_total, 'k-', lw=2)
-ax.fill_between(r_schematic[(r_schematic > 0.8) & (r_schematic < 2.5)],
-                -0.5,
-                V_total[(r_schematic > 0.8) & (r_schematic < 2.5)],
-                alpha=0.3, color='red', label='Barrier region')
-ax.axhline(-0.5, color='blue', ls='--', lw=1, label='Quasi-bound energy')
-ax.annotate('tunneling', xy=(1.8, -0.1), fontsize=10, color='red',
-            ha='center')
-ax.annotate('$\\rightarrow$', xy=(2.5, -0.5), fontsize=16, color='blue',
-            ha='center')
+ax.fill_between(r_schematic[under], E_level, V_total[under], alpha=0.3, color='red',
+                label='Barrier region')
+ax.plot([0.3, 0.8], [E_level, E_level], color='blue', lw=2, label='Quasi-bound level')
+ax.plot([0.8, r_out], [E_level, E_level], color='blue', lw=1, ls='--')
+ax.axhline(0, color='k', ls=':', lw=0.8)
+ax.annotate('', xy=(r_out + 1.2, E_level), xytext=(r_out, E_level),
+            arrowprops=dict(arrowstyle='->', color='blue', lw=1.5))
+ax.text(r_out + 0.15, E_level + 0.15, 'tunneling', fontsize=10, color='blue')
 ax.set_xlabel('r')
 ax.set_ylabel('V_eff(r)')
 ax.set_title('Alpha-decay analogy: tunneling through L=1 barrier')
@@ -562,43 +495,32 @@ print(f"\n{'='*70}")
 print("SUMMARY")
 print("=" * 70)
 print(f"""
-1. THE 2.9 GeV THRESHOLD:
-   Not a physical threshold but the minimum mediator mass m_f such that
-   the fermionic composite (two bosons + fermion exchange) would be
-   undetectable by current experiments (Lambda > 8 TeV for muon).
-   Below 2.9 GeV: detectable. Above: looks like a point particle.
+1. MINIMUM MEDIATOR MASS:
+   At E = -0.05 and M = m_f the fermion-loop radius equals the muon radius limit
+   between m_f = {m_f_min[0]/1e6:.2f} and {m_f_min[1]/1e6:.2f} TeV, for any cutoff.
 
 2. THE PARITY-FORCED BARRIER:
-   Scalar Yukawa coupling forces the ff_bar pair into L=1 (P-wave).
-   This creates a centrifugal barrier: rho(s) ~ delta^{{3/2}} instead of
-   delta^{{1/2}}. The extra delta factor suppresses near-threshold
-   contributions, making the composite 6x smaller (at least).
+   Scalar Yukawa coupling forces the ff_bar pair into L=1 (P-wave),
+   so rho(s) ~ delta^{{3/2}} instead of delta^{{1/2}}.  At the same binding
+   energy the radius is {R_fer/R_yuk:.3f} times the Yukawa one.
 
 3. TRAPPING BEHIND THE BARRIER (alpha-decay analogy):
-   YES! If the ff_bar interaction is attractive enough, there can be
-   quasi-bound resonances trapped behind the L=1 barrier. These would:
-   - Be narrow (barrier suppresses decay width)
-   - Enhance the spectral function at specific energies
-   - Make the composite even MORE compact
-   - Analogous to charmonium J/psi, psi(3770) above DD_bar threshold
+   An attractive ff_bar interaction can produce quasi-bound resonances.
+   The barrier here is centrifugal only (power-law suppression).
 
-   Key difference: our barrier is centrifugal only (power-law suppression),
-   not Coulomb+centrifugal (exponential suppression in alpha decay).
-   But with Sommerfeld corrections, exponential enhancement/suppression
-   becomes possible.
-
-4. IMPLICATIONS:
-   - The 6x suppression from one-loop is a MINIMUM
-   - Resonances and Sommerfeld effects could enhance it further
-   - This makes fermionic composites even harder to detect
-   - The mechanism is universal (independent of constituent spin)
+4. SIZE:
+   The radius is set by the binding energy, with the lower bound
+   1/(sqrt(2) kappa) = {R_min:.4f}.  The hypothetical resonance changes it
+   by a factor {R_res/R_fer:.4f}.
 """)
 
 # Checks
 checks = {
-    "m_f_min_reasonable": 1.0 < m_f_min/1000 < 10.0,  # 1-10 GeV
+    "m_f_min_1.84_to_2.12_TeV": abs(m_f_min[0]/1e6 - 1.838) < 0.005 and abs(m_f_min[1]/1e6 - 2.124) < 0.005,
     "barrier_suppression": rho_fermion(threshold + 0.01) < 0.1 * rho_scalar(threshold + 0.01),
     "resonance_enhances": abs(V_res[10]) > abs(V_fer[10]),
+    "resonance_radius_above_minimum": R_res > R_min,
+    "resonance_radius_within_10_percent": abs(R_res/R_fer - 1) < 0.1,
 }
 
 print("Checks:")
@@ -608,3 +530,5 @@ for name, val in checks.items():
 all_pass = all(checks.values())
 print(f"\nall_checks_pass = {all_pass}")
 print("=" * 70)
+if not all_pass:
+    raise SystemExit(1)

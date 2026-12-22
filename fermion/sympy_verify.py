@@ -71,13 +71,15 @@ checks["scalar_closed_form"] = diff == 0
 # ══════════════════════════════════════════════════════════════════════
 
 print("\n[2] Feynman parameter integral (pseudoscalar coupling)")
-print("    Integrand: m^2 + x(1-x)*s  [note: + sign from gamma5 trace]")
+print("    Integrand: 3x(1-x)*s - m^2")
 
-# For pseudoscalar: Tr[gamma5(k+m)gamma5(k+q+m)] = -4[k.(k+q) - m^2]
-# After Feynman param: factor is [m^2 + x(1-x)s] (sign flip from Dirac trace)
-# This does NOT vanish at threshold (where x(1-x)s = m^2 at x=1/2)
+# Tr[gamma5(k+m)gamma5(k+q+m)] = 4[m^2 - k.(k+q)].  With k = l - xq the numerator is
+# m^2 - l^2 + x(1-x)s, and in the absorptive part l^2 -> 2*Delta, Delta = m^2 - x(1-x)s:
+#   m^2 + x(1-x)s - 2*Delta = 3x(1-x)s - m^2.
+# The scalar trace 4[m^2 + k.(k+q)] gives m^2 - x(1-x)s + 2*Delta = 3*Delta, case [1].
+# At threshold (x = 1/2, s = 4m^2) the pseudoscalar integrand is 2m^2, so it does not vanish.
 
-integrand_ps = m**2 + x * (1 - x) * s
+integrand_ps = 3 * x * (1 - x) * s - m**2
 I_ps = sp.integrate(integrand_ps, (x, x_minus, x_plus))
 I_ps = sp.simplify(I_ps)
 print(f"    Integral = {I_ps}")
@@ -97,11 +99,10 @@ checks["pseudoscalar_beta1"] = coeff_beta1 != 0
 checks["pseudoscalar_no_beta0"] = coeff_beta0 == 0
 # Leading term ~ beta (not beta^3) → spectral function ~ beta ~ delta^{1/2}
 
-# Verify: integral = beta*(2s+16m^2)/12 = beta*(s+8m^2)/6
-# From the trace: numerator is [m^2 + x(1-x)s], integrated over (x_-,x_+)
-target_ps = beta * (4*m**2/(1-beta**2) + 8*m**2) / 6
+# On the cut the integral is s*beta/2
+target_ps = beta * (4*m**2/(1-beta**2)) / 2
 diff_ps = sp.simplify(I_ps_sub - target_ps)
-print(f"    I - beta*(s+8m^2)/6 = {diff_ps}")
+print(f"    I - s*beta/2 = {diff_ps}")
 checks["pseudoscalar_closed_form"] = diff_ps == 0
 
 # ══════════════════════════════════════════════════════════════════════
@@ -228,6 +229,45 @@ target_V = -a**3 / (sp.pi * (2*a + mu)**2)
 diff_V = sp.simplify(V_exp - target_V)
 print(f"    Matches -a^3/(pi*(2a+mu)^2): {diff_V == 0}")
 checks["yukawa_expectation"] = diff_V == 0
+
+# ══════════════════════════════════════════════════════════════════════
+# 8. Zero-range state u = exp(-k*r)
+# ══════════════════════════════════════════════════════════════════════
+
+print("\n[8] Zero-range state u = exp(-k*r)")
+k = sp.Symbol('k', positive=True)
+moments = [sp.simplify(sp.integrate(r**n * 2*k*sp.exp(-2*k*r), (r, 0, sp.oo))
+                       - sp.factorial(n)/(2*k)**n) for n in range(1, 5)]
+print(f"    <r^n> - n!/(2k)^n, n = 1..4: {moments}")
+checks["zero_range_moments"] = all(m == 0 for m in moments)
+# d/dq of q*F1/(2k) is the cosine transform, which fixes F1 = (2k/q) atan(q/2k)
+cosine = sp.integrate(sp.cos(q*r) * sp.exp(-2*k*r), (r, 0, sp.oo))
+gap = sp.simplify(cosine - sp.diff(sp.atan(q/(2*k)), q))
+print(f"    d/dq[q F1/(2k)] - d/dq atan(q/2k) = {gap}")
+checks["zero_range_form_factor"] = gap == 0
+
+# ══════════════════════════════════════════════════════════════════════
+# 9. Thomas-Reiche-Kuhn sum rule from the double commutator
+# ══════════════════════════════════════════════════════════════════════
+
+print("\n[9] (1/2)[z,[H,z]] = 1/(2M) for H = p^2/(2M) + V")
+z, M = sp.Symbol('z', real=True), sp.Symbol('M', positive=True)
+f, V = sp.Function('f')(z), sp.Function('V')(z)
+H = lambda g: -sp.diff(g, z, 2)/(2*M) + V*g
+inner = lambda g: H(z*g) - z*H(g)
+double = sp.simplify((z*inner(f) - inner(z*f))/2/f)
+print(f"    (1/2)[z,[H,z]] f / f = {double}")
+checks["sum_rule"] = sp.simplify(double - 1/(2*M)) == 0
+
+# ══════════════════════════════════════════════════════════════════════
+# 10. Bargmann integral of the Yukawa potential
+# ══════════════════════════════════════════════════════════════════════
+
+print("\n[10] I = 2 int r |V| dr for V = -lam exp(-m r)/(4 pi r), M = 1")
+lam = sp.Symbol('lam', positive=True)
+I_yuk = sp.integrate(2*r*lam*sp.exp(-m*r)/(4*sp.pi*r), (r, 0, sp.oo))
+print(f"    I = {I_yuk}")
+checks["yukawa_bargmann_integral"] = sp.simplify(I_yuk - lam/(2*sp.pi*m)) == 0
 
 # ══════════════════════════════════════════════════════════════════════
 # SUMMARY

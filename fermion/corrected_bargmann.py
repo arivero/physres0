@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """
+Superseded (February 2026 version of the paper): see matched_binding.py for the exact
+couplings, counts and onsets.  Kept as a record.
+
 Corrected Bargmann integral table using Prüfer-based eigenvalue solver.
 
 FAST approach: for a given target binding energy E_target, find the
 coupling λ such that E_target is exactly the ground state energy.
 This is equivalent to finding λ where θ(∞; E_target)/π = 1.0.
 Only ~15 Prüfer integrations per table entry (bisection on λ).
+
+Bargmann's inequality N_L <= I/(2L+1) is a necessary condition for binding.
+The column "L ok" is the largest L not excluded by it; the onset of excited
+states is computed in matched_binding.py.
 """
 import sys
 import numpy as np
@@ -13,7 +20,7 @@ from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 from scipy.interpolate import interp1d
 
-_trapz = getattr(np, 'trapezoid', np.trapz)
+_trapz = getattr(np, 'trapezoid', None) or np.trapz
 
 # ======================================================================
 # Potentials
@@ -59,12 +66,7 @@ print(f"\nUnit Bargmann integrals:")
 print(f"  Yukawa:  {I_yuk_unit:.8f}  (analytic: {1/(4*np.pi):.8f})")
 print(f"  Fermion: {I_fer_unit:.8f}")
 
-# Jost function criterion for L=1: int r^3 |V| dr < 1
-J_yuk_unit = _trapz(r_grid**3 * np.abs(V_yuk_grid), r_grid)
-J_fer_unit = _trapz(r_grid**3 * np.abs(V_fer_grid), r_grid)
-print(f"\nUnit Jost integrals (L=1 criterion: J < 1):")
-print(f"  Yukawa:  {J_yuk_unit:.8f}")
-print(f"  Fermion: {J_fer_unit:.8f}")
+# int r^3 |V| dr has the dimension of a length squared, so it gives no binding criterion.
 
 # ======================================================================
 # Prüfer phase at given energy
@@ -227,7 +229,7 @@ print("=" * 70)
 E_targets = [-0.01, -0.05, -0.50, -2.0, -5.0, -10.0, -20.0]
 
 print(f"\n  {'E_0':>8}  {'lam_Y':>9}  {'lam_F':>9}  {'I_Y':>7}  {'I_F':>7}  "
-      f"{'I_F/I_Y':>7}  {'Lm_Y':>5}  {'Lm_F':>5}")
+      f"{'I_F/I_Y':>7}  {'L ok Y':>6}  {'L ok F':>6}")
 
 results = []
 for E_target in E_targets:
@@ -251,18 +253,13 @@ for E_target in E_targets:
     Lm_Y = max(0, int(np.floor((I_Y - 1) / 2)))
     Lm_F = max(0, int(np.floor((I_F - 1) / 2)))
 
-    # Jost function criterion for L=1
-    J_Y = lam_Y * J_yuk_unit
-    J_F = lam_F * J_fer_unit
-
     results.append({
         'E': E_target, 'lam_Y': lam_Y, 'lam_F': lam_F,
         'I_Y': I_Y, 'I_F': I_F, 'Lm_Y': Lm_Y, 'Lm_F': Lm_F,
-        'J_Y': J_Y, 'J_F': J_F,
     })
 
     print(f"{lam_Y:>9.4f}  {lam_F:>9.4f}  {I_Y:>7.3f}  {I_F:>7.3f}  "
-          f"{I_F/I_Y:>7.4f}  {Lm_Y:>5}  {Lm_F:>5}")
+          f"{I_F/I_Y:>7.4f}  {Lm_Y:>6}  {Lm_F:>6}")
 
 # ======================================================================
 # Summary
@@ -280,17 +277,10 @@ if results:
     for res in results:
         flag = "  ** I_F > 3 **" if res['I_F'] >= 3.0 else ""
         print(f"    E={res['E']:>8.2f}: I_Y={res['I_Y']:.2f}, I_F={res['I_F']:.2f}, "
-              f"Lm_Y={res['Lm_Y']}, Lm_F={res['Lm_F']}{flag}")
+              f"L ok Y={res['Lm_Y']}, L ok F={res['Lm_F']}{flag}")
 
     all_lt3 = all(r['I_F'] < 3.0 for r in results)
     print(f"\n  I_F < 3 at ALL binding energies: {'YES' if all_lt3 else 'NO'}")
-
-    print(f"\n  JOST FUNCTION CRITERION (L=1: J < 1):")
-    for res in results:
-        print(f"    E={res['E']:>8.2f}: J_Yuk={res['J_Y']:.4f}, "
-              f"J_fer={res['J_F']:.4f}  (fer < 1: {res['J_F'] < 1})")
-    all_jost = all(r['J_F'] < 1.0 for r in results)
-    print(f"\n  J_fer < 1 at ALL binding energies: {'YES' if all_jost else 'NO'}")
 
     if not all_lt3:
         below3 = [r for r in results if r['I_F'] < 3.0]
@@ -317,7 +307,6 @@ if results:
     checks["I_F_increasing"] = all(
         I_Fs[i] <= I_Fs[i+1] + 0.1 for i in range(len(I_Fs)-1))
     checks["I_F_always_lt_I_Y"] = all(r['I_F'] < r['I_Y'] for r in results)
-    checks["jost_fer_lt_1"] = all(r['J_F'] < 1.0 for r in results)
 
 for name, val in checks.items():
     print(f"  {name}: {'PASS' if val else 'FAIL'}")

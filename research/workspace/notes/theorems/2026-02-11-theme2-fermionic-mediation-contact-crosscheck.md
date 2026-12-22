@@ -95,6 +95,11 @@ V(r) \sim \frac{g^2}{r^5} e^{-2m_f r}
 in 3+1 dimensions (the `1/r^5` prefactor comes from the threshold behavior
 of the spectral function for two massive fermions).
 
+**Correction (2026-12-22).** The prefactor at large `r` is `1/r^{7/2}` for the scalar
+coupling: the spectral function opens as `(s-4m_f^2)^{3/2}`, because the pair is in a
+P wave. The power `1/r^5` holds at short distance, `r \ll 1/m_f`. The exponential, which is
+all that the script fits, is unchanged. See `fermion/paper.tex`, Section 5.
+
 ## Validation Contract
 
 ### Assumptions

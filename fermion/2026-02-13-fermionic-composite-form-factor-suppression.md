@@ -1,20 +1,34 @@
 # Fermionic Composite Form Factor Suppression
 
-Date: 2026-02-13 (US)
+Date: 2026-02-13 (US). Revised 2026-12-22.
 Depends on:
 - `research/workspace/notes/theorems/2026-02-11-theme2-fermionic-mediation-contact-crosscheck.md`
+
+## Revision of 2026-12-22
+
+At equal reduced mass $M$, binding energy $E$ and mediator mass, fermion-pair exchange
+gives a smaller composite than scalar-pair exchange, and both give a smaller one than a
+single boson, for every spectral cutoff common to the two loops. The factor is modest. At
+$\vert E\vert=0.05\thinspace m_f^2/M$ the radius is 0.81 times the Yukawa radius for a cutoff of
+$200\thinspace m_f^2$, and between 0.78 and 0.90 times for any cutoff.
+
+The factor of about 6 derived in February from this note's argument used a
+one-exponential trial function, which misplaces the ground state of the loop
+potential. Sections IV and V are rewritten with the exact results. The parity rule
+at the end of Section II and the sign and factor of $\mathrm{Im}\thinspace\Pi_F$ in
+Section III are corrected. Proofs and numbers are in Section 6 of
+[`paper.tex`](paper.tex) and in [`matched_binding.py`](matched_binding.py).
 
 ## Motivation
 
 SUSY-like pairing between a composite boson (e.g. pion, $\bar{q}q$)
-and a fermion (e.g. muon) predicts — by compositeness transfer — that
+and a fermion (e.g. muon) predicts, by compositeness transfer, that
 the fermion is also composite.  Yet the muon is structureless in all
 scattering experiments.
 
-**Thesis**: this is not a paradox.  When binding is mediated by
-fermionic exchange, the bound state is composite but appears
-structureless in scattering, because the interaction is effectively
-contact.
+**Thesis**: among the exchanges compared, at equal mediator mass, the fermion pair has the
+shortest range. It gives the smallest composite for a given binding energy, so the
+absence of visible structure becomes a statement about the binding scale.
 
 ## I. The Angular-Momentum Argument (Qualitative)
 
@@ -38,7 +52,7 @@ uncertainty relation involves action (angular momentum) and angle:
 
 $$\Delta J \cdot \Delta\varphi \gtrsim \hbar$$
 
-Key difference: **the angle $\varphi$ is compact** ($\varphi \in [0, 2\pi)$),
+Key difference: **the angle $\varphi$ is compact**, $0\le\varphi\lt 2\pi$,
 so $\Delta\varphi$ is bounded.  Consequences:
 
 1. **Single-fermion exchange between scalar sources is forbidden.**
@@ -52,10 +66,9 @@ so $\Delta\varphi$ is bounded.  Consequences:
    a single boson of the same mass.
 
 3. **The pair's spin structure adds an angular-momentum cost** that
-   further suppresses the long-distance tail.  At threshold, the fermion
-   pair is non-relativistic; the spin-current contribution ($\slashed{k}$
-   terms in the Dirac trace) vanishes, forcing the spectral weight to
-   zero faster than for scalar pairs.
+   further suppresses the long-distance tail.  At threshold the $\not{k}$
+   term of the Dirac trace equals $-m_f^2$ and cancels the mass term, which
+   forces the spectral weight to zero faster than for scalar pairs.
 
 ### The action-angle distinction
 
@@ -65,9 +78,8 @@ so $\Delta\varphi$ is bounded.  Consequences:
 | Bosonic (momentum-position) | $\Delta p \cdot \Delta x \sim \hbar$ | $x$ unbounded | $R \sim 1/m$ |
 | Fermionic (action-angle) | $\Delta J \cdot \Delta\varphi \sim \hbar$ | $\varphi$ **compact** | $R \sim 1/(2m_f)$ + extra suppression |
 
-The compactness of the angle variable is the root cause of the contact
-nature: the conjugate momentum (angular momentum / action) cannot be
-made arbitrarily small, so the virtual fermion cannot spread spatially.
+The compact angle makes the conjugate action discrete. Parity then excludes $L=0$
+for a scalar vertex, and the pair starts with the centrifugal energy of $L=1$.
 
 ## II. The Partial-Wave Theorem (Rigorous)
 
@@ -81,9 +93,9 @@ total spin $S$ has:
 
 $$P = (-1)^{L+1}, \qquad C = (-1)^{L+S}, \qquad J \in \{|L-S|,\ldots,L+S\}.$$
 
-The factor $(-1)^{L+\mathbf{1}}$ (not $(-1)^L$) is the intrinsic parity
-of the fermion-antifermion system: fermion and antifermion have opposite
-intrinsic parity (a consequence of the Dirac equation).
+The orbital motion contributes $(-1)^L$.  The remaining factor $-1$ is the intrinsic
+parity of the pair: by the Dirac equation, fermion and antifermion have opposite
+intrinsic parities.
 
 ### Threshold behavior for partial waves
 
@@ -98,8 +110,8 @@ barrier, giving more powers of $\beta$ near threshold.
 
 ### Theorem (Parity-forced centrifugal barrier)
 
-**Statement**: Let a scalar source ($J^P = 0^+$) couple to a
-fermion-antifermion pair.  The minimum orbital angular momentum of
+**Statement**: Let a source of spin 0 couple to a fermion-antifermion pair
+through a vertex that conserves parity.  The minimum orbital angular momentum of
 the pair, and hence the threshold behavior, depends on the Lorentz
 structure of the coupling:
 
@@ -138,7 +150,7 @@ the position-space potential tail:
 |---|---|---|---|
 | Scalar $\bar\psi\psi$ | 1 | 3/2 | $e^{-2m_f r}/r^{7/2}$ |
 | Pseudoscalar $\bar\psi\gamma^5\psi$ | 0 | 1/2 | $e^{-2m_f r}/r^{5/2}$ |
-| Scalar pair $|\chi|^2$ | 0 | 1/2 | $e^{-2mr}/r^{5/2}$ |
+| Scalar pair $\vert\chi\vert^2$ | 0 | 1/2 | $e^{-2mr}/r^{5/2}$ |
 
 **The extra suppression for scalar coupling is a direct consequence of
 the intrinsic parity of the fermion-antifermion system, which forces
@@ -156,9 +168,13 @@ The same analysis extends to other Lorentz structures:
 | $\bar\psi\gamma^\mu\psi$ (vector) | $1^{--}$ | 0 | ${}^3S_1$ | $\delta^{1/2}$ |
 | $\bar\psi\gamma^\mu\gamma^5\psi$ (axial) | $1^{++}$ | 1 | ${}^3P_1$ | $\delta^{3/2}$ |
 
-The pattern: couplings with **natural parity** ($P = (-1)^J$) force
-the pair into P-wave or higher; couplings with **unnatural parity**
-($P = (-1)^{J+1}$) allow S-wave.
+The pattern follows from $P=(-1)^{L+1}$: a coupling of **positive parity** (scalar,
+axial) needs odd $L$, hence a P wave or higher; a coupling of **negative parity**
+(pseudoscalar, vector) allows the S wave. The February version stated the rule in
+terms of natural parity, which fails for the two spin-one rows.
+
+A chiral coupling $\phi\bar\psi P_L\psi$ of a complex field contains the pseudoscalar and
+opens as $\delta^{1/2}$ between a $\phi$ and a $\phi^\dagger$ vertex. For the squark–quark–gluino vertex see Section 11.4 of the paper.
 
 ### Connection to the action-angle argument
 
@@ -169,29 +185,28 @@ qualitative action-angle argument of Section I:
    momentum $L$ is quantized and constrained by parity.
 2. The "angular-momentum cost" → the centrifugal barrier $\beta^{2L+1}$
    at threshold.
-3. The "contact nature" → the extra power-law suppression of the
-   position-space tail, making the interaction shorter-ranged.
+3. The "extra suppression" → the additional power of $1/r$ in the
+   position-space tail.
 
-The key physical input is that **the fermion-antifermion pair has
-intrinsic parity $(-1)^{L+1}$** (not $(-1)^L$ as for bosonic pairs),
-which is a direct consequence of the Dirac equation and spin-1/2
-statistics.
+The key physical input is that **the parity of the fermion-antifermion pair is
+$(-1)^{L+1}$**, against $(-1)^L$ for a pair of spinless bosons. The extra sign is a
+direct consequence of the Dirac equation.
 
 ## III. The Spectral Function Verification (Quantitative)
 
 ### Setup
 
-Consider the Yukawa model $\mathcal{L} \supset g\,\phi\,\bar\psi\psi$
+Consider the Yukawa model $\mathcal{L} \supset g\thinspace \phi\thinspace \bar\psi\psi$
 with scalar source $\phi$ and Dirac fermion $\psi$ of mass $m_f$.
 
 The static potential between two $\phi$ sources comes from the one-loop
 vacuum polarization $\Pi(q^2)$.  The spectral (Kallen-Lehmann)
 representation gives:
 
-$$V(r) = -\frac{1}{4\pi r}\int_{4m_f^2}^{\infty} \frac{ds}{2\pi}\,
-\rho(s)\,e^{-\sqrt{s}\,r},$$
+$$V(r) = -\frac{1}{4\pi r}\int_{4m_f^2}^{\infty} \frac{ds}{2\pi}\thinspace 
+\rho(s)\thinspace e^{-\sqrt{s}\thinspace r},$$
 
-where $\rho(s) = 2\,\mathrm{Im}\,\Pi(s)$ is the spectral function.
+where $\rho(s) = 2\thinspace \mathrm{Im}\thinspace \Pi(s)$ is the spectral function.
 
 ### Proposition 1 (Fermion loop spectral function near threshold)
 
@@ -204,36 +219,37 @@ $$\rho_F(\delta) \propto \delta^{3/2}.$$
 
 The imaginary part of the one-loop $\phi$ self-energy from a fermion loop is:
 
-$$\mathrm{Im}\,\Pi_F(s) = -\frac{g^2}{24\pi}\,
-\frac{(s - 4m_f^2)^{3/2}}{s^{1/2}}.$$
+$$\mathrm{Im}\thinspace \Pi_F(s) = \frac{g^2}{8\pi}\thinspace 
+\frac{(s - 4m_f^2)^{3/2}}{s^{1/2}}=\frac{g^2}{8\pi}\thinspace s\thinspace \beta^3.$$
 
-**Derivation**: The Dirac trace gives
-$\mathrm{Tr}[(\slashed{k}+m_f)(\slashed{k}+\slashed{q}+m_f)]
-= 4[k\cdot(k+q) + m_f^2]$.
+**Derivation**: The Dirac trace is
+
+$$\mathrm{Tr}\left[(\not{k}+m_f)(\not{k}+\not{q}+m_f)\right] = 4\left(k\cdot(k+q)+m_f^2\right).$$
+
 After Feynman parameterization, the spectral function in the physical
 region $s > 4m_f^2$ is:
 
-$$\mathrm{Im}\,\Pi_F(s) = \frac{g^2}{4\pi}
-\int_{x_-}^{x_+} dx\,[m_f^2 - x(1-x)s],$$
+$$\mathrm{Im}\thinspace \Pi_F(s) = -\frac{3g^2}{4\pi}
+\int_{x_-}^{x_+} dx\thinspace [m_f^2 - x(1-x)s],$$
 
 where $x_\pm = (1 \pm \beta)/2$, $\beta = \sqrt{1 - 4m_f^2/s}$.
 Evaluating the integral with $x_+ - x_- = \beta$,
 $x_+x_- = m_f^2/s$:
 
-$$\int_{x_-}^{x_+} dx\,[m_f^2 - x(1-x)s]
+$$\int_{x_-}^{x_+} dx\thinspace [m_f^2 - x(1-x)s]
 = -\frac{\beta(s - 4m_f^2)}{6}.$$
 
 Since $\beta = \sqrt{(s-4m_f^2)/s}$, we get
-$\mathrm{Im}\,\Pi_F \propto (s-4m_f^2)^{3/2}$.
+$\mathrm{Im}\thinspace \Pi_F \propto (s-4m_f^2)^{3/2}$.
 
-The exponent $3/2$ (not $1/2$) arises because the Dirac trace factor
+The exponent rises from $1/2$ to $3/2$ because the Dirac trace factor
 $[m_f^2 - x(1-x)s]$ vanishes at threshold ($s = 4m_f^2$), contributing
 an extra power of $(s - 4m_f^2)$ beyond the phase-space factor
 $\beta \sim (s-4m_f^2)^{1/2}$.  $\square$
 
 ### Proposition 2 (Scalar loop spectral function — comparison)
 
-For a scalar mediator loop ($g_s\,\phi\,|\chi|^2$ with complex scalar
+For a scalar mediator loop ($g_s\thinspace \phi\thinspace |\chi|^2$ with complex scalar
 $\chi$ of mass $m$), the spectral function near threshold is:
 
 $$\rho_S(\delta) \propto \delta^{1/2}.$$
@@ -242,7 +258,7 @@ $$\rho_S(\delta) \propto \delta^{1/2}.$$
 
 The scalar loop has no Dirac numerator structure.  The imaginary part
 from two-body phase space alone gives
-$\mathrm{Im}\,\Pi_S(s) \propto \sqrt{s - 4m^2} = \delta^{1/2}$.  $\square$
+$\mathrm{Im}\thinspace \Pi_S(s) \propto \sqrt{s - 4m^2} = \delta^{1/2}$.  $\square$
 
 ### Proposition 3 (Long-distance tail)
 
@@ -250,12 +266,12 @@ Near threshold, set $s = 4m^2 + \delta$ with
 $\sqrt{s} \approx 2m + \delta/(4m)$.  The potential becomes:
 
 $$V(r) \sim -\frac{e^{-2mr}}{4\pi r}\int_0^{\infty}
-\frac{d\delta}{2\pi}\,\rho(\delta)\,e^{-\delta r/(4m)}.$$
+\frac{d\delta}{2\pi}\thinspace \rho(\delta)\thinspace e^{-\delta r/(4m)}.$$
 
 If $\rho(\delta) \sim \delta^{\alpha}$, the Laplace transform gives:
 
-$$\int_0^{\infty}\delta^{\alpha}\,e^{-\delta r/(4m)}\,d\delta
-= \Gamma(\alpha+1)\,\left(\frac{4m}{r}\right)^{\alpha+1}.$$
+$$\int_0^{\infty}\delta^{\alpha}\thinspace e^{-\delta r/(4m)}\thinspace d\delta
+= \Gamma(\alpha+1)\thinspace \left(\frac{4m}{r}\right)^{\alpha+1}.$$
 
 Including the $1/(4\pi r)$ kernel:
 
@@ -275,66 +291,52 @@ calculation gives $e^{-2m_f r}/r^{7/2}$.  The qualitative conclusion
 (fermionic tail is steeper than bosonic) is unchanged; the quantitative
 exponent is corrected here.
 
-## IV. Why the Muon Looks Structureless
+## IV. Size of the Composite at Fixed Binding Energy
 
-Combining the qualitative and quantitative arguments:
+Let $\kappa=\sqrt{2M\vert E\vert}$ and let $R$ be the root-mean-square separation of the
+constituents in the s-wave ground state.
 
-1. **No single-fermion exchange** (angular momentum selection rule):
-   the lightest exchange process requires a fermion pair, setting the
-   range to $\sim 1/(2m_f)$ instead of $1/m_f$.
+1. **Order.** Let two potentials bind at the same $M$ and $E$ and let
+   $V_1-V_2$ change sign once, from negative at small $r$ to positive at large $r$. The Wronskian
+   of the two ground states then has one sign, and every moment of $r$ is smaller in the first
+   state. This comparison is known (A. Martin, in Avron, Herbst and Simon 1981;
+   [Wang et al. 2026](https://arxiv.org/abs/2610.39136), Theorem 3). For superpositions of Yukawa potentials this happens whenever $\rho_1/\rho_2$ is
+   nondecreasing in $s$. Hence, for every cutoff and binding energy,
 
-2. **Steeper tail** ($\delta^{3/2}$ vs $\delta^{1/2}$): the spin trace
-   forces the spectral function to vanish faster at threshold.  The
-   position-space potential falls as $e^{-2m_f r}/r^{7/2}$ (fermion)
-   instead of $e^{-2mr}/r^{5/2}$ (scalar).
+$$R_{\rm fermion\ pair}\le R_{\rm scalar\ pair}\le R_{\rm Yukawa}(2m_f)\le R_{\rm Yukawa}(m_f).$$
 
-3. **Compact conjugate variable**: the action-angle uncertainty
-   $\Delta J \cdot \Delta\varphi \gtrsim \hbar$ with bounded $\varphi$
-   prevents the fermionic exchange from spreading spatially.  The
-   spectral threshold suppression is the quantitative manifestation
-   of this kinematic constraint.
+2. **Minimum.** For every attractive central potential, also with a repulsive core,
+   $u\thinspace e^{\kappa r}$ is nondecreasing, so
+   $R\ge 1/(\sqrt2\kappa)$, with equality for zero range. Known for smaller classes of
+   potentials (Lassaut, Keriaki and Lombard 1998; Brau 2004). Fermion exchange reaches the minimum when
+   its spectral cutoff is removed at fixed $E$.
 
-The combination means that a composite state bound by fermionic exchange
-has a form factor $F_1(q^2)$ that deviates from unity (the point-particle
-value) only at momentum transfers $q$ much higher than for a bosonic
-composite of the same binding energy.
+3. **Numbers** at $E=-0.05\thinspace m_f^2/M$ and $s_{\max}=200\thinspace m_f^2$, in units of $1/m_f$:
 
-**A muon-like particle can be composite (satisfying SUSY compositeness
-transfer from the pion) while appearing structureless in scattering,
-because its binding is fermionic.**
+| Exchange | $R$ | $R/R_{\min}$ |
+|---|---|---|
+| Single boson, mass $m_f$ | 2.863 | 1.281 |
+| Scalar pair | 2.349 | 1.050 |
+| Fermion pair | 2.311 | 1.034 |
 
-## V. Form Factor of a Composite Fermion
+4. **Excited states.** The first one appears when the ground state is bound by about
+   $1.4\thinspace s_{\max}/M$ for fermion-pair exchange and by $2.61\thinspace m^2/M$ for a single boson.
+   A long-range attraction between the constituents, such as gluon exchange, brings back a tower.
 
-### Definition
+## V. What It Means for the Muon
 
-The electromagnetic form factor of a spin-1/2 particle:
+A separation below $r$ requires $\sqrt{M\vert E\vert}\ge\hbar c/(2r)$ for every attractive
+central exchange. The published limit on the muon charge radius is
+$2.4\times10^{-4}$ fm ([L3, hep-ex/0005028](https://arxiv.org/abs/hep-ex/0005028), Table 5).
+With the charge on the lighter constituent it gives 0.41 TeV, and for equal masses half of that.
+With $M=m_f$ and $\vert E\vert=0.05\thinspace m_f$ fermion-pair exchange needs a mediator of 1.84 to
+2.12 TeV, the range that covers every cutoff. Reading a contact scale of 8 TeV as an
+inverse length would raise these numbers tenfold.
 
-$$\langle p' | J^\mu | p \rangle
-= \bar{u}(p')\left[
-  F_1(q^2)\,\gamma^\mu + \frac{i\sigma^{\mu\nu}q_\nu}{2M}\,F_2(q^2)
-\right]u(p).$$
-
-For a point particle: $F_1(q^2) = 1$, $F_2 = 0$ at tree level.
-
-### Compositeness signature
-
-If the particle has internal structure with characteristic size $R$:
-
-$$F_1(q^2) \approx 1 - \frac{1}{6}\langle r^2 \rangle\,q^2 + \cdots,$$
-
-where $\langle r^2 \rangle$ is the mean-square charge radius.
-
-### Bound on charge radius for fermionic binding
-
-For a bound state in $V(r) \sim e^{-\mu r}/r^p$ at the same binding
-energy as a Yukawa ($p=1$) state, the charge radius ratio scales as:
-
-$$\frac{\langle r^2 \rangle_{p}}{\langle r^2 \rangle_{1}}
-\sim \frac{1}{\mu^{2}} \cdot \frac{g(p)}{g(1)},$$
-
-where $g(p)$ is a decreasing function of $p$ (steeper potentials
-compress the wave function).  For fermion-mediated ($p = 7/2$) vs
-scalar-mediated ($p = 5/2$) at equal mass: additional compression.
+A composite muon is therefore compatible with the scattering data only if its binding scale
+$\sqrt{M\vert E\vert}$ is at least 0.41 TeV. Two points stay open: which symmetry keeps the muon mass far
+below that scale, and the tree-level exchange of a single fermion, which a spin-1/2 composite of a
+boson and a fermion allows.
 
 ## Validation Contract
 
@@ -342,19 +344,20 @@ scalar-mediated ($p = 5/2$) at equal mass: additional compression.
 
 1. Perturbative one-loop exchange (weak coupling).
 2. Static limit (no recoil).
-3. Dirac fermion (Majorana case similar, different combinatorics).
-4. Non-relativistic Schrodinger equation for the bound-state form factor
-   estimate (valid when binding energy $\ll$ constituent mass).
+3. Dirac fermion with a scalar vertex (chiral and Majorana cases: paper, Section 11.4).
+4. Non-relativistic Schrodinger equation for the bound state (valid when the
+   binding energy is much smaller than the constituent mass).
+5. Attractive exchange; its strength is fixed by the binding energy.
+6. The cutoff $s_{\max}$ is at most of order $M^2$, so the numbers at $200\thinspace m_f^2$ describe
+   constituents with $M\gtrsim 14\thinspace m_f$. For $M=m_f$ only the range for any cutoff is quoted.
 
 ### Units and dimensions check
 
-1. $[\Pi(s)]$ dimensionless in 4D with Yukawa coupling $[g] = 1$
-   (natural units).
-2. $[\rho(s)] = [s^0]$ (dimensionless spectral weight per unit $s$).
+1. In 4D the Yukawa coupling is dimensionless and $\Pi(s)$ has dimension mass squared.
+2. Each static source carries a strength of dimension $\mathrm{mass}^{-2}$, so $V(r)$ has the
+   dimension of an energy.
 3. Threshold exponents ($\alpha = 1/2, 3/2$) are dimensionless.
-4. $[V(r)] = [\text{energy}]$: verified from
-   $[g^2/(4\pi r) \cdot (4m/r)^{\alpha+1}]$ with appropriate mass
-   dimensions.
+4. $\kappa R$ is dimensionless; $E$ is in units of $m_f^2/M$ and $R$ in units of $1/m_f$.
 
 ### Symmetry/conservation checks
 
@@ -368,7 +371,9 @@ scalar-mediated ($p = 5/2$) at equal mass: additional compression.
 Run:
 
 ```bash
-python3.12 fermion/fermionic_composite_form_factor_check.py
+python3.12 fermion/fermionic_composite_form_factor_check.py   # thresholds and tails
+python3.12 fermion/matched_binding.py                        # bound states, order, minimum
+python3.12 fermion/exact_size_ratio.py                       # independent Numerov solution
 ```
 
 ### Confidence statement
@@ -376,11 +381,14 @@ python3.12 fermion/fermionic_composite_form_factor_check.py
 High confidence on Propositions 1-3 (standard one-loop QFT, Feynman
 parameterization, Laplace asymptotics).
 
+High confidence on Section IV: short proofs, checked at 40 combinations of
+energy and cutoff, and two independent solvers that agree to $10^{-6}$ on the reference radii.
+
 Medium confidence on the qualitative action-angle argument (Section I),
-which provides correct physical intuition but is not itself a theorem.
-The spectral function proof (Section II) is the rigorous backing.
+which supplies intuition. The proofs are in Sections II and III.
 
 ### Reproducibility metadata
 
-1. Python 3.12, numpy, scipy.
-2. Date anchor: 2026-02-13 (US).
+1. Python 3.12.15, numpy 2.5.5, scipy 1.18.1, sympy 1.14.0; no random numbers.
+2. Date anchors: 2026-02-13 (US), revised 2026-12-22.
+3. Numbers: `fermion/results/matched-binding.json`.

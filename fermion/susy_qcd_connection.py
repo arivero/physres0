@@ -3,19 +3,20 @@ SUSY QCD connection: mapping our model to physical parameters.
 
 Questions:
 1. What gluino mass makes the sBootstrap work?
-   (i.e., gives undetectable composite at current limits)
+   (i.e., puts the composite below the current size limit)
 2. How does the Brodsky-de Teramond kappa relate to our mediator mass?
-3. Majorana vs Dirac: does the Majorana nature of the gluino change
-   the spectral exponent?
+3. Which partial wave does the exchanged gluino pair occupy, given its
+   chiral vertices and Majorana symmetry?
 
-See: fermion/paper.tex, Section 9
+See: fermion/paper.tex, Section 11
 """
 
-import numpy as np
-from scipy.integrate import quad
-from scipy.optimize import minimize_scalar, brentq
+import json
+from pathlib import Path
 
-_trapz = getattr(np, 'trapezoid', np.trapz)
+import numpy as np
+
+import radial_solver as rs
 
 # ── Physical constants ────────────────────────────────────────────────
 hbar_c = 197.3269804  # MeV fm
@@ -30,7 +31,7 @@ m_muon = 105.6584
 # Charge radii (fm)
 r_pi = 0.659
 r_proton = 0.841
-r_muon_limit = hbar_c / 8000.0  # Lambda > 8 TeV
+r_muon_limit = 2.4e-4  # charge radius, 95% CL (L3, hep-ex/0005028, Table 5)
 
 # Brodsky-de Teramond universal mass scale
 kappa_BdT = 523.0  # MeV (from M^2 = 4*kappa^2*(n+L+S/2))
@@ -47,59 +48,41 @@ print(f"    alpha_s(M_Z) = {alpha_s}")
 print(f"    hbar*c = {hbar_c:.4f} MeV fm")
 print(f"    kappa (BdT) ~ {kappa_BdT} MeV")
 print(f"    kappa from rho: m_rho/sqrt(2) = {kappa_from_rho:.0f} MeV")
-print(f"    muon limit: r < {r_muon_limit:.4f} fm")
+print(f"    muon limit: r < {r_muon_limit:.3e} fm")
 
 # ══════════════════════════════════════════════════════════════════════
-# Part 1: Required gluino mass for undetectable composite
+# Part 1: Gluino mass that puts the composite at the size limit
 # ══════════════════════════════════════════════════════════════════════
 
 print(f"\n{'='*70}")
 print("Part 1: Required gluino mass")
 print("=" * 70)
 
-# From our calculation:
-# R_fer/R_yuk ~ 0.17  (at E = -0.05)
-# R_yuk = sqrt(3)/alpha_yuk ~ 2.08 natural units
-# R_fer = sqrt(3)/alpha_fer ~ 0.36 natural units
-#
-# Physical size: r = R_nat * hbar_c / m_gluino
-# Limit: r < r_muon_limit
-# => m_gluino > R_fer * hbar_c / r_muon_limit
-
-# Our variational results (natural units):
-R_fer_nat = 0.3587  # from Sommerfeld analysis
-R_yuk_nat = 2.0793
+# Radii at matched binding E = -0.05, from matched_binding.py (natural units).
+# Physical size: r = R_nat * hbar_c / m; the limit is r < r_muon_limit.
+reference = json.loads((Path(__file__).with_name("results")
+                        / "matched-binding.json").read_text())["reference"]
+R_fer_nat = reference["fermion"]["R"]
+R_yuk_nat = reference["yukawa"]["R"]
 ratio_R = R_fer_nat / R_yuk_nat
 
-print(f"\n  Variational results (natural units):")
+print(f"\n  Exact radii at E = -0.05 (natural units):")
 print(f"    R_fer = {R_fer_nat:.4f}")
 print(f"    R_yuk = {R_yuk_nat:.4f}")
 print(f"    Ratio: {ratio_R:.4f}")
 
-# Direct calculation: what gluino mass makes r_fer = r_muon_limit?
-m_gluino_min = R_fer_nat * hbar_c / r_muon_limit
-print(f"\n  For undetectable composite (r < {r_muon_limit:.4f} fm):")
-print(f"    m_gluino > {m_gluino_min:.0f} MeV ({m_gluino_min/1000:.2f} GeV)")
+# Any spectral cutoff: from the zero-range state to a boson of mass 2 m_f (Corollary and Theorem of Section 6).
+R_any = (1 / np.sqrt(4 * 0.05), rs.ground_state(lambda r: rs.yukawa(r, 2.0), -0.05, 8.0).radius)
+m_f_critical = [R * hbar_c / r_muon_limit for R in R_any]
+print(f"\n  Minimum mediator mass (r_fer = r_limit = {r_muon_limit:.3e} fm, M = m_f, any cutoff):")
+print(f"    m_f = {m_f_critical[0]/1e6:.2f} to {m_f_critical[1]/1e6:.2f} TeV")
 
-# What if we calibrate to pion instead?
-# R_yuk_nat * hbar_c / m_f = r_pi
-# => m_f = R_yuk_nat * hbar_c / r_pi
 m_f_pion = R_yuk_nat * hbar_c / r_pi
-print(f"\n  Pion-calibrated mediator mass:")
-print(f"    m_f(pion) = {m_f_pion:.0f} MeV ({m_f_pion/1000:.2f} GeV)")
-
-# At this mass, what is the fermion composite size?
 r_fer_pion = R_fer_nat * hbar_c / m_f_pion
-print(f"    r_fer(pion cal.) = {r_fer_pion:.4f} fm")
-print(f"    r_muon_limit = {r_muon_limit:.4f} fm")
-print(f"    Detectable: {r_fer_pion > r_muon_limit}")
-
-# What mediator mass gives r_fer = r_muon_limit?
-# r_fer = R_fer_nat * hbar_c / m_f = r_muon_limit
-# => m_f = R_fer_nat * hbar_c / r_muon_limit
-m_f_critical = R_fer_nat * hbar_c / r_muon_limit
-print(f"\n  Critical mediator mass (r_fer = r_limit):")
-print(f"    m_f = {m_f_critical:.0f} MeV ({m_f_critical/1000:.2f} GeV)")
+print(f"\n  Pion-calibrated mediator mass:")
+print(f"    m_f(pion) = {m_f_pion:.0f} MeV")
+print(f"    r_fer(pion cal.) = {r_fer_pion:.3f} fm")
+print(f"    Above the limit: {r_fer_pion > r_muon_limit}")
 
 # ══════════════════════════════════════════════════════════════════════
 # Part 2: Connection to Brodsky-de Teramond
@@ -127,7 +110,7 @@ The BdT framework gives:
 
 Our model parameters:
   m_f = mediator (fermion) mass
-  R = composite size ~ sqrt(3)/alpha
+  R = composite size, set by the binding energy
 
 The connection depends on what we identify as the mediator:
 
@@ -137,7 +120,7 @@ Case 1: Gluon exchange (bosonic, tree-level)
 
 Case 2: Gluino exchange (fermionic, one-loop)
   => m_f = m_gluino (set by SUSY breaking, unknown)
-  => Fermion-type composite, R ~ 0.17 * r_Yukawa
+  => Fermion-type composite, R ~ 0.81 * r_Yukawa at E = -0.05
 """)
 
 # What if the binding scale is set by kappa?
@@ -150,103 +133,103 @@ r_fer_kappa = R_fer_nat * hbar_c / m_eff_gluon
 print(f"  If m_eff = 2*kappa = {m_eff_gluon:.0f} MeV:")
 print(f"    r_Yukawa = {r_yuk_kappa:.4f} fm (cf pion: {r_pi} fm)")
 print(f"    r_fermion = {r_fer_kappa:.4f} fm")
-print(f"    r_limit = {r_muon_limit:.4f} fm")
-print(f"    Fermion composite detectable: {r_fer_kappa > r_muon_limit}")
+print(f"    r_limit = {r_muon_limit:.3e} fm")
+print(f"    Fermion composite above the limit: {r_fer_kappa > r_muon_limit}")
 
 # For various gluino masses, what is the composite size?
 print(f"\n  Composite size vs gluino mass:")
-print(f"  {'m_gluino (GeV)':>16}  {'r_fer (fm)':>12}  {'r/r_limit':>10}  "
-      f"{'Detectable?':>12}")
-print(f"  {'-'*55}")
-for m_g_GeV in [0.5, 1.0, 2.0, 2.87, 5.0, 10.0, 50.0, 100.0, 500.0, 1000.0]:
-    m_g_MeV = m_g_GeV * 1000
-    r_fer = R_fer_nat * hbar_c / m_g_MeV
-    ratio = r_fer / r_muon_limit
-    detectable = r_fer > r_muon_limit
-    print(f"  {m_g_GeV:>16.1f}  {r_fer:>12.4e}  {ratio:>10.3f}  "
-          f"{'YES' if detectable else 'no':>12}")
+print(f"  {'m_gluino (TeV)':>16}  {'r_fer (fm), any cutoff':>26}  {'r/r_limit':>16}")
+for m_g_TeV in [0.1, 1.0, 2.3, 10.0, 100.0]:
+    r = [R * hbar_c / (m_g_TeV * 1e6) for R in R_any]
+    print(f"  {m_g_TeV:>16.2f}  {r[0]:>12.3e} - {r[1]:.3e}  {r[0]/r_muon_limit:>8.3f} - {r[1]/r_muon_limit:.3f}")
+
+# Width of a squark heavier than the gluino, squark -> quark + gluino, against the binding energy assumed.
+alpha_heavy = 0.09
+M_sq = 2.0                                       # equal squark masses with reduced mass m_gluino
+width = 2 / 3 * alpha_heavy * M_sq * (1 - 1 / M_sq**2)**2
+print(f"\n  squark width at M_sq = 2 m_gluino, alpha_s = {alpha_heavy}: {width:.3f} m_gluino (|E| = 0.05 m_gluino)")
 
 # ══════════════════════════════════════════════════════════════════════
-# Part 3: Majorana vs Dirac fermion exchange
+# Part 3: Partial wave of the exchanged gluino pair
 # ══════════════════════════════════════════════════════════════════════
 
 print(f"\n{'='*70}")
-print("Part 3: Majorana vs Dirac fermion exchange")
+print("Part 3: Partial wave of the exchanged gluino pair")
 print("=" * 70)
 
 print("""
-The gluino is a Majorana fermion (self-conjugate: psi = psi^c).
-Does this change the spectral function?
+Two vertices are compared.
 
-Key differences from Dirac:
-  1. Majorana propagator: S_M(p) = S_D(p) (same as Dirac)
-     (Majorana vs Dirac affects only interaction vertices, not propagator)
+  Linear chiral coupling, phi psi-bar P_L psi + h.c.:
+    P_L = (1 - gamma5)/2 contains a scalar part (pair in 3P0) and a pseudoscalar
+    part (pair in 1S0).  The 1S0 part opens as delta^(1/2).
 
-  2. Vertex structure: the quark-squark-gluino vertex has a specific
-     chirality projection: g_s * T^a * P_L (or P_R)
-     This affects the Dirac trace in the loop.
-
-  3. Combinatorics: Majorana fermion has an additional diagram
-     (u-channel) from the self-conjugacy. This gives a factor of 2
-     in some channels but does NOT change the threshold behavior.
-
-  4. Threshold behavior: The partial-wave decomposition depends only on
-     J^PC of the pair, which is the same for Majorana as for Dirac.
-     The threshold exponent rho ~ delta^{3/2} is UNCHANGED.
-
-Proof sketch:
-  - For Majorana: psi_bar psi = psi^T C psi (symmetric under exchange)
-  - The Lorentz structure of the bilinear determines J^PC
-  - psi_bar psi (scalar): 0^{++} => L=1 => delta^{3/2} ✓
-  - The only change is the overall normalization (factor of 1/2 from
-    identical particles in the loop)
-
-Therefore: the Majorana nature of the gluino does NOT change the
-spectral exponent. The 6x suppression ratio is preserved.
+  Supersymmetric vertex, squark-quark-gluino twice on each squark line:
+    for heavy squarks the quark line contracts to a point and the squark current
+    (P + P')_mu couples to gluino-bar gamma^mu P_R gluino.  The current is
+    conserved, so only the transverse components act.  The Majorana condition
+    makes the vector bilinear antisymmetric and the axial bilinear symmetric in
+    the two gluino colours.
 """)
 
-# Verify: compute spectral function for scalar coupling with
-# explicit P_L projector (simulating chiral SUSY vertex)
-def rho_chiral(s, m_f=1.0):
-    """Spectral function with chiral vertex (P_L coupling).
+SIGMA = [np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]]), np.diag([1.0, -1.0])]
+ONE = np.eye(4)
+G = [np.kron(np.diag([1.0, -1.0]), np.eye(2))] + [np.kron(np.array([[0, 1], [-1, 0]]), x) for x in SIGMA]
+G5 = 1j * G[0] @ G[1] @ G[2] @ G[3]
 
-    Trace: Tr[P_L (k_slash + m) P_R ((k+q)_slash + m)]
-         = Tr[P_L k_slash P_R (k+q)_slash]
-         (mass terms vanish due to chirality flip)
-         = (1/2) * (k.(k+q))
-         = (1/2) * [m^2 - x(1-x)s + m^2]  ... no, need to be more careful
 
-    Actually for g*T^a*P_L coupling:
-    Im Pi ~ Tr[P_L (k_slash+m) P_R ((k+q)_slash+m)]
-          = (1/2) Tr[k_slash (k+q)_slash] (mass terms flip chirality)
-          = (1/2) * 2 * (k.(k+q) - k^2 + ...)
+def pair_spectrum(vertices, delta):
+    """beta times the angular average of sum_spins |u-bar Gamma v|^2 at s = 4 + delta, m = 1.
+
+    The pair is at rest, so the space components of a current are its transverse part.
     """
-    if s <= 4*m_f**2: return 0.0
-    beta = np.sqrt(1 - 4*m_f**2/s)
-    # Chiral coupling: numerator is ~ k.(k+q) without mass terms
-    # This gives: Im Pi ~ s * beta * [integral of -x(1-x)s dx]
-    # = s * beta * s * beta^2/6 = s^2 * beta^3/6
-    # Near threshold: s ~ 4m^2, so Im Pi ~ (4m^2)^2 * beta^3 / 6
-    # The threshold exponent is STILL 3/2 (beta^3)
-    return s * beta**3 / (48 * np.pi)
+    s = 4.0 + delta
+    energy, p = np.sqrt(s) / 2, np.sqrt(delta) / 2
+    total = 0.0
+    for c, w in zip(*np.polynomial.legendre.leggauss(8)):
+        n = np.array([np.sqrt(1 - c * c), 0.0, c])
+        slash = lambda sign: energy * G[0] - sign * p * sum(x * g for x, g in zip(n, G[1:]))
+        for v in vertices:
+            bar = G[0] @ v.conj().T @ G[0]
+            total += w / 2 * np.trace((slash(1) + ONE) @ v @ (slash(-1) - ONE) @ bar).real
+    return np.sqrt(delta / s) * total
 
-# Compare threshold exponents
-print("  Threshold exponent check:")
-deltas = np.logspace(-6, -1, 50)
-threshold = 4.0  # 4*m_f^2 with m_f=1.0
-s_vals = threshold + deltas
-rho_D = np.array([rho_chiral(s) for s in s_vals])  # "Dirac" scalar coupling
 
-# Fit log-log slope
-mask = (rho_D > 0) & (deltas < 0.1)
-if np.sum(mask) > 5:
-    from numpy.polynomial import polynomial as P
-    log_d = np.log(deltas[mask])
-    log_r = np.log(rho_D[mask])
-    coeffs = np.polyfit(log_d, log_r, 1)
-    exp_chiral = coeffs[0]
-    print(f"    Chiral coupling exponent: {exp_chiral:.4f} (expect 1.5)")
-    print(f"    Match: {'PASS' if abs(exp_chiral - 1.5) < 0.05 else 'FAIL'}")
+VERTICES = {   # name: (matrices, closed form, threshold exponent)
+    "scalar 3P0": ([ONE], lambda s: 2 * (s - 4), 1.5),
+    "pseudoscalar 1S0": ([1j * G5], lambda s: 2 * s, 0.5),
+    "linear chiral 3P0+1S0": ([(ONE - G5) / 2], lambda s: s - 2, 0.5),
+    "transverse vector 3S1": (G[1:], lambda s: 4 * (s + 2), 0.5),
+    "transverse axial 3P1": ([g @ G5 for g in G[1:]], lambda s: 4 * (s - 4), 1.5),
+}
+vertex_checks = {}
+print("  Threshold exponents from explicit Dirac traces (delta = 1e-7 ... 1e-5):")
+deltas = np.logspace(-7, -5, 9)
+for name, (matrices, closed, expected) in VERTICES.items():
+    values = [pair_spectrum(matrices, d) for d in deltas]
+    exponent = np.polyfit(np.log(deltas), np.log(values), 1)[0]
+    exact = max(abs(pair_spectrum(matrices, d) / (np.sqrt(d / (4 + d)) * closed(4 + d)) - 1)
+                for d in (0.1, 1.0, 30.0))
+    vertex_checks[name] = abs(exponent - expected) < 1e-3 and exact < 1e-12
+    print(f"    {name:24s} {exponent:.4f} (expected {expected}), closed form to {exact:.0e}")
+
+# Majorana bilinears a-bar M b = sign * b-bar M a: sign +1 if C M is antisymmetric, -1 if symmetric.
+C = 1j * G[2] @ G[0]
+flip = lambda m: [s for s in (1, -1) if np.allclose((C @ m).T, -s * (C @ m))][0]
+vertex_checks["vector antisymmetric in colour"] = all(flip(g) == -1 for g in G)
+vertex_checks["axial symmetric in colour"] = all(flip(g @ G5) == 1 for g in G)
+print("""
+  The vector bilinear changes sign when the two gluinos are exchanged and the axial
+  one keeps it.  A colour-symmetric pair is therefore in 3P1 with delta^(3/2), and
+  its spectral function is s beta^3, the same as for the scalar coupling.  A
+  colour-antisymmetric octet pair is in 3S1 with delta^(1/2).""")
+
+vertices = json.loads((Path(__file__).with_name("results")
+                       / "matched-binding.json").read_text())["vertices"]
+print("\n  Radius at E = -0.05 for each pair spectrum:")
+for v in vertices:
+    print(f"    s_max = {v['s_max']:6g}  {v['rho']:36s} R/R_yuk = {v['F_over_Y']:.4f}, "
+          f"R/R_min = {v['F_over_minimum']:.4f}")
 
 # ══════════════════════════════════════════════════════════════════════
 # Part 4: Physical predictions
@@ -256,65 +239,36 @@ print(f"\n{'='*70}")
 print("Part 4: Physical predictions for the sBootstrap")
 print("=" * 70)
 
-# The sBootstrap says: each elementary fermion is SUSY partner of a
-# composite boson. The key composites:
-# - pi (qq_bar, L=0) <-> muon (slepton in SUSY language)
-# - rho (qq_bar, L=0, S=1) <-> ???
-# - nucleon (qqq) <-> ???
+# pion: bound by gluon exchange; muon: bound by gluino exchange with r_mu below the limit.
+ratio_needed = r_muon_limit / r_pi
+m_gluino_sboot = ratio_R / ratio_needed * m_eff_gluon
 
-# For the pion-muon pairing:
-# If pion is bound by gluon exchange: r_pi ~ 0.66 fm
-# If muon is bound by gluino exchange: r_mu < 0.025 fm
-# Ratio: r_mu/r_pi < 0.038
-
-# This is consistent with our calculation:
-# R_fer/R_yuk ~ 0.17 at same binding energy
-# But the gluino is heavier than the gluon mass scale,
-# so the ratio is even smaller.
-
-print("""
+print(f"""
 sBootstrap prediction: pion <-> muon SUSY pair
-  Pion: bound by gluon exchange, r_pi = 0.659 fm
-  Muon: bound by gluino exchange, r_mu < 0.025 fm
+  Pion: bound by gluon exchange, r_pi = {r_pi} fm
+  Muon: bound by gluino exchange, r_mu < {r_muon_limit:.3e} fm
 
-Required ratio: r_mu/r_pi < 0.038
+Required ratio: r_mu/r_pi < {ratio_needed:.2e}
 
-Our calculation gives: R_fer/R_yuk ~ 0.17 at SAME mass scale
-
-Additional suppression from gluino being heavier than gluon scale:
+At the same mediator mass and binding energy R_fer/R_yuk = {ratio_R:.4f}, so the
+suppression has to come from the mass ratio:
   r_mu = R_fer * hbar_c / m_gluino
   r_pi ~ R_yuk * hbar_c / m_eff_gluon
-
-  Ratio: r_mu/r_pi ~ (R_fer/R_yuk) * (m_gluon_eff/m_gluino)
-                    = 0.17 * (m_gluon_eff/m_gluino)
+  r_mu/r_pi ~ {ratio_R:.4f} * (m_eff_gluon/m_gluino)
 """)
 
-# What gluino mass gives r_mu/r_pi < 0.038?
-# 0.17 * (m_eff_gluon / m_gluino) < 0.038
-# m_gluino > 0.17/0.038 * m_eff_gluon = 4.5 * m_eff_gluon
+factor = [R / R_yuk_nat for R in R_any] + [1.0]          # pair exchange (any cutoff), tree-level exchange
+m_gluino_sboot = [c / ratio_needed * m_eff_gluon for c in factor]     # MeV
+print(f"  Required gluino mass (for r_mu/r_pi < {ratio_needed:.2e}):")
+for c, m in zip(factor, m_gluino_sboot):
+    print(f"    factor {c:.3f}: m_gluino > {m/1e6:.2f} TeV")
 
-# If m_eff_gluon ~ 2*kappa ~ 1046 MeV:
-m_gluino_sboot = (ratio_R / 0.038) * m_eff_gluon
-print(f"  Required gluino mass (for r_mu/r_pi < 0.038):")
-print(f"    m_gluino > {ratio_R/0.038:.1f} * {m_eff_gluon:.0f} MeV")
-print(f"    m_gluino > {m_gluino_sboot:.0f} MeV ({m_gluino_sboot/1000:.1f} GeV)")
-
-# What if the gluino is at the EW scale?
-m_gluino_EW = 100000.0  # 100 GeV
-r_mu_EW = R_fer_nat * hbar_c / m_gluino_EW
-ratio_EW = r_mu_EW / r_pi
-print(f"\n  At m_gluino = 100 GeV:")
-print(f"    r_mu = {r_mu_EW:.4e} fm")
-print(f"    r_mu/r_pi = {ratio_EW:.4e}")
-print(f"    Factor below limit: {r_muon_limit/r_mu_EW:.0f}x")
-
-# Current LHC gluino mass limits
-m_gluino_LHC = 2300000.0  # 2.3 TeV
-r_mu_LHC = R_fer_nat * hbar_c / m_gluino_LHC
+# Current LHC gluino mass limit
+m_gluino_LHC = 2.3e6  # MeV
+r_mu_LHC = [R * hbar_c / m_gluino_LHC for R in R_any]
 print(f"\n  At m_gluino = 2.3 TeV (LHC limit):")
-print(f"    r_mu = {r_mu_LHC:.4e} fm")
-print(f"    r_mu/r_pi = {r_mu_LHC/r_pi:.4e}")
-print(f"    Factor below limit: {r_muon_limit/r_mu_LHC:.0f}x")
+print(f"    r_mu = {r_mu_LHC[0]:.3e} to {r_mu_LHC[1]:.3e} fm")
+print(f"    Radius over the muon limit: {r_mu_LHC[0]/r_muon_limit:.2f} to {r_mu_LHC[1]/r_muon_limit:.2f}")
 
 # ══════════════════════════════════════════════════════════════════════
 # Summary
@@ -324,29 +278,22 @@ print(f"\n{'='*70}")
 print("Summary: Key numbers for the sBootstrap")
 print("=" * 70)
 print(f"""
-  Spectral suppression: rho ~ delta^{{3/2}} (fermion) vs delta^{{1/2}} (scalar)
-  Size ratio at same mass: R_fer/R_yuk = 0.17 (6x smaller)
-  This ratio is:
-    - Stable across trial wavefunctions (hydrogen = Gaussian)
-    - Stable under Sommerfeld corrections (alpha_eff = 0 to 0.5)
-    - Protected by Wigner threshold law (non-perturbative)
-    - Valid for both Dirac and Majorana exchange fermions
+  Threshold behaviour: rho ~ delta^{{3/2}} (fermion) vs delta^{{1/2}} (scalar)
+  Size ratio at same mass and binding: R_fer/R_yuk = {ratio_R:.4f}
 
-  Minimum mediator mass for undetectability:
-    Direct: m_f > {m_f_critical/1000:.2f} GeV
-    sBootstrap context: m_gluino > {m_gluino_sboot/1000:.1f} GeV
+  Minimum mediator mass at E = -0.05, M = m_f, any cutoff:
+    Direct: {m_f_critical[0]/1e6:.2f} to {m_f_critical[1]/1e6:.2f} TeV
+    sBootstrap context: {m_gluino_sboot[0]/1e6:.1f} to {m_gluino_sboot[1]/1e6:.1f} TeV (pairs), {m_gluino_sboot[2]/1e6:.1f} TeV (tree level)
 
-  At current LHC gluino limit (2.3 TeV):
-    r_mu ~ {r_mu_LHC:.2e} fm
-    Factor below muon limit: {r_muon_limit/r_mu_LHC:.0f}x
-    Completely undetectable!
+  At the LHC gluino limit (2.3 TeV): {r_mu_LHC[0]/r_muon_limit:.2f} to {r_mu_LHC[1]/r_muon_limit:.2f} times the muon limit
 """)
 
 checks = {
-    "ratio_correct": abs(ratio_R - 0.17) < 0.01,
-    "chiral_exponent": abs(exp_chiral - 1.5) < 0.05 if 'exp_chiral' in dir() else False,
-    "m_f_critical_reasonable": 1.0 < m_f_critical/1000 < 10.0,
-    "LHC_gluino_undetectable": r_mu_LHC < r_muon_limit,
+    "ratio_correct": abs(ratio_R - 0.807) < 0.001,
+    **vertex_checks,
+    "minimum_mass_1.84_to_2.12_TeV": np.allclose(np.array(m_f_critical) / 1e6, [1.8385, 2.1235], atol=2e-3),
+    "radius_at_LHC_gluino_limit": np.allclose(np.array(r_mu_LHC) / r_muon_limit, [0.799, 0.923], atol=2e-3),
+    "sbootstrap_masses": np.allclose(np.array(m_gluino_sboot) / 1e6, [2.243, 2.591, 2.872], atol=5e-3),
 }
 
 print("Checks:")
@@ -356,3 +303,5 @@ for name, val in checks.items():
 all_pass = all(checks.values())
 print(f"\nall_checks_pass = {all_pass}")
 print("=" * 70)
+if not all_pass:
+    raise SystemExit(1)

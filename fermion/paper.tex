@@ -9,6 +9,7 @@
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 
 \geometry{margin=2.5cm}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
@@ -19,41 +20,54 @@
 \newcommand{\Tr}{\mathrm{Tr}}
 \newcommand{\vev}[1]{\langle #1 \rangle}
 
-\title{Structureless Composites:\\
-Form Factor Suppression via Fermionic Exchange}
+\title{Compact Composites:\\
+Fermionic Exchange and the Minimum Radius\\
+at Fixed Binding Energy}
 \author{A.~Rivero \and Claude (Anthropic)}
-\date{13 February 2026}
+\date{13 February 2026, revised 22 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We study the form factor of a composite particle made of two scalar
-(bosonic) constituents bound by fermionic exchange.
-Using spectral-function analysis, partial-wave decomposition, and
-variational bound-state calculations, we show that fermionic exchange
-produces an interaction that is more short-ranged than bosonic exchange
-at the same mass scale, leading to a composite that appears
-\emph{structureless} at low momentum transfer.
+We study the size of a composite made of two scalar constituents bound by
+the exchange of a fermion pair.  The parity of the pair,
+$P=(-1)^{L+1}$, forces it into a P wave for scalar coupling.  The spectral
+function then opens as $\delta^{3/2}$ above threshold, against
+$\delta^{1/2}$ for a scalar pair, and the static potential gains one power
+of $1/r$ in its tail.
 
-The key mechanism is the \textbf{parity-forced centrifugal barrier}:
-the intrinsic parity of a fermion--antifermion pair, $P = (-1)^{L+1}$,
-forces the pair into P-wave ($L = 1$) for scalar coupling, adding a
-centrifugal barrier that suppresses the spectral function near threshold
-as $\delta^{3/2}$ instead of $\delta^{1/2}$.  This translates to an
-extra power of $1/r$ in the position-space potential tail.
+We compare composites of equal reduced mass $M$, binding energy $|E|$ and
+mediator mass.  A Wronskian argument orders their radii: fermion-pair exchange
+gives a smaller composite than scalar-pair exchange, and both give a smaller one
+than a single boson, at every binding energy and for every spectral cutoff common
+to the two loops.  The gain is
+limited, since every attractive central potential has
+$\sqrt{\langle r^2\rangle}\ge 1/(\sqrt2\,\kappa)$ with $\kappa=\sqrt{2M|E|}$.
+Fermion exchange reaches this minimum, for any mediator mass, when the cutoff
+is removed at fixed binding energy.  Exact solutions at $|E|=0.05\,m_f^2/M$ give
+$0.81$ times the radius for boson exchange at a cutoff $s_{\max}=200\,m_f^2$, and
+between $0.78$ and $0.90$ for any cutoff.  The first excited state appears only
+when the binding reaches about $1.4\,s_{\max}/M$, against $2.6\,m^2/M$ for boson
+exchange.
 
-Variationally, at matched binding energy, the fermion-exchange composite
-has a charge radius $\sim 5.8\times$ smaller than a Yukawa (tree-level
-boson exchange) composite.  For mediator masses above $\sim 3$~GeV, the
-composite is below current experimental limits ($\Lambda > 8$~TeV) on
-lepton compositeness.  At the electroweak scale, the composite charge
-radius is $\sim 800\times$ below the limit.
-The mechanism maps directly onto SUSY QCD (squarks bound by gluino
-exchange), where the Majorana nature of the gluino preserves the
-threshold exponent.  Applied to the sBootstrap pion--muon pairing,
-a gluino mass of $\gtrsim 5$~GeV suffices for undetectability.
+A limit on a composite radius is therefore a limit on the binding.  With the
+charge on the lighter constituent, the published limit on the muon charge radius,
+$2.4\times10^{-4}$~fm, requires $\sqrt{M|E|}\ge 0.41$~TeV for every attractive
+central exchange.  At $|E|=0.05\,m_f$ and $M=m_f$ the mediator, a gluino in
+supersymmetric QCD, then has to be heavier than $1.8$~TeV for any cutoff.
 \end{abstract}
+
+\noindent\textbf{Revision note.}  The version of 13 February 2026 reported
+a radius $5.8$ times smaller than for boson exchange and a minimum mediator
+mass of $3$~GeV.  The first number came from matching the energy of a
+one-exponential trial function: at the coupling used then, the true ground state
+of the loop potential lies more than fifty times deeper.  The second also used
+$\hbar c/(8~\mathrm{GeV})$ for a limit at $8$~TeV; the limits now start from the
+published charge radius of the muon.
+Sections~\ref{sec:bound-state}, \ref{sec:physical}, \ref{sec:susy} and
+\ref{sec:regge} are recomputed from exact solutions, and the text that
+depended on them is corrected.
 
 \tableofcontents
 
@@ -65,32 +79,41 @@ a gluino mass of $\gtrsim 5$~GeV suffices for undetectability.
 Supersymmetric pairing between a composite boson (e.g.\ the pion,
 a $\bar{q}q$ bound state) and a fermion (e.g.\ the muon) predicts,
 by compositeness transfer, that the fermion is also composite.
-Yet the muon is structureless in all scattering experiments to date,
-with limits $\Lambda_\mu > 8$~TeV from LEP contact-interaction
-analyses~\cite{EichtenLanePeskin1983}, corresponding to
-$\sqrt{\vev{r^2}} < 0.025$~fm~\cite{PDG2024}.
+Yet the muon is structureless in all scattering experiments to date.  The L3
+measurement of $e^+e^-\to\mu^+\mu^-$ limits its charge radius to
+$R_\mu<2.4\times10^{-4}$~fm~\cite{L3radius2000}.  Contact interactions, with the
+convention $g^2=4\pi$ of Ref.~\cite{EichtenLanePeskin1983}, are excluded up to
+scales of $9$ to $19$~TeV for the LL, RR, VV and AA muon
+terms~\cite{LEP2combination2013}.
 (A complementary analysis by Bellazzini \textit{et al.}~\cite{Bellazzini2017}
 finds that ``goldstino-compositeness'' of electrons remains compatible with
 data at scales as low as $\sim 2$~TeV.)
 
-This paper resolves the apparent paradox: when binding is mediated by
-\emph{fermionic} exchange (the SUSY partner of gluonic binding), the
-composite particle has a dramatically suppressed form factor compared
-to an equivalent bosonic-exchange composite.  The suppression arises
-from a combination of three effects:
+This paper asks how far \emph{fermionic} exchange, the supersymmetric
+partner of gluonic binding, can shrink such a composite.  Three effects
+shape the potential:
 \begin{enumerate}
 \item \textbf{Selection rule}: Single-fermion exchange between scalar
   sources is forbidden by angular-momentum conservation.  The lightest
   exchange involves a fermion--antifermion pair (one-loop), immediately
   halving the range.
-\item \textbf{Parity-forced centrifugal barrier}: The intrinsic parity
-  $P = (-1)^{L+1}$ of the fermion pair forces P-wave ($L=1$) for
-  natural-parity couplings, adding a centrifugal barrier that
+\item \textbf{Parity-forced centrifugal barrier}: The parity
+  $P = (-1)^{L+1}$ of the fermion pair, which contains the intrinsic factor
+  $-1$, forces a P wave ($L=1$) for
+  positive-parity couplings, adding a centrifugal barrier that
   suppresses the spectral function near threshold.
 \item \textbf{Steeper position-space tail}: The spectral suppression
   translates, via Laplace transform, to an extra power of $1/r$ in the
   long-distance potential.
 \end{enumerate}
+The radius of the bound state depends on one more quantity, the binding
+energy.  Outside the range of the force the wave function falls as
+$\ee^{-\kappa r}$ with $\kappa=\sqrt{2M|E|}$, whatever is exchanged.
+Section~\ref{sec:bound-state} proves three statements at fixed $M$ and $E$: the
+exchange of a fermion pair gives a smaller radius than that of a scalar pair
+or of a single boson of the same mass; the exterior wave function sets a minimum radius for
+every attractive central potential; and fermion exchange attains the minimum
+when its spectral cutoff is removed.
 
 The model we study consists of two scalar bosonic constituents $\phi$
 coupled to a Dirac fermion~$\psi$ via a Yukawa interaction
@@ -112,6 +135,14 @@ The relevant interaction Lagrangian is
   \mathcal{L}_{\text{int}} = g\,\phi_a\,\bar\psi\psi
   \qquad (a = 1, 2).
 \end{equation}
+In the static limit $\phi_a$ is the source density of constituent $a$.  For
+a constituent that survives the exchange the vertex is an effective one,
+$\phi_a^\dagger\phi_a\bar\psi\psi$, generated at second order by a trilinear
+vertex such as the squark--quark--gluino vertex of Section~\ref{sec:susy}.
+We take the two-point function of $\bar\psi\psi$ as the model of the
+exchange.  Its overall strength, including the dimensions of the effective
+vertices, is a free parameter that the binding energy will fix.
+
 At tree level, no static potential is generated between $\phi_1$ and
 $\phi_2$ by single-$\psi$ exchange (the fermion propagator connects
 a $\phi\bar\psi\psi$ vertex to another $\phi\bar\psi\psi$ vertex,
@@ -145,6 +176,20 @@ single boson of mass $m$ is
   V_{\text{Yuk}}(r) = -\frac{g^2}{4\pi}\,\frac{\ee^{-mr}}{r}.
   \label{eq:V-Yukawa}
 \end{equation}
+
+\paragraph{Assumptions.}
+(i) The constituents are static sources for the exchange, and the pair is
+exchanged at one loop, without interaction inside the pair
+(Section~\ref{sec:discussion} estimates that interaction).  (ii) The exchange is
+attractive.  (iii) The composite is an s-wave ground state of the nonrelativistic
+radial equation with reduced mass $M$.  (iv) The spectral integral is cut at
+$s_{\max}$, which marks the momentum where the exchange stops being
+instantaneous.  For constituents of mass of order $M$ it is at most of order
+$M^2$, so the tables with $s_{\max}=200\,m_f^2$ describe constituents with
+$M\gtrsim14\,m_f$.  (v) Composites are compared at equal $M$ and $E$, so the strength of
+each exchange is an output.  Units are $\hbar=c=1$; the spectral function of a
+dimensionless Yukawa coupling has dimension mass$^2$, and each static source
+carries a strength of dimension mass$^{-2}$.
 
 % ====================================================================
 \section{Spectral Function Analysis}
@@ -231,20 +276,19 @@ functions near threshold ($\delta \in [10^{-6}, 10^{-1}]$):
 Spectral function & Measured $\alpha$ & Theory \\
 \midrule
 Fermion, scalar coupling (${}^3P_0$) & 1.4995 & 3/2 \\
-Fermion, pseudoscalar coupling (${}^1S_0$) & 0.4992 & 1/2 \\
+Fermion, pseudoscalar coupling (${}^1S_0$) & 0.5005 & 1/2 \\
 Scalar loop & 0.4995 & 1/2 \\
 \bottomrule
 \end{tabular}
 \end{center}
 \medskip
 
-All three agree with theory to better than 0.1\%.
-This threshold difference is directly observable: Bystritskiy
-\textit{et al.}~\cite{Bystritskiy2005} compared $e^+e^- \to \mu^+\mu^-$
-(fermion pair, $\sigma \propto \beta^3$) with
-$e^+e^- \to \pi^+\pi^-$ (scalar pair, $\sigma \propto \beta$) near
-threshold, confirming the extra $\beta^2$ suppression from the Dirac
-trace structure.
+All three agree with theory to 0.1\%.
+The same counting is visible in $e^+e^-$ annihilation through a virtual
+photon.  The vector current creates a muon pair in the ${}^3S_1$ state,
+with $\sigma\propto\beta$, and a pair of spinless pions in a P wave, with
+$\sigma\propto\beta^3$.  Bystritskiy \textit{et al.}~\cite{Bystritskiy2005}
+compare the two channels near threshold.
 
 \begin{figure}[ht]
 \centering
@@ -274,9 +318,9 @@ total spin $S$ has quantum numbers
   C = (-1)^{L+S}, \qquad
   J \in \{|L-S|,\ldots,L+S\}.
 \end{equation}
-The factor $(-1)^{L+\mathbf{1}}$ (not $(-1)^L$) is the intrinsic parity
-of the fermion--antifermion system: fermion and antifermion have
-\emph{opposite} intrinsic parity (a consequence of the Dirac equation).
+The orbital motion contributes $(-1)^L$.  The remaining factor $-1$ is the
+intrinsic parity of the pair: by the Dirac equation, fermion and antifermion have
+\emph{opposite} intrinsic parities.
 
 \subsection{Threshold behavior}
 
@@ -292,8 +336,8 @@ This is the centrifugal barrier suppression.
 
 \begin{proposition}[Parity-forced threshold classification]
 \label{prop:parity}
-Let a scalar source ($J^P = 0^+$) couple to a fermion--antifermion pair.
-The minimum orbital angular momentum, and hence the threshold behavior,
+Let a source of spin $0$ couple to a fermion--antifermion pair through a vertex
+that conserves parity.  The minimum orbital angular momentum, and hence the threshold behavior,
 depends on the Lorentz structure of the coupling:
 
 \medskip
@@ -374,9 +418,12 @@ $\bar\psi\gamma^\mu\gamma^5\psi$ (axial) & $1^{++}$ & 1 & ${}^3P_1$ & $\delta^{3
 \end{center}
 \medskip
 
-The pattern: couplings with \textbf{natural parity} ($P = (-1)^J$)
-force P-wave or higher; couplings with \textbf{unnatural parity}
-($P = (-1)^{J+1}$) allow S-wave.
+The pattern follows from $P=(-1)^{L+1}$ alone.  A coupling of
+\textbf{positive parity} (scalar, axial) needs odd $L$, hence a P wave or
+higher.  A coupling of \textbf{negative parity} (pseudoscalar, vector)
+allows the S wave.  The axial current has in addition a longitudinal part,
+proportional to $m_f$, that creates the $0^{-+}$ pair in the ${}^1S_0$ wave.
+It drops out between conserved source currents.
 
 % ====================================================================
 \section{Position-Space Potential}
@@ -424,45 +471,36 @@ $V(r) \sim \ee^{-2m_f r}/r^{\alpha+2}$.
 
 \subsection{Numerical verification}
 
-The position-space tails are verified by computing $V(r)$ from the
-spectral integral and fitting the power law of
-$|V|\cdot r \cdot \ee^{2m_f r}$ vs.\ $r$:
+The local power $p(r)=-\dd\ln(|V|\,\ee^{2m_fr})/\dd\ln r$ is computed from the
+spectral integral.  Corrections to the leading tail are of relative order
+$1/r$, and a linear extrapolation in $1/r$ from the last two points gives the
+limit:
 
 \medskip
 \begin{center}
-\begin{tabular}{lcc}
+\begin{tabular}{lcccccc}
 \toprule
-Potential & Measured $p$ & Theory ($\alpha{+}2$) \\
+ & \multicolumn{4}{c}{$p(r)$ at $m_fr$ equal to} & & \\
+Potential & 5 & 20 & 80 & 160 & Limit & Theory ($\alpha{+}2$) \\
 \midrule
-Fermion, scalar coupling & 3.79 & 7/2 = 3.50 \\
-Fermion, pseudoscalar & 2.48 & 5/2 = 2.50 \\
-Scalar loop & 2.56 & 5/2 = 2.50 \\
+Fermion, scalar coupling & 3.670 & 3.546 & 3.512 & 3.506 & 3.5000 & 7/2 \\
+Fermion, pseudoscalar & 2.826 & 2.584 & 2.521 & 2.511 & 2.5000 & 5/2 \\
+Scalar loop & 2.534 & 2.509 & 2.502 & 2.501 & 2.5000 & 5/2 \\
 \bottomrule
 \end{tabular}
 \end{center}
 \medskip
 
-The fermion scalar coupling gives a steeper tail than both the
-pseudoscalar coupling and the scalar loop, confirming the
-parity-forced barrier mechanism.  The measured exponent $p = 3.79$
-exceeds the leading asymptotic prediction $7/2 = 3.50$ due to
-subleading corrections: writing
-$V(r) \sim -C\,\ee^{-2m_f r}/r^{7/2}(1 + c_1/r + \cdots)$, the
-coefficient $c_1$ arises from the next term in the threshold expansion
-of $\sqrt{s} = 2m_f + \delta/(4m_f) - \delta^2/(32m_f^3) + \cdots$.
-At the fitting range $r \sim 5/m_f$, these corrections contribute
-$\sim 10\%$, consistent with the observed deviation.  The leading
-exponent is confirmed independently by the spectral-function fit
-(Table above) to sub-percent precision.
+The scalar coupling has the steepest tail, one full power of $r$ beyond the two
+S-wave cases.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.75\textwidth]{fig_potentials.pdf}
 \caption{Binding potentials at matched binding energy $E = -0.05$.
-The coupling $\lambda$ is tuned for each potential type to produce
-the same ground-state energy.  The fermion-loop potential is more
-localized (shorter range, steeper falloff) despite requiring a
-smaller coupling $\lambda$.}
+The coupling $\lambda$ of each potential is the exact value that puts its
+ground state at this energy (Table~\ref{tab:matched}).  The fermion-loop
+potential has the shortest range and the steepest falloff.}
 \label{fig:potentials}
 \end{figure}
 
@@ -471,116 +509,383 @@ smaller coupling $\lambda$.}
 \label{sec:bound-state}
 % ====================================================================
 
-\subsection{Variational method}
+\subsection{Exact solution at fixed binding energy}
 
-To compare the size of composites bound by different potentials, we use
-the variational method with the hydrogen-like trial wave function
+Let $M$ be the reduced mass and $V=-\lambda\,v(r)$ with $v\ge0$ one of the
+three unit-strength potentials.  The s-wave equation
 \begin{equation}
-  u(r) = r\,\ee^{-\alpha r},
-  \label{eq:trial}
+  -u'' + \kappa^2 u = 2M\lambda\,v(r)\,u,
+  \qquad u(0)=0, \qquad \kappa=\sqrt{2M|E|},
+  \label{eq:radial}
 \end{equation}
-where $\alpha$ is the variational parameter.  This gives analytic
-results for the observables:
+is linear in $\lambda$ once $E$ is fixed.  Its smallest eigenvalue
+$\lambda$ belongs to the nodeless solution, so the ground state is
+identified without a scan.  At finite cutoff $V$ behaves as $-\text{const}/r$ at
+the origin, so the Hamiltonian is self-adjoint on the domain of the kinetic
+energy and bounded below.  We discretize \eqref{eq:radial} with spectral
+elements graded towards the origin and impose the exact exterior solution
+at the outer boundary (script: \texttt{radial\_solver.py}).  The Coulomb
+and Hulth\'en couplings are reproduced to $10^{-12}$.  A Numerov
+integration (\texttt{exact\_size\_ratio.py}) agrees to $10^{-6}$ in
+coupling and radius.
 
-\begin{align}
-  T &= \frac{\alpha^2}{2M_{\text{red}}},
-  \label{eq:T} \\
-  \vev{r^2} &= \frac{3}{\alpha^2},
-  \label{eq:r2} \\
-  F_1(q^2) &= \frac{1}{(1 + q^2/(4\alpha^2))^2}
-  \qquad \text{(dipole form factor)}.
+The reduced mass enters \eqref{eq:radial} only through $\kappa$ and the product
+$M\lambda$.  We compute with $m=m_f=M=1$.  Energies are then in units of
+$m_f^2/M$, lengths in units of $1/m_f$, and for another reduced mass the tabulated
+$\lambda$ scales as $1/M$.  The
+spectral integral of the loop potentials is cut at $s_{\max}=200\,m_f^2$
+unless stated otherwise.  The unit-strength
+potentials are
+\begin{equation}
+  v_{\rm Yuk}=\frac{\ee^{-r}}{4\pi r}, \qquad
+  v_{\rm loop}=\frac{1}{8\pi^2r}\int_4^{s_{\max}}\rho(s)\,\ee^{-\sqrt s\,r}\dd s,
+  \qquad
+  \rho_F=\frac{s\beta^3}{24\pi}, \quad \rho_S=\frac{\beta}{16\pi},
+  \label{eq:unit-potentials}
+\end{equation}
+and $\lambda$ absorbs the couplings and every other constant.  The
+observables are
+\begin{equation}
+  \vev{r^2}=\int_0^\infty r^2u^2\,\dd r, \qquad
+  F_1(q^2)=\int_0^\infty u^2\,\frac{\sin qr}{qr}\,\dd r
+  =1-\tfrac16\,q^2\vev{r^2}+\cdots
   \label{eq:F1}
-\end{align}
-The potential expectation value $\vev{V}$ is computed numerically for
-each potential type.  The total energy
-$E(\alpha) = T + \lambda\vev{V}$
-is minimized over $\alpha$, and the coupling strength $\lambda$ is
-tuned to match a target binding energy.  Note that $\lambda$ is an
-overall potential strength, related to the Lagrangian coupling by
-$\lambda \sim g^4/(16\pi^2)$ for the one-loop fermion potential and
-$\lambda \sim g^2$ for tree-level Yukawa.
+\end{equation}
+for normalized $u$, with $r$ the separation of the constituents.  A
+constituent of mass $m_i$ and charge fraction $e_i/e$ sits at distance
+$(M/m_i)\,r$ from the centre of mass, so the charge radius is
+$\vev{r_{\rm ch}^2}=\sum_i(e_i/e)(M/m_i)^2\vev{r^2}$.  It equals
+$\vev{r^2}$ when the charged constituent is much the lighter one and
+$\tfrac14\vev{r^2}$ for two equal masses.
+
+\subsection{Order of the radii at equal binding energy}
+
+\begin{theorem}[Comparison at equal energy~\cite{AvronHerbstSimon1981,WangJiaWuChen2026}]
+\label{thm:comparison}
+Let $u_1$, $u_2$ be the normalized nodeless s-wave ground states of two
+central potentials $V_1$, $V_2$ with the same reduced mass $M$ and the same
+energy $E<0$.  Let both potentials vanish at infinity, with $rV_i$ bounded near
+the origin.  If $V_1-V_2$ changes sign once, from negative at small $r$ to
+positive at large $r$, then $u_1/u_2$ is nonincreasing and
+$\vev{f}_1\le\vev{f}_2$ for every nondecreasing function $f(r)$.  In particular
+$\vev{r^n}_1\le\vev{r^n}_2$ for all $n>0$.
+\end{theorem}
+
+\begin{proof}
+The Wronskian $W=u_1'u_2-u_1u_2'$ vanishes at $r=0$ and at infinity, and
+$W'=2M(V_1-V_2)\,u_1u_2$.  It first decreases from zero and then increases to
+zero, so $W\le0$ and $(u_1/u_2)'=W/u_2^2\le0$.  The ratio of the normalized
+densities $u_1^2$ and $u_2^2$ is then nonincreasing.  Hence $u_1^2$ gives every
+interval $[0,a]$ at least the weight that $u_2^2$ gives it, and the mean of a
+nondecreasing function is at most as large.
+\end{proof}
+
+This comparison is known.  A.~Martin proved it for even potentials on a line,
+as reported in Sect.~3 of Ref.~\cite{AvronHerbstSimon1981}; the radial form is
+contained in Theorem~3 of Ref.~\cite{WangJiaWuChen2026}, and
+Ref.~\cite{QuiggRosner1979} has a differential version.  The proof is included
+because the ordering below rests on it.  We have found no earlier statement of
+that ordering.
+
+\begin{corollary}[Superpositions of Yukawa potentials]
+\label{cor:ordering}
+Let $V_i(r)=-\lambda_i\int\rho_i(s)\,\ee^{-\sqrt s\,r}\dd s/r$ with
+$\rho_i\ge0$ of finite total weight, and let $\rho_1/\rho_2$ be nondecreasing in
+$s$, in the sense $\rho_1(a)\rho_2(b)\le\rho_1(b)\rho_2(a)$ for $a<b$.  At equal $M$
+and $E$ every moment satisfies $\vev{r^n}_1\le\vev{r^n}_2$.  For fermion-pair,
+scalar-pair and single-boson exchange with one mediator mass this gives, at every
+binding energy and for every cutoff,
+\begin{equation}
+  R_{\text{fer}}(s_{\max})\ \le\ R_{\text{scl}}(s_{\max})\ \le\
+  R_{\text{Yuk}}(2m_f)\ \le\ R_{\text{Yuk}}(m_f),
+  \label{eq:ordering}
+\end{equation}
+and $R_{\text{fer}}$, $R_{\text{scl}}$ decrease when $s_{\max}$ is raised.
+\end{corollary}
+
+\begin{proof}
+Write $V_i=-\lambda_iv_i$.  The logarithmic derivative of $v_1/v_2$ is
+$\vev{\sqrt s}_{2,r}-\vev{\sqrt s}_{1,r}$, where the averages use the weights
+$\rho_i\,\ee^{-\sqrt s\,r}$.  These weights have the same nondecreasing ratio as
+the $\rho_i$, so the first average is at most the second and $v_1/v_2$ is
+nonincreasing.  Then $V_1-V_2=-\lambda_2v_2\,[\lambda_1v_1/(\lambda_2v_2)-1]$ changes
+sign at most once, from negative to positive.  It does change sign unless it
+vanishes, because $\int(V_1-V_2)u_1u_2\,\dd r=0$ by $W(\infty)=W(0)$.
+Theorem~\ref{thm:comparison} applies.  The ratios needed are nondecreasing:
+$\rho_F/\rho_S\propto s-4m_f^2$; a spectral function cut at a higher
+$s_{\max}$ against the same function cut lower; and any density supported at
+$s\ge4m_f^2$ against a single mass $\sqrt s\le2m_f$.
+\end{proof}
+
+The parity barrier therefore makes the fermion-exchange composite the smaller
+one at every binding energy, for any short-distance factor common to both spectral
+functions.  The next result bounds how much smaller it can be.
+
+\subsection{Radius and binding energy}
+
+\begin{theorem}[Minimum and maximum radius]
+\label{thm:radius}
+Let $u$ be the normalized nodeless s-wave ground state of energy $E<0$ in a
+central potential $V$ that vanishes at infinity, with $rV$ bounded near the
+origin, and let $\kappa=\sqrt{2M|E|}$.
+\begin{enumerate}
+\item[(a)] If $V(r)\le0$ for all $r$, then $u(r)\,\ee^{\kappa r}$ is
+nondecreasing and
+\begin{equation}
+  \vev{r^n}\ \ge\ \frac{n!}{(2\kappa)^n}\quad(n\ge1),
+  \qquad\text{in particular}\qquad
+  \sqrt{\vev{r^2}}\ \ge\ \frac{1}{\sqrt2\,\kappa}.
+  \label{eq:lower}
+\end{equation}
+\item[(b)] If in addition $A=\lim_{r\to\infty}u\,\ee^{\kappa r}$ is finite,
+then
+\begin{equation}
+  1\ \le\ 2\kappa^2\vev{r^2}\ \le\ \frac{A^2}{2\kappa}.
+  \label{eq:anc}
+\end{equation}
+\item[(c)] For $V$ of any sign, if no P-wave level is bound, then
+$\sqrt{\vev{r^2}}\le\sqrt3/\kappa$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For $r>0$ the logarithmic derivative $w=u'/u$ obeys
+$w'=\kappa^2+2MV-w^2\le\kappa^2-w^2$.  Suppose $w(r_1)<-\kappa$.  Then $w$
+decreases beyond $r_1$ and $w'\le\kappa^2-w^2<0$ drives it to $-\infty$ at a
+finite radius, where $u$ would vanish.  The ground state has no node, so
+$w\ge-\kappa$ and $(u\,\ee^{\kappa r})'\ge0$.  Compare the density $u^2$
+with the normalized density $p_0=2\kappa\,\ee^{-2\kappa r}$.  Their ratio is
+nondecreasing, so $u^2$ gives no more weight than $p_0$ to any interval
+$[0,a]$, and the mean of every nondecreasing function is at least its mean
+under $p_0$.  For $r^n$ the latter is $n!/(2\kappa)^n$.
+
+(b) By (a), $u\le A\,\ee^{-\kappa r}$.  Normalization gives
+$1\le A^2/(2\kappa)$, and
+$\vev{r^2}\le A^2\int_0^\infty r^2\ee^{-2\kappa r}\dd r=A^2/(4\kappa^3)$.
+
+(c) The Thomas--Reiche--Kuhn sum rule reads
+$\sum_n(E_n-E)\,|\langle n|z|0\rangle|^2=1/(2M)$.  The state $z|0\rangle$ is
+a P wave.  Without a bound P-wave level its spectral weight lies at
+$E_n\ge0$, so $|E|\vev{z^2}\le1/(2M)$ and
+$\vev{r^2}=3\vev{z^2}\le3/\kappa^2$~\cite{BertlmannMartin1980}.
+\end{proof}
+
+The case $n=2$ of (a) is a known bound.  Lassaut, Keriaki and
+Lombard~\cite{LassautKeriakiLombard1998} obtain it from the limit of weak
+binding, and Brau~\cite{Brau2004} proves it for s waves when $6V+rV'\le0$ for all
+$r$, a condition that a Yukawa potential violates beyond five times its range.
+Here $V\le0$ suffices, and every moment is covered.  A repulsive core is allowed
+as well: if $V\ge0$ for $r<r_c$ and $V\le0$ beyond, $u$ is convex and increasing in
+the core, and the argument for (a) applies outside it.  The right side of (b) is the
+zero-range formula for the deuteron radius~\cite{FriarMartorellSprung1997}, and
+(c) is the inequality of Bertlmann and Martin at threshold.
+
+The hypothesis $V\le0$ holds for exchanges with positive spectral weight between
+a constituent and its antiparticle.  For a static quark--antiquark pair in a
+gauge theory it follows from reflection positivity, which makes the potential
+nondecreasing in $r$~\cite{Bachas1986}, hence $V\le0$ once $V(\infty)=0$.
+
+Equality in \eqref{eq:lower} belongs to the zero-range limit, where the
+constituents spend no time inside the force and
+$F_1=(2\kappa/q)\arctan(q/2\kappa)$.  This limit is the smallest state in the
+order of Theorem~\ref{thm:comparison}.  Two consequences follow at once.  Two
+composites with the same $M$ and $E$, both bound by attractive central
+potentials without a P-wave level, have radii within a factor
+$\sqrt6=2.45$ of each other.  And a radius limit is a binding limit:
+$\sqrt{\vev{r^2}}<R$ requires $4M|E|>1/R^2$.
 
 \subsection{Results at matched binding energy}
 
-The following table shows the variational results for three potential
-types at binding energy $E = -0.05$ (in natural units $m_f = 1$):
+Table~\ref{tab:matched} gives the exact ground states at $E=-0.05$, where
+the minimum radius \eqref{eq:lower} is $2.236$.
 
-\medskip
-\begin{center}
+\begin{table}[ht]
+\centering
 \begin{tabular}{lccccc}
 \toprule
-Potential & $\lambda$ & $\alpha$ & $R_{\text{rms}}$
-  & $\vev{r^2}$ & $q_{1\%}$ \\
+Potential & $\lambda$ & $R_{\text{rms}}$
+  & $\vev{r^2}$ & $q_{1\%}$ & $R_{\text{rms}}/R_{\min}$ \\
 \midrule
-Yukawa (tree boson) & $1.5 \times 10^1$
-  & 0.833 & 2.079 & 4.32 & 0.118 \\
-Scalar loop & $2.0 \times 10^2$
-  & 3.690 & 0.469 & 0.220 & 0.524 \\
-Fermion loop (scalar cpg) & $3.8 \times 10^0$
-  & 4.829 & 0.359 & 0.129 & 0.686 \\
+Yukawa (tree boson) & $14.93$ & 2.863 & 8.199 & 0.0860 & 1.281 \\
+Scalar loop & $164.0$ & 2.349 & 5.517 & 0.1051 & 1.050 \\
+Fermion loop (scalar cpg) & $3.030$ & 2.311 & 5.343 & 0.1069 & 1.034 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\medskip
+\caption{Exact ground states at $E=-0.05\,m_f^2/M$ and $s_{\max}=200\,m_f^2$.
+$R_{\text{rms}}=\sqrt{\vev{r^2}}$ is in units of $1/m_f$, $q_{1\%}$ is the
+momentum transfer in units of $m_f$ at which $1-F_1=1\%$, and
+$R_{\min}=1/(\sqrt2\,\kappa)$.}
+\label{tab:matched}
+\end{table}
 
-Here $R_{\text{rms}} = \sqrt{\vev{r^2}}$ is in units of $1/m_f$, and
-$q_{1\%}$ is the momentum transfer at which $|F_1 - 1| = 1\%$.
+The fermion-exchange composite has $0.807$ times the radius of the Yukawa
+composite and $0.652$ times its $\vev{r^2}$.  Resolving its structure at the
+$1\%$ level takes $1.24$ times the momentum transfer
+(Figure~\ref{fig:formfactor}).  It lies $3.4\%$ above the minimum radius,
+against $28\%$ for the Yukawa composite.
 
-\paragraph{Key ratios (fermion / Yukawa):}
-\begin{itemize}
-\item $R_{\text{rms}}$: $0.17 \Rightarrow$ fermion composite is
-  \textbf{5.8$\times$ smaller}
-\item $\vev{r^2}$: $0.030 \Rightarrow$ \textbf{34$\times$ suppressed}
-\item $q_{1\%}$: $5.8 \Rightarrow$ need \textbf{5.8$\times$ higher
-  momentum transfer} to resolve structure
-\end{itemize}
+The ratio factorizes into three steps.  Doubling
+the exchanged mass from $m_f$ to $2m_f$ multiplies the radius by $0.902$.
+Spreading the exchange over the two-particle continuum of a scalar pair
+gives a further $0.909$.  The parity barrier contributes
+$R_{\text{fer}}/R_{\text{scl}}=0.984$.
 
-\paragraph{Parity barrier effect (fermion / scalar loop):}
-$R_{\text{fer}}/R_{\text{scl}} = 0.76$, confirming an additional
-$\sim 30\%$ size reduction from the parity-forced centrifugal barrier.
+\paragraph{The one-exponential ansatz.}
+The trial function $u=r\,\ee^{-\alpha r}$ uses a single length for the core
+and for the tail.  For a short-range force these lengths differ widely, and
+the variational energy lies far above the true one.  Matching that energy to
+$E=-0.05$ gives $\lambda=3.50$ for the fermion loop, where the exact ground
+state has $E_0=-1.26$, twenty-five times deeper.  The February 2026 version
+evaluated the same integrals on a coarse grid and obtained $\lambda=3.77$, where
+$E_0=-2.77$.  Its ratio $0.173$ (exactly evaluated, the ansatz gives $0.156$)
+compares states of very different binding.  Theorem~\ref{thm:radius}
+excludes both values: at equal binding energy the ratio is at least
+$1/\sqrt6=0.408$.
 
 \subsection{Scaling with binding energy}
 
-The size ratios are relatively stable across binding energies:
-
 \medskip
 \begin{center}
-\begin{tabular}{lcccc}
+\small
+\begin{tabular}{lccccccc}
 \toprule
-$E$ & $R_{\text{fer}}/R_{\text{Yuk}}$
+& \multicolumn{2}{c}{$R_{\text{fer}}/R_{\text{Yuk}}$} & & & & & \\
+$E$ & $s_{\max}=200$ & all cutoffs
   & $\vev{r^2}$ ratio
   & $q_{1\%}$ ratio
-  & $R_{\text{fer}}/R_{\text{scl}}$ \\
+  & $R_{\text{fer}}/R_{\text{scl}}$
+  & $R_{\text{fer}}/R_{\min}$
+  & $R_{\text{Yuk}}/R_{\min}$ \\
 \midrule
-$-0.01$ & 0.128 & 0.016 & 7.8 & 0.76 \\
-$-0.05$ & 0.173 & 0.030 & 5.8 & 0.76 \\
-$-0.10$ & 0.203 & 0.041 & 4.9 & 0.77 \\
-$-0.50$ & 0.305 & 0.093 & 3.3 & 0.82 \\
+$-0.01$ & 0.891 & 0.877--0.941 & 0.793 & 1.12 & 0.992 & 1.015 & 1.140 \\
+$-0.05$ & 0.807 & 0.781--0.902 & 0.652 & 1.24 & 0.984 & 1.034 & 1.281 \\
+$-0.10$ & 0.767 & 0.732--0.886 & 0.588 & 1.31 & 0.979 & 1.047 & 1.366 \\
+$-0.50$ & 0.684 & 0.621--0.867 & 0.467 & 1.47 & 0.965 & 1.101 & 1.611 \\
+$-2.00$ & 0.644 & 0.543--0.874 & 0.415 & 1.56 & 0.954 & 1.186 & 1.842 \\
 \bottomrule
 \end{tabular}
 \end{center}
 \medskip
 
-The suppression is strongest at weak binding (large composites), where
-the long-distance tail dominates the wave function
-(Figure~\ref{fig:binding}).
+The third column is the range that Corollary~\ref{cor:ordering} and
+Theorem~\ref{thm:radius} allow for any cutoff, from
+$R_{\min}/R_{\text{Yuk}}(m_f)$ to $R_{\text{Yuk}}(2m_f)/R_{\text{Yuk}}(m_f)$.  At
+weak binding all ratios tend to one, because the exterior wave function
+dominates and depends only on $\kappa$.  In the range of the table the potentials
+separate as the binding grows and the core becomes important
+(Figure~\ref{fig:binding}).  At $s_{\max}=200\,m_f^2$ the ratio
+$R_{\text{fer}}/R_{\text{Yuk}}$ has its minimum, $0.64$, near
+$|E|=4\,m_f^2/M$.  It rises again for deeper binding, where both cores become
+Coulombic.
+
+\subsection{Removing the spectral cutoff}
+\label{sec:cutoff}
+
+The one-loop spectral function grows as $s$, so the potential behaves as
+$1/r^5$ between $1/\sqrt{s_{\max}}$ and $1/m_f$, and the limit
+$s_{\max}\to\infty$ at fixed $\lambda$ has no ground state.  At fixed $E$ the
+limit exists.
+
+\begin{proposition}[Cutoff removal at fixed binding energy]
+\label{prop:cutoff}
+Let $\rho\ge0$ be supported at $s\ge s_0>0$ and satisfy
+$\int^\infty\rho(s)\,\dd s/s=\infty$ and
+$\int\rho(s)\,\ee^{-\sqrt s\,r}\dd s<\infty$ for every $r>0$.  Let
+$\lambda(s_{\max})$ be the coupling whose ground state has energy $E$.  As
+$s_{\max}\to\infty$, $\lambda\to0$ and
+$\vev{r^2}\to1/(2\kappa^2)$, independently of the mediator mass.
+\end{proposition}
+
+\begin{proof}
+For any trial function the variational principle gives
+$\lambda\le\langle T+|E|\rangle/\langle v\rangle$.  With
+$u\propto r\,\ee^{-br}$ one finds
+\[
+  \langle v\rangle=\frac{b^3}{2\pi^2}
+  \int\frac{\rho(s)\,\dd s}{(\sqrt s+2b)^2},
+\]
+which diverges with $s_{\max}$.  Hence $\lambda\to0$.  Fix $a>0$ and let
+$\epsilon(r)=2M\lambda v(r)$.  On $r\ge a$ the unit potential $v$ is bounded
+by its finite limit, so $\delta=\int_a^\infty\epsilon\,\dd r/(2\kappa)\to0$.
+The integral equation
+\[
+  u(r)=A\,\ee^{-\kappa r}
+  -\int_r^\infty\frac{\sinh\kappa(r'-r)}{\kappa}\,
+  \epsilon(r')\,u(r')\,\dd r'
+\]
+and $u\le A\,\ee^{-\kappa r}$ give
+$u(r)\ge A(1-\delta)\,\ee^{-\kappa r}$ for $r\ge a$.  Normalization then
+yields $A^2/(2\kappa)\le\ee^{2\kappa a}/(1-\delta)^2$.  Let
+$s_{\max}\to\infty$ and then $a\to0$: $A^2/(2\kappa)\to1$, and
+\eqref{eq:anc} closes on $2\kappa^2\vev{r^2}=1$.
+\end{proof}
+
+The state converges as well.  With $u_0=\sqrt{2\kappa}\,\ee^{-\kappa r}$ the same
+bounds give $\langle u,u_0\rangle\ge(1-\delta)\,\ee^{-2\kappa a}$, so $u\to u_0$ in
+$L^2$ and $F_1$ converges uniformly in $q$.  The limit is the bound state of the
+point interaction with boundary condition $u'(0)=-\kappa u(0)$, whose only
+parameter is the scattering length $1/\kappa$.
+
+The fermion and scalar loops both satisfy the hypotheses.  Numerically, at
+$E=-0.05$:
+
+\medskip
+\begin{center}
+\begin{tabular}{rccccc}
+\toprule
+$s_{\max}/m_f^2$ & $\lambda$ & $R_{\text{fer}}$
+ & $R_{\text{fer}}/R_{\text{Yuk}}$ & $R_{\text{fer}}/R_{\min}$
+ & $A^2/(2\kappa)$ \\
+\midrule
+$4^+$ & $\infty$ & 2.5828 & 0.9020 & 1.1551 & 1.3500 \\
+$10$ & $1315$ & 2.4901 & 0.8697 & 1.1136 & 1.2467 \\
+$50$ & $31.15$ & 2.3730 & 0.8288 & 1.0613 & 1.1275 \\
+$200$ & $3.030$ & 2.3115 & 0.8073 & 1.0337 & 1.0688 \\
+$500$ & $0.7226$ & 2.2856 & 0.7982 & 1.0221 & 1.0449 \\
+$2000$ & $8.714\times10^{-2}$ & 2.2616 & 0.7899 & 1.0114 & 1.0230 \\
+$10^4$ & $7.688\times10^{-3}$ & 2.2477 & 0.7850 & 1.0052 & 1.0104 \\
+$10^5$ & $2.418\times10^{-4}$ & 2.2398 & 0.7822 & 1.0017 & 1.0033 \\
+$10^6$ & $7.635\times10^{-6}$ & 2.2372 & 0.7813 & 1.0005 & 1.0010 \\
+$\infty$ & $0$ & 2.2361 & 0.7809 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+The first line is the limit $s_{\max}\to4m_f^2$, where the loop reduces to a
+Yukawa potential of mass $2m_f$.  From there the ratio decreases monotonically
+to $R_{\min}/R_{\text{Yuk}}$ (Figure~\ref{fig:cutoff}).  At large cutoff the
+relative excess $R_{\text{fer}}/R_{\min}-1$ falls as
+$0.525\,m_f/\sqrt{s_{\max}}$ at this energy.  Holding the
+binding energy fixed is thus a sufficient short-distance prescription, and in
+the limit the radius carries no memory of the mediator.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_cutoff.pdf}
+\caption{Dependence on the spectral cutoff.  Left: radius at $E=-0.05$ in units
+of the Yukawa radius, between the limits set by Corollary~\ref{cor:ordering}
+and Theorem~\ref{thm:radius}.  Right: ground-state binding energy at which the
+2s level appears (Section~\ref{sec:regge}).  Below each line the composite has a
+single bound level.}
+\label{fig:cutoff}
+\end{figure}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.75\textwidth]{fig_formfactor.pdf}
-\caption{Form factors $F_1(q^2)$ at matched binding energy $E = -0.05$.
-The fermion-loop composite (red, dash-dot) stays close to the
-point-particle value $F_1 = 1$ over a much wider $q$~range than the
-Yukawa composite (blue, solid).}
+\caption{Exact form factors $F_1(q^2)$ at matched binding energy
+$E=-0.05$.  The thin line is the zero-range limit
+$(2\kappa/q)\arctan(q/2\kappa)$.}
 \label{fig:formfactor}
 \end{figure}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.75\textwidth]{fig_binding_scan.pdf}
-\caption{Size ratios vs.\ binding energy.  The fermion-loop composite
-is always smaller than the Yukawa composite, with the suppression
-most pronounced at weak binding where the tail dominates.}
+\caption{Size ratios vs.\ binding energy.  The fermion-loop composite stays
+close to the minimum radius $R_{\min}=1/(\sqrt2\,\kappa)$; in the range shown, its
+advantage over the Yukawa composite grows with the binding.}
 \label{fig:binding}
 \end{figure}
 
@@ -589,151 +894,170 @@ most pronounced at weak binding where the tail dominates.}
 \label{sec:physical}
 % ====================================================================
 
+In this section one constituent is charged and the other neutral, so that no
+Coulomb force acts between them, and $R_{\text{rms}}$ is identified with the charge
+radius, as holds when the charged constituent is much the lighter one.  In general
+a limit $r$ on the charge radius gives $4M|E|\ge c\,(\hbar c/r)^2$ with
+$c=\sum_i(e_i/e)(M/m_i)^2$.  For equal masses $c=\tfrac14$, and the radii and the
+mass limits below are halved.  A charge on the heavy constituent hides the
+separation.
+
 \subsection{Calibration to pion}
 
-To set the mass scale, we identify the Yukawa composite with the pion
-($R_{\text{rms}} = r_\pi = 0.659$~fm).  This gives an implied
+To set the mass scale, we identify the Yukawa composite at $E=-0.05$ with
+the pion ($R_{\text{rms}} = r_\pi = 0.659$~fm~\cite{PDG2024}).  This gives an implied
 mediator mass
 \begin{equation}
   m_f = \frac{R_{\text{Yuk}} \cdot \hbar c}{r_\pi}
-  = \frac{2.079 \times 197.3~\text{MeV\,fm}}{0.659~\text{fm}}
-  \approx 623~\text{MeV}.
+  = \frac{2.863 \times 197.3~\text{MeV\,fm}}{0.659~\text{fm}}
+  \approx 857~\text{MeV}.
 \end{equation}
-
 The fermion composite then has
 \begin{equation}
   r_{\text{fer}} = R_{\text{fer}} \cdot
   \frac{\hbar c}{m_f}
-  = 0.359 \times \frac{197.3}{623}~\text{fm}
-  \approx 0.114~\text{fm}.
+  = 2.311 \times \frac{197.3}{857}~\text{fm}
+  \approx 0.53~\text{fm}.
 \end{equation}
 
 \subsection{Comparison to experimental limits}
 
-The experimental limit on muon compositeness from LEP
-contact-interaction analyses is $\Lambda > 8$~TeV, giving
+Two limits on the muon are available.  The first is a limit on the radius
+itself.  L3 fitted $e^+e^-\to\mu^+\mu^-$ above the Z pole with a form factor
+$F=1+q^2R^2/6$ for each fermion and found, at 95\% confidence,
 \begin{equation}
-  r_{\mu} < \frac{\hbar c}{\Lambda}
-  = \frac{197.3~\text{MeV\,fm}}{8000~\text{MeV}}
-  \approx 0.025~\text{fm}.
+  R_\mu < 2.4\times10^{-4}~\text{fm}
+  \label{eq:muon-radius}
 \end{equation}
+for equal electron and muon radii, and $\sqrt2$ times more for a pointlike
+electron~\cite{L3radius2000}.  This $R$ is the charge radius computed here.  The
+second is a contact scale $\Lambda$, defined with $g^2=4\pi$.  Read as a length,
+$\Lambda=8$~TeV gives
+\begin{equation}
+  \frac{\hbar c}{\Lambda}
+  = \frac{197.3~\text{MeV\,fm}}{8\times10^{6}~\text{MeV}}
+  = 2.5\times10^{-5}~\text{fm},
+\end{equation}
+which we call the contact length.  This reading assumes that the constituents of
+the two leptons scatter with strength $4\pi$ at the distance $r$.  At the
+pion-calibrated scale the fermion-exchange composite is $2\times10^3$ times
+larger than \eqref{eq:muon-radius}.
 
-At the pion-calibrated scale ($m_f \approx 623$~MeV):
+Theorem~\ref{thm:radius} turns a radius limit $r$ into a statement about binding
+that holds for every attractive central exchange:
 \begin{equation}
-  r_{\text{fer}} \approx 0.114~\text{fm}
-  \quad > \quad r_{\mu,\text{limit}} \approx 0.025~\text{fm}
-  \qquad \text{\textbf{(detectable)}}.
+  \sqrt{M|E|}\ \ge\ \frac{\hbar c}{2r}\ =\
+  \begin{cases}
+  0.41~\text{TeV}, & r=2.4\times10^{-4}~\text{fm},\\
+  4~\text{TeV}, & r=\hbar c/(8~\text{TeV}).
+  \end{cases}
+  \label{eq:binding-limit}
 \end{equation}
-
-Thus, at QCD-scale mediator masses, even the fermionic composite
-would be visible.  However, the composite size scales as $1/m_f$:
-\begin{equation}
-  \vev{r^2}(m_f) = \vev{r^2}_{\text{ref}}
-  \times \left(\frac{m_{f,\text{ref}}}{m_f}\right)^{\!2}.
-\end{equation}
+Of the exchanges compared, fermion-pair exchange needs the least binding, since it
+nearly saturates the bound.  Within the nonrelativistic range $|E|\lesssim M/2$ the reduced mass
+of the constituents has to exceed $0.58$~TeV for the radius limit.
 
 \subsection{Minimum mediator mass for undetectability}
 
-Setting $\vev{r^2}(m_f) = \vev{r^2}_{\text{limit}}$:
-\begin{equation}
-  m_f^{\text{min}} = m_{f,\text{ref}}
-  \times \sqrt{\frac{\vev{r^2}_{\text{ref}}}
-  {\vev{r^2}_{\text{limit}}}}
-  = 623 \times \sqrt{\frac{0.0129}{6.08 \times 10^{-4}}}
-  \approx 2900~\text{MeV} \approx 2.9~\text{GeV}.
-  \label{eq:m-min}
-\end{equation}
+For $M=m_f$ and fixed $|E|/m_f$ the radius scales as $1/m_f$, and a limit $r$
+is reached at $m_f^{\min}=(m_fR_{\text{fer}})\,\hbar c/r$.  The pair threshold
+$2m_f$ then exceeds $M$, so the static potential is an extrapolation and singles
+out no cutoff.  Corollary~\ref{cor:ordering} and Theorem~\ref{thm:radius} give the
+range for any cutoff, from the zero-range state to a Yukawa potential of mass
+$2m_f$:
 
-\textbf{For mediator masses above $\sim 3$~GeV, the fermion-exchange
-composite is below current experimental limits.}
+\medskip
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & & \multicolumn{2}{c}{$m_f^{\min}$ for} \\
+$|E|/m_f$ & $m_fR_{\text{fer}}$, any cutoff
+ & $r=2.4\times10^{-4}$~fm & $r=\hbar c/(8~\text{TeV})$ \\
+\midrule
+0.05 & 2.236--2.583 & $1.84$--$2.12$~TeV & $17.9$--$20.7$~TeV \\
+0.5  & 0.707--0.987 & $0.58$--$0.81$~TeV & $5.7$--$7.9$~TeV \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
 
-\subsection{At the electroweak scale}
-
-For a mediator at the electroweak scale ($m_f = 100$~GeV):
-\begin{equation}
-  \vev{r^2}_{\text{EW}}
-  = 1.29 \times 10^{-2}~\text{fm}^2
-  \times \left(\frac{623}{10^5}\right)^{\!2}
-  \approx 5.0 \times 10^{-7}~\text{fm}^2,
-\end{equation}
-which is $\sim 800\times$ below the experimental limit.
+\noindent
+With $M=m_f$, a mediator near the TeV scale and a comparable binding energy are
+needed to bring the fermion-exchange composite below the published radius limit.
+At $m_f=100$~GeV and $|E|=0.05\,m_f$ the radius is $18$ to $21$ times above it
+(Figure~\ref{fig:scaling}).  For heavier constituents the condition is on
+$\sqrt{M|E|}$ alone.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.75\textwidth]{fig_scaling.pdf}
-\caption{Composite charge radius vs.\ mediator mass.  The horizontal
-line is the experimental muon compositeness limit ($\Lambda > 8$~TeV).
-At $m_f \gtrsim 3$~GeV, the fermion-loop composite drops below the
-limit.}
+\caption{Composite radius vs.\ mediator mass at $|E|=0.05\,m_f$, $M=m_f$.  The
+band covers fermion-pair exchange with any cutoff.  Solid horizontal line: the muon
+radius limit \eqref{eq:muon-radius}, which the band reaches between $1.84$ and
+$2.12$~TeV.  Dashed line: the contact length $\hbar c/(8~\text{TeV})$.}
 \label{fig:scaling}
 \end{figure}
 
-\subsection{Prediction for the anomalous magnetic moment}
+\subsection{Anomalous magnetic moment}
 
-The Brodsky--Drell bound~\cite{BrodskyDrell1980} relates compositeness
+The Brodsky--Drell estimate~\cite{BrodskyDrell1980} relates compositeness
 to the anomalous magnetic moment: a composite fermion with charge
 radius $\sqrt{\vev{r^2}}$ contributes
 \begin{equation}
   \delta a_\mu \sim \frac{m_\mu^2\,\vev{r^2}}{3},
   \label{eq:delta-a}
 \end{equation}
-where the factor of $1/3$ is model-dependent (exact for a dipole form
-factor).  Current experimental precision from Fermilab
-E989~\cite{PDG2024} constrains $|\delta a_\mu| \lesssim 2 \times 10^{-9}$.
-
-For the fermion-exchange composite at the critical mediator mass
-$m_f = 2.9$~GeV (Eq.~\ref{eq:m-min}):
+where the factor of $1/3$ is model-dependent.  The dependence on $m_\mu^2$ holds
+when a chiral symmetry protects the mass; a linear dependence would give a much
+stronger limit.  At the radius limit \eqref{eq:muon-radius} this is
 \begin{equation}
-  \delta a_\mu \sim \frac{(106~\text{MeV})^2
-  \times (0.025~\text{fm})^2/(\hbar c)^2}{3}
-  \sim 1.2 \times 10^{-8},
+  \delta a_\mu \sim \frac{1}{3}
+  \left(\frac{105.7~\text{MeV}\times2.4\times10^{-4}~\text{fm}}
+  {197.3~\text{MeV\,fm}}\right)^{\!2}
+  \approx 5.5\times10^{-9}.
 \end{equation}
-which is at the boundary of current precision.  At the electroweak
-scale ($m_f = 100$~GeV):
-\begin{equation}
-  \delta a_\mu \sim 1.5 \times 10^{-14},
-\end{equation}
-far below any foreseeable measurement.  The mechanism thus predicts
-that g-2 deviations from compositeness, if present, are at most
-$\sim 10^{-8}$ for mediator masses $\gtrsim 3$~GeV.
+The measured moment~\cite{MuonG2_2025} exceeds the Standard Model
+value~\cite{WhitePaper2025} by $38(63)\times10^{-11}$, so that
+$|\delta a_\mu|\lesssim1.6\times10^{-9}$ at 95\% confidence.  In this estimate the
+moment gives $r\lesssim1.3\times10^{-4}$~fm and $\sqrt{M|E|}\gtrsim0.76$~TeV, the
+same order as the direct limit.
 
 \subsection{Form factor at experimental energies}
 
-The momentum transfer at which $F_1$ deviates from~1 by 1\% is:
+The momentum transfer at which $F_1$ deviates from~1 by 1\% is, at the
+pion-calibrated mass,
 \begin{align}
-  q_{1\%}^{\text{Yuk}} &= 0.118 \times 623~\text{MeV}
+  q_{1\%}^{\text{Yuk}} &= 0.0860 \times 857~\text{MeV}
   \approx 74~\text{MeV}, \\
-  q_{1\%}^{\text{fer}} &= 0.686 \times 623~\text{MeV}
-  \approx 427~\text{MeV}.
+  q_{1\%}^{\text{fer}} &= 0.1069 \times 857~\text{MeV}
+  \approx 92~\text{MeV}.
 \end{align}
-LEP operated at $q_{\text{max}} \sim 100$~GeV, which is
-$234\times$ above the fermion composite's resolution scale at
-$m_f = 623$~MeV.  At $m_f > 3$~GeV, the resolution scale exceeds
-LEP's reach.
+A measurement at $q=100$~GeV with $1\%$ sensitivity resolves the
+fermion-exchange composite for all $m_f<0.9$~TeV at $|E|=0.05\,m_f$ and
+$M=m_f$.
 
 % ====================================================================
 \section{Universality: Boson vs.\ Fermion Constituents}
 \label{sec:universality}
 % ====================================================================
 
-A natural question is whether the form factor suppression depends on
-the spin of the \emph{constituents} (the particles being bound), or
-only on the spin of the \emph{exchange} particle.  We now show that
-the central potential---and hence the form factor at leading
-order---is universal: it depends only on the exchange mechanism.
+Does the size depend on the spin of the \emph{constituents}, or only on
+the spin of the \emph{exchanged} particles?  In the static limit the central
+potential, and with it the form factor at leading order, depends only on the
+exchange.
 
-\subsection{Composite boson: two bosons + fermion exchange}
+\subsection{Two bosons with fermion-pair exchange}
 
 This is the case analyzed in Sections~\ref{sec:spectral}--\ref{sec:bound-state}.
 Two scalar sources $\phi_1, \phi_2$ interact via one-loop fermion pair
 exchange.  The spectral function is $\rho_F(\delta) \propto \delta^{3/2}$,
-and the composite charge radius is $\sim 5.8\times$ smaller than Yukawa.
+and the composite radius at $E=-0.05$ is $0.81$ times the Yukawa radius.
 
-\subsection{Composite fermion: two fermions + fermion exchange}
+\subsection{Two fermions with fermion-pair exchange}
 
 Consider instead two fermionic constituents $\psi_1, \psi_2$ (like
-quarks) interacting via one-loop fermion exchange.  In a SUSY context,
-this corresponds to quarks bound by gluino exchange (there is no direct
+quarks) that exchange a fermion pair at one loop.  In a SUSY context,
+this corresponds to quarks bound by gluino pairs (there is no direct
 quark--quark--gluino vertex in SUSY; the coupling goes through a
 squark, requiring at least one loop).
 
@@ -750,12 +1074,12 @@ a property of the internal loop.
 Therefore, the static central potential between fermionic sources has
 the \textbf{same spectral function} as between bosonic sources:
 \begin{equation}
-  \rho^{(\text{fermion sources})}(s) = C_F \times
+  \rho^{(\text{fermion sources})}(s) = N_s \times
   \rho^{(\text{boson sources})}(s),
 \end{equation}
-where $C_F$ is a constant factor from the external spinor contractions.
-The threshold behavior, position-space tail, and form factor suppression
-ratio are all unchanged.
+where $N_s$ is a constant factor from the external spinor contractions.
+The threshold behavior, the position-space tail and the size ratio at fixed
+binding energy are unchanged.
 
 \subsection{Spin-dependent corrections}
 
@@ -779,11 +1103,11 @@ or form factor at the level of precision relevant here.
 \begin{center}
 \begin{tabular}{lllc}
 \toprule
-Constituents & Exchange & Composite spin & $R/R_{\text{Yuk}}$ \\
+Constituents & Exchange & Composite spin & $R/R_{\text{Yuk}}$ at $E=-0.05$ \\
 \midrule
-Boson + boson & Fermion pair (loop) & 0 & $\sim 0.17$ \\
-Fermion + fermion & Fermion pair (loop) & 0 or 1 & $\sim 0.17$ \\
-Fermion + boson & Fermion (tree?) & 1/2 & model-dependent \\
+Boson + boson & Fermion pair (loop) & 0 & 0.81 \\
+Fermion + fermion & Fermion pair (loop) & 0 or 1 & 0.81 \\
+Fermion + boson & Fermion (tree) & 1/2 & 1.00, degenerate partners \\
 \midrule
 Boson + boson & Boson (tree) & 0 & 1.00 (reference) \\
 Fermion + fermion & Boson (tree) & 0 or 1 & $\sim 1.00$ \\
@@ -792,16 +1116,22 @@ Fermion + fermion & Boson (tree) & 0 or 1 & $\sim 1.00$ \\
 \end{center}
 \medskip
 
-The form factor suppression is determined by the \emph{exchange mechanism}
-(fermionic vs.\ bosonic), not by the constituent statistics.  Any
-composite bound primarily by fermion-pair exchange will be $\sim 5$--$8\times$
-smaller in $R_{\text{rms}}$ (or $\sim 30$--$60\times$ smaller in
-$\vev{r^2}$) than a bosonic-exchange composite of the same binding energy.
+At fixed binding energy the radius is set by the exchange mechanism,
+whatever the statistics of the constituents.  Between $|E|=0.01$ and
+$|E|=2$ the ratio to the Yukawa radius runs from $0.89$ to $0.64$ at
+$s_{\max}=200\,m_f^2$.
 
-The one exception is the \textbf{fermion + boson} case with tree-level
-single-fermion exchange, which is possible when the vertex structure
-allows it.  In this case, the dominant contribution is tree-level Yukawa
-(range $\sim 1/m_f$), and the composite is \emph{not} unusually small.
+A composite of \textbf{spin 1/2}, such as a muon, needs a fermion and a
+boson.  These can also exchange a single fermion at tree level when the
+vertices allow it.  The exchange turns each constituent into its partner of the
+other statistics, as in $q\,\bar{\tilde q}\leftrightarrow\tilde q\,\bar q$ through a
+gluino mass insertion, and so it couples two channels.  If the partners are
+degenerate, the attractive s-wave combination of the channels feels a single Yukawa
+potential of range $1/m_f$.  The composite then has the Yukawa radius,
+$1.28\,R_{\min}$ at $E=-0.05$, and obeys Theorem~\ref{thm:radius}.  A mass
+difference $\Delta$ between the partners lengthens the range to
+$1/\sqrt{m_f^2-\Delta^2}$.  When the thresholds of the two channels differ, the
+lower bound holds with $\kappa$ taken from the higher one.
 
 % ====================================================================
 \section{Discussion}
@@ -810,79 +1140,66 @@ allows it.  In this case, the dominant contribution is tree-level Yukawa
 
 \subsection{The action--angle perspective}
 
-The partial-wave theorem provides the rigorous content behind a
-qualitative ``action--angle uncertainty'' argument.
-
-For bosonic exchange, the relevant uncertainty relation is
-$\Delta E \cdot \Delta t \gtrsim \hbar$ (or equivalently
-$\Delta p \cdot \Delta x \gtrsim \hbar$), where both $E$ and $t$ (or
-$p$ and $x$) are unbounded.  The only constraint on the range comes
-from the mediator mass: $R \sim 1/m$.
-
-For fermionic exchange, the relevant conjugate pair involves the
-angular momentum (action) $J$ and the angle $\varphi$:
-$\Delta J \cdot \Delta\varphi \gtrsim \hbar$.
-The angle is \emph{compact} ($\varphi \in [0, 2\pi)$), so
-$\Delta\varphi$ is bounded.  This means $\Delta J$ cannot be made
-arbitrarily small: the fermion pair must carry at least the minimum
-orbital angular momentum allowed by parity.
-
-The compactness of the angle variable is the root cause of the
-contact-like behavior: the conjugate momentum (action/angular momentum)
-is quantized and constrained, preventing the virtual fermion pair from
-spreading spatially.
+The partial-wave theorem gives a precise form to an ``action--angle''
+argument.  The orbital angular momentum of the pair is conjugate to a compact
+angle and is therefore quantized.  Intrinsic parity excludes $L=0$ for a
+positive-parity vertex and leaves $L=1$ as the lowest value.  The pair starts
+with the centrifugal energy $\hbar^2L(L+1)/(m_fr^2)$, which removes the
+lowest relative momenta from the exchange.
 
 \subsection{Comparison of suppression mechanisms}
 
+At $E=-0.05$ and $s_{\max}=200\,m_f^2$ the size ratio factorizes as
+follows:
+
 \medskip
 \begin{center}
-\begin{tabular}{lll}
+\begin{tabular}{lcl}
 \toprule
-Effect & Magnitude & Origin \\
+Effect & Factor in $R_{\text{rms}}$ & Origin \\
 \midrule
-Pair threshold & $2\times$ shorter range & Minimum mass $2m_f$ \\
-Parity barrier ($L=1$) & $1.3\times$ smaller $R$ & $P = (-1)^{L+1}$ \\
-Steeper tail ($r^{-7/2}$ vs $r^{-1}$) & $\sim 3\text{--}6\times$
-  smaller $R$ & Spectral suppression \\
+Pair threshold & $0.902$ & Exchanged mass $m_f\to2m_f$ \\
+Two-particle continuum & $0.909$ & $\rho_S\propto\beta$ above $2m_f$ \\
+Parity barrier ($L=1$) & $0.984$ & $P=(-1)^{L+1}$, $\rho_F\propto s\beta^3$ \\
 \midrule
-\textbf{Total} & \textbf{5.8$\times$ smaller $R$}
-  & \textbf{(at matched binding energy)} \\
+\textbf{Product} & $\mathbf{0.807}$ & $R_{\text{fer}}/R_{\text{Yuk}}$ \\
+Floor for any attraction & $0.781$ & $R_{\min}/R_{\text{Yuk}}$,
+  Theorem~\ref{thm:radius} \\
 \bottomrule
 \end{tabular}
 \end{center}
 \medskip
 
-The dominant effect is the steeper position-space tail, followed by the
-range halving from the pair threshold.  The parity barrier provides an
-additional $\sim 30\%$ suppression (comparing fermion scalar coupling
-to scalar loop, which share the same exponential range but differ by
-one power of $1/r$).
+The threshold and the continuum contribute almost equally.  The parity
+barrier changes the tail of the potential by a full power of $r$ and the
+radius by $1.6\%$: the wave function outside the force carries most of
+$\vev{r^2}$, and it depends on $\kappa$ alone.
 
 \subsection{Model dependence and robustness}
 
-Our calculation uses a simple one-loop model with perturbative coupling.
-The $\sim 6\times$ suppression has been tested against:
+The model has four inputs that could change the result:
 \begin{itemize}
-\item \textbf{Multi-parameter trial wavefunctions}: Gaussian (2-param)
-  and two-term (3-param) trials give slightly lower energies (better
-  approximations) than the hydrogen trial, but the fermion-to-Yukawa
-  \emph{size ratio} changes by less than~30\%, confirming that the
-  suppression factor is robust even if absolute sizes shift modestly
-  (script: \texttt{improved\_variational.py}).
-\item \textbf{Sommerfeld corrections}: Adding Coulomb-like interactions
-  between the fermion--antifermion pair (coupling $\alpha_{\text{eff}}
-  = 0$ to $0.5$) leaves the size ratio unchanged at $R_{\text{fer}}/
-  R_{\text{Yuk}} \approx 0.17$ (Figure~\ref{fig:sommerfeld};
-  script: \texttt{sommerfeld\_analysis.py}).
-\item \textbf{Binding energy dependence}: The ratio varies from
-  $\sim 0.13$ (at $E = -0.01$) to $\sim 0.30$ (at $E = -0.5$),
-  with the suppression most pronounced at weak binding.
+\item \textbf{Solution method.}  All radii come from the radial equation.  For
+  the Yukawa potential and for the fermion loop at $s_{\max}/m_f^2=200$, $500$ and
+  $2000$ an independent Numerov integration agrees to $10^{-6}$.
+\item \textbf{Interaction within the pair.}  A Coulomb attraction of
+  strength $\alpha_{\text{eff}}$ multiplies the S-wave spectral function by
+  $S_0=2\pi\eta/(1-\ee^{-2\pi\eta})$ and the P-wave one by
+  $S_1=S_0(1+\eta^2)$, with $\eta=\alpha_{\text{eff}}/2\beta$.  For
+  $\alpha_{\text{eff}}$ from $0$ to $0.5$ the ratio
+  $R_{\text{fer}}/R_{\text{Yuk}}$ moves from $0.8073$ to $0.8075$ and
+  $R_{\text{scl}}/R_{\text{Yuk}}$ from $0.8203$ to $0.8226$
+  (Figure~\ref{fig:sommerfeld}; script: \texttt{sommerfeld\_analysis.py}).
+\item \textbf{Binding energy.}  $R_{\text{fer}}/R_{\text{Yuk}}$ falls from
+  $0.89$ at $E=-0.01$ to $0.64$ at $E=-2$.
+\item \textbf{Cutoff.}  Raising $s_{\max}$ from $200\,m_f^2$ to infinity
+  lowers the ratio at $E=-0.05$ from $0.807$ to $0.781$
+  (Section~\ref{sec:cutoff}).
 \end{itemize}
 
-The stability under Sommerfeld corrections is particularly significant:
-it shows that the size ratio is a \emph{kinematic} consequence of the
-spectral exponent difference $(\delta^{3/2}$ vs.\ $\delta^{1/2})$, not
-a dynamical effect that could be modified by higher-order interactions.
+The stability has a simple cause.  At $E=-0.05$ the fermion-exchange radius
+is $3.4\%$ above a floor that holds for every attractive potential, so the
+details of the spectral function have little left to change.
 
 \begin{figure}[ht]
 \centering
@@ -890,31 +1207,27 @@ a dynamical effect that could be modified by higher-order interactions.
 \caption{Sommerfeld correction analysis.  Top left: S-wave and P-wave
 Sommerfeld factors vs.\ velocity $\beta$.  Top right: modified spectral
 functions at several values of $\alpha_{\text{eff}}$.  Bottom left:
-size ratio $R_{\text{fer}}/R_{\text{Yuk}}$ as a function of
-$\alpha_{\text{eff}}$, showing remarkable stability.  Bottom right:
-position-space potentials with and without Sommerfeld corrections.}
+potentials at unit coupling with and without the correction.  Bottom right:
+exact size ratios at $E=-0.05$ against $\alpha_{\text{eff}}$; the dotted line
+is $R_{\min}/R_{\text{Yuk}}$.}
 \label{fig:sommerfeld}
 \end{figure}
 
 Additional considerations:
 \begin{itemize}
-\item \textbf{Non-perturbative effects}: The threshold behavior
-  $\rho \sim \beta^{2L+1}$ is protected by kinematics (centrifugal
-  barrier) and the Wigner threshold law~\cite{Wigner1948}.
-\item \textbf{Higher loops}: Multi-loop contributions have higher
-  thresholds ($6m_f$, $8m_f$, \ldots) and are further suppressed.
-\item \textbf{Confinement}: If the fermions are confined (as in SUSY QCD
-  with gluinos), the spectral function changes from a smooth continuum
-  starting at $2m_f$ to a sum of discrete poles (gluinoball resonances)
-  plus a continuum above some higher threshold.  The lightest gluinoball
-  (R-hadron) mass is expected to exceed $2m_{\tilde{g}}$ from lattice
-  studies, so confinement can only \emph{raise} the effective threshold
-  and make the interaction \emph{more} short-ranged.  The Bargmann
-  integral at matched binding energy can therefore only \emph{decrease}
-  under confinement, strengthening the truncated Regge trajectory
-  conclusion.  The qualitative prediction---compact composites with no
-  excited states---survives the transition from perturbative to
-  confining dynamics.
+\item \textbf{Threshold law}: $\rho\sim\beta^{2L+1}$ holds for every
+  short-range interaction of the pair~\cite{Wigner1948}.  A long-range
+  Coulomb force modifies it, with the small effect on the radius quoted
+  above.
+\item \textbf{More pairs}: the exchange of additional pairs opens at $4m_f$,
+  $6m_f$, \ldots.  The iterated exchange of single pairs is already contained
+  in the solution of the radial equation.
+\item \textbf{Confinement}: if the mediators are confined, as gluinos are,
+  the continuum near $2m_{\tilde g}$ is replaced by gluinonium levels
+  displaced by their binding energy, followed by the open continuum.  For
+  equal couplings of the two constituents each contribution is a Yukawa
+  potential with positive weight.  Theorem~\ref{thm:radius} and the ordering
+  of levels in Section~\ref{sec:regge} hold for every such superposition.
 \end{itemize}
 
 \subsection{Comparison with other compositeness frameworks}
@@ -932,19 +1245,23 @@ extra dimensions~\cite{RandallSundrum1999} achieve structurelessness
 via UV-brane localization, exponentially suppressing light-fermion
 overlap with IR-brane resonances.
 
-All three frameworks, however, predict \textbf{excited state towers}:
+All three frameworks predict \textbf{towers of excited states}:
 partial compositeness produces vector-like top partners and spin-1
 resonances; technicolor generates a full QCD-like spectrum
 ($\rho_T$, $\omega_T$, $a_{1T}$, Regge towers); RS models predict
-Kaluza--Klein excitations at Bessel-function-spaced masses.  Our
-mechanism is qualitatively distinct: the structurelessness arises
-\emph{dynamically} from the parity-forced centrifugal barrier
-($\rho \sim \delta^{3/2}$) and steeper potential tail, not from
-parametric tuning of mixing angles or geometric wave-function
-profiles.  Its most striking prediction---a \textbf{truncated Regge
-trajectory} with no excited states (Section~\ref{sec:regge})---is
-absent from all three alternatives and provides a sharp
-phenomenological discriminant.
+Kaluza--Klein excitations at Bessel-function-spaced masses.  Fermion-pair
+exchange alone has a single bound level until the binding reaches the scale of the
+spectral cutoff (Section~\ref{sec:regge}).  A long-range attraction between the
+constituents restores the tower.
+
+A small radius has a price in this mechanism: Eq.~\eqref{eq:binding-limit}
+requires $\sqrt{M|E|}\ge0.41$~TeV.  The muon mass is $4\times10^3$ times smaller
+than this scale, so its binding energy has to cancel the masses of the
+constituents almost completely.  The nonrelativistic equation cannot describe
+such a state.  An unbroken chiral symmetry can keep a composite fermion
+massless when its anomalies match those of the
+constituents~\cite{tHooft1980}.  Which symmetry would protect the muon here is
+the main open question of the model.
 
 % ====================================================================
 \section{The Centrifugal Barrier and Resonance Trapping}
@@ -983,9 +1300,10 @@ $L=1$ partial wave is
   \label{eq:Veff-L1}
 \end{equation}
 where $V_{\text{attract}}$ includes any self-interaction between the
-fermion and antifermion.  The centrifugal barrier at
-$r \sim 1/(\mu \alpha_s)$ can create a potential pocket, trapping
-quasi-bound states of the $\bar\psi\psi$ pair.
+fermion and antifermion.  An attraction that falls faster than $1/r^2$
+leaves a centrifugal barrier outside its well, which can trap quasi-bound
+states of the $\bar\psi\psi$ pair.  A pure Coulomb attraction falls more
+slowly than $1/r^2$ and forms no such barrier.
 
 \subsection{Spectral consequences of a resonance}
 
@@ -1002,64 +1320,49 @@ near threshold, producing a sharp resonance in $\rho(s)$.
 
 This has been studied extensively in the context of
 \emph{Sommerfeld enhancement} of dark matter annihilation~\cite{Beneke2023,Beneke2024}.
-For P-wave processes ($L=1$), Beneke, Binder, and collaborators showed that
-quasi-bound states behind the centrifugal barrier produce
-``super-resonant'' Breit--Wigner peaks that are qualitatively sharper
-than S-wave Sommerfeld resonances.
+For P-wave processes ($L=1$), Beneke, Binder, De~Ros and
+Garny~\cite{Beneke2024} showed that quasi-bound states behind the centrifugal
+barrier produce ``super-resonant'' Breit--Wigner peaks, sharper than the S-wave
+Sommerfeld resonances.
 
-A concrete example from QCD: the recently observed quasi-bound
-toponium states at the LHC~\cite{ATLAS-toponium2025}, where the
-NRQCD Green's function approach incorporates both the Coulomb
-resummation (Sommerfeld factor) and the quasi-bound state structure
-near the $t\bar{t}$ threshold.  ATLAS reported 7.7$\sigma$ evidence for
-the excess, with a production cross section of $9.0 \pm 1.3$~pb.
+Quasi-bound toponium is the corresponding S-wave case.  The excess near the
+$t\bar t$ threshold at the LHC~\cite{ATLAS-toponium2025}, with a cross section
+of $9.3^{+1.4}_{-1.3}$~pb in the ATLAS analysis, is described by a pseudoscalar
+${}^1S_0$ state, for which the centrifugal barrier is absent.
 
 \subsection{Consequences for the composite size}
 
-We explore two limiting scenarios:
-
-\paragraph{Pure centrifugal barrier (no resonance).}
-Our one-loop calculation gives a smooth spectral function
-$\rho \propto \delta^{3/2}$ near threshold.  The resulting
-composite is $\sim 6\times$ smaller than Yukawa.
-
-\paragraph{Resonance trapped behind the barrier.}
-If a resonance exists at $M_R \sim 2.5\,m_f$ (just above threshold),
-the spectral function is enhanced at intermediate energies.  This
-\emph{strengthens} the potential at intermediate distances, so that
-less coupling is needed for binding.  Numerical computation
-(script: \texttt{fermion/barrier\_analysis.py}) shows that the
-resonance-enhanced potential is 10--100$\times$ stronger at
-$r \sim 1\text{--}5$ natural units.
-
-The net effect on the composite size is subtle: the resonance makes
-the potential stronger, so a looser (larger) bound state can achieve
-the same binding energy.  The competition between the enhanced
-potential and the centrifugal barrier determines the final size.
+The smooth one-loop spectral function gives
+$R_{\text{fer}}=0.807\,R_{\text{Yuk}}$ at $E=-0.05$.  To see what a resonance
+would change, we add the Breit--Wigner term
+$0.5\,(s-4)^{3/2}/[(s-M_R^2)^2+M_R^2\Gamma^2]$ to $\rho_F$, with $M_R=2.5$ and
+$\Gamma=0.1$ in units of $m_f$ (script: \texttt{barrier\_analysis.py}).  At unit coupling it raises the potential by a
+factor $5$ at $r=0.5/m_f$ and $100$ at $r=2/m_f$.  The binding energy is then
+reached with a smaller coupling, $\lambda=2.25$ against $3.03$, and the radius
+grows by $2.7\%$, to $1.061\,R_{\min}$.  A resonance lengthens the range of the
+force and moves the composite slightly away from the minimum radius.
 
 \subsection{Connection to the Wigner threshold law}
 
 The threshold behavior $\rho \sim \beta^{2L+1}$ is a special case
-of the \emph{Wigner threshold law}~\cite{Wigner1948}, which states
-that the partial-wave cross section near a reaction threshold scales as
+of the \emph{Wigner threshold law}~\cite{Wigner1948}: the cross section for
+producing a pair in the partial wave $L$ grows from threshold as
 \begin{equation}
-  \sigma_L \sim k^{2L},
+  \sigma_L \sim k^{2L+1},
   \label{eq:wigner}
 \end{equation}
-where $k$ is the relative momentum.  This law is universal: it depends
-only on the angular momentum barrier, not on the details of the
-short-range interaction.  Therefore, the threshold suppression of the
-spectral function is robust against non-perturbative corrections to
-the potential.
+where $k$ is the relative momentum of the pair.  For short-range forces the
+exponent depends on the angular momentum alone, so the threshold suppression
+of the spectral function survives short-range corrections to all orders.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{fig_barrier_analysis.pdf}
-\caption{Barrier analysis.  Top left: effective radial potential
-showing the centrifugal barrier for $L=1$.  Top right: spectral
-functions with the barrier-suppressed zone (shaded) and a hypothetical
-resonance.  Bottom left: position-space potentials.  Bottom right:
-schematic of alpha-decay analogy showing tunneling through the barrier.}
+\caption{Barrier analysis.  Top left: effective radial potential for
+$L=0,1,2$ with a Yukawa attraction ($\lambda=15$, $M=1$).  Top right: spectral functions with the barrier-suppressed zone
+(shaded) and a hypothetical resonance.  Bottom left: potentials at unit
+coupling.  Bottom right: sketch of a quasi-bound level that tunnels through a
+centrifugal barrier.}
 \label{fig:barrier}
 \end{figure}
 
@@ -1068,9 +1371,9 @@ schematic of alpha-decay analogy showing tunneling through the barrier.}
 \label{sec:susy}
 % ====================================================================
 
-Our model of scalar bosons bound by fermion exchange maps directly onto
-supersymmetric QCD, where squarks (scalar) interact via gluino (fermion)
-exchange.
+Supersymmetric QCD contains the ingredients of the model: squarks are scalars
+and exchange gluinos, which are fermions.  This section places the results of
+Sections~\ref{sec:bound-state} and~\ref{sec:physical} in that setting.
 
 \subsection{The coupling identity}
 
@@ -1089,31 +1392,27 @@ $g = g_s$ and $m_f = m_{\tilde{g}}$.
 For a squark--antisquark pair $\tilde{q}\bar{\tilde{q}}$ in the
 color-singlet channel, the leading exchange mechanisms are:
 \begin{enumerate}
-\item \textbf{One-gluon exchange} (tree, spin-1):
-  $V \sim -C_F \alpha_s / r$ with $C_F = 4/3$.  Coulomb-like, long-range.
-\item \textbf{Gluino-pair exchange} (one-loop, spin-1/2):
-  $V \sim g_s^4\,\ee^{-2m_{\tilde{g}}r}/r^{7/2}$.  Short-range,
-  contact-like.
+\item \textbf{One-gluon exchange} (tree, spin 1):
+  $V = -C_F \alpha_s / r$ with $C_F = 4/3$, long-ranged.
+\item \textbf{Gluino-pair exchange} (one loop): a box diagram with a quark
+  between the two gluino vertices of each squark line.  Its potential falls as
+  $\ee^{-2m_{\tilde{g}}r}/r^{p}$ with $p=5/2$ or $7/2$, according to the
+  partial wave of the pair (Section~\ref{sec:gluino-pair}).
 \end{enumerate}
 
-An important distinction arises between different squark composites:
-\begin{itemize}
-\item \textbf{Squark--antisquark} ($\tilde{q}\bar{\tilde{q}}$, color
-  singlet): both one-gluon exchange \emph{and} gluino-pair exchange
-  contribute.  At long range, the Coulomb-like gluon exchange dominates,
-  giving a composite with ordinary hadronic size and Regge excitations.
-  This channel produces ``squark mesons'' analogous to ordinary mesons.
-\item \textbf{Same-chirality squark--squark}
-  ($\tilde{q}_L \tilde{q}_L$, color $\bar{3}$):
-  only gluino exchange contributes in the $t$-channel, since the
-  $\tilde{q}_L\text{-}\tilde{q}_L\text{-}g$ vertex requires opposite
-  chirality.  The composite is bound \emph{purely} by the fermionic
-  mechanism, inheriting the $\sim 6\times$ size suppression.
-\end{itemize}
-In the sBootstrap framework~\cite{sBootstrap}, the lepton corresponds
-to the same-chirality channel where gluino exchange is the sole binding
-mechanism.  This is the physically relevant case for the
-structurelessness argument.
+One-gluon exchange acts in every squark channel.  Its color factor is $-4/3$
+in the $\tilde q\bar{\tilde q}$ singlet, $+1/6$ in the octet, $-2/3$ in the
+$\tilde q\tilde q$ antitriplet and $+1/3$ in the sextet.  The squark--gluon
+vertex is diagonal in chirality, so two $\tilde q_L$ exchange gluons like any
+other colored pair.  This corrects the February 2026 version, which took gluino
+exchange as the only force between squarks of equal chirality.
+
+In the color singlet both forces attract at $r>0$, and
+Theorem~\ref{thm:radius}(a) applies to their sum.  With gluon exchange alone the composite is a Coulomb
+state with $\kappa=C_F\alpha_sM$ and $\sqrt{\vev{r^2}}=\sqrt3/\kappa$.  The radius
+limit \eqref{eq:muon-radius} then requires $\kappa>1.4$~TeV and
+$M>\kappa/(C_F\alpha_s)\approx12$~TeV for $\alpha_s(\kappa)=0.086$.  A dominant
+short-range force reaches the same radius with $M=0.58$~TeV at $|E|=M/2$.
 
 \subsection{Gluinoball and the hydrogen atom of SUSY}
 
@@ -1125,97 +1424,139 @@ color decomposition $\mathbf{8} \otimes \mathbf{8}
 \oplus \mathbf{10} \oplus \overline{\mathbf{10}} \oplus \mathbf{27}$,
 with the singlet channel most strongly bound ($C = 3$).
 
-\subsection{Majorana vs.\ Dirac exchange}
+\subsection{Partial wave of the gluino pair}
+\label{sec:gluino-pair}
 
-The gluino is a Majorana fermion ($\tilde{g} = \tilde{g}^c$).  We
-must verify that the Majorana nature does not change the threshold
-exponent.  Three key observations:
-\begin{enumerate}
-\item The propagator is unchanged: $S_M(p) = S_D(p)$.
-\item The vertex structure carries a chirality projector
-  ($g_s T^a P_L$), but the Dirac trace still gives
-  $\mathrm{Im}\,\Pi \propto \beta^3$ near threshold, because the
-  chirality projection eliminates the mass terms in the numerator
-  (they flip chirality), leaving only the $k{\cdot}(k{+}q)$ terms
-  that produce the same $\beta^3$ behavior.
-\item The Majorana self-conjugacy introduces an additional $u$-channel
-  diagram and a factor of~$1/2$ from identical particles, but these
-  are overall normalization changes that do not affect the threshold
-  exponent.
-\end{enumerate}
+The gluino is a Majorana fermion with chiral couplings.  Which partial wave
+does the exchanged pair occupy?
 
-This is verified numerically: with the explicit chiral coupling
-$P_L$ projector, a log-log fit gives threshold exponent $1.500$
-(script: \texttt{susy\_qcd\_connection.py}), confirming that the
-$\delta^{3/2}$ behavior and the $\sim 6\times$ size suppression are
-preserved for Majorana exchange.
+\paragraph{Linear chiral coupling.}
+Let a complex field couple as $\phi\,\bar\psi P_L\psi+\text{h.c.}$  In the exchange
+between a $\phi$ vertex and a $\phi^\dagger$ vertex the mass terms drop out of the
+trace, which is proportional to $k\cdot(k+q)=m_f^2-s/2$ on the cut.  Its threshold
+value is $-m_f^2$: the projector $P_L$ contains a pseudoscalar, whose pair is
+in the ${}^1S_0$ wave.  The spectral function $\beta(s-2m_f^2)$ opens as
+$\delta^{1/2}$.  A real source couples to the scalar combination and returns the
+P wave of Proposition~\ref{prop:fermion-scalar}.
 
-\subsection{Quantitative predictions}
-
-Using the variational results ($R_{\text{fer}} = 0.359$,
-$R_{\text{Yuk}} = 2.079$, ratio $= 0.173$) and physical constants,
-we compute the composite size as a function of gluino mass:
+\paragraph{Supersymmetric vertex.}
+Each squark line carries two gluino vertices with a quark between them.  For
+squarks much heavier than the pair, $s\ll M_{\tilde q}^2$, the quark is off shell by
+about $M_{\tilde q}^2$, and the pair couples to the squark current through
+\begin{equation}
+  \frac{g_s^2}{M_{\tilde q}^2}\,(P+P')_\mu\;T^bT^a\;
+  \bar{\tilde g}{}^b\gamma^\mu P_R\,\tilde g^a .
+\end{equation}
+This current is conserved on shell, so only its transverse components act.
+For Majorana fields $\bar{\tilde g}{}^b\gamma^\mu\tilde g^a$ is antisymmetric in
+the two colors and $\bar{\tilde g}{}^b\gamma^\mu\gamma^5\tilde g^a$ is symmetric.
+The parity barrier therefore acts on one half of the exchange:
 
 \medskip
 \begin{center}
-\begin{tabular}{rccc}
+\begin{tabular}{lllcc}
 \toprule
-$m_{\tilde{g}}$ (GeV) & $r_{\text{fer}}$ (fm) & $r/r_{\text{limit}}$
-  & Status \\
+Vertex & Colors of the pair & State & $\rho(s)$
+  & $R/R_{\text{Yuk}}$ \\
 \midrule
-0.5  & $1.4 \times 10^{-1}$ & 5.7 & detectable \\
-1.0  & $7.1 \times 10^{-2}$ & 2.9 & detectable \\
-2.0  & $3.5 \times 10^{-2}$ & 1.4 & detectable \\
-2.9  & $2.5 \times 10^{-2}$ & 1.0 & marginal \\
-5.0  & $1.4 \times 10^{-2}$ & 0.57 & hidden \\
-10   & $7.1 \times 10^{-3}$ & 0.29 & hidden \\
-100  & $7.1 \times 10^{-4}$ & 0.029 & hidden \\
-2300 & $3.1 \times 10^{-5}$ & 0.0012 & hidden \\
+Transverse axial & symmetric & ${}^3P_1$ & $s\beta^3$ & 0.8073 \\
+Transverse vector & antisymmetric & ${}^3S_1$
+  & $\beta(s+2m_f^2)$ & 0.8082 \\
+Linear chiral & & ${}^3P_0$, ${}^1S_0$ & $\beta(s-2m_f^2)$ & 0.8076 \\
 \bottomrule
 \end{tabular}
 \end{center}
 \medskip
 
 \noindent
-Here $r_{\text{limit}} = \hbar c / \Lambda = 0.025$~fm from the LEP
-muon compositeness bound.  The critical gluino mass is
-$m_{\tilde{g}}^{\text{min}} \approx 2.9$~GeV.  At the current LHC
-gluino exclusion limit ($m_{\tilde{g}} > 2.3$~TeV), the composite
-charge radius is $\sim 800\times$ below the experimental limit.
+The radii are exact at $E=-0.05$ and $s_{\max}=200\,m_f^2$, which describes squarks
+of more than $14\,m_{\tilde g}$.  The axial part has
+the spectral function of Proposition~\ref{prop:fermion-scalar}.  The vector
+part has the quantum numbers of the gluon and dominates the tail, which falls
+as $r^{-5/2}$.  The radius changes by $0.1\%$.  The script
+\texttt{susy\_qcd\_connection.py} evaluates the five Dirac traces, the
+threshold exponents and the Majorana symmetry numerically.
+
+Current conservation makes this exchange vanish at zero momentum transfer.  The
+attraction at $r>0$ is therefore accompanied by a repulsive core of the same volume
+integral, at the distances $1/M_{\tilde q}$ where the vertex is resolved.
+Theorem~\ref{thm:radius}(a) holds with such a core.  Proposition~\ref{prop:cutoff}
+assumes its absence.  The strength $\lambda$ remains an input; its calculation from
+$\alpha_s$ and the squark mass is open.
+
+\subsection{Quantitative predictions}
+
+For $|E|=0.05\,m_{\tilde g}$ and $M=m_{\tilde g}$ the separation of the constituents
+lies between $2.236/m_{\tilde g}$ and $2.583/m_{\tilde g}$ for any cutoff:
+
+\medskip
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+$m_{\tilde{g}}$ (TeV) & $r_{\text{fer}}$ (fm) & $r/r_{\text{limit}}$
+  & Status \\
+\midrule
+0.1  & $(4.4$--$5.1)\times 10^{-3}$ & 18--21 & above the limit \\
+1    & $(4.4$--$5.1)\times 10^{-4}$ & 1.8--2.1 & above \\
+1.84--2.12 & $2.4 \times 10^{-4}$ & 1 & at the limit \\
+2.3  & $(1.9$--$2.2)\times 10^{-4}$ & 0.80--0.92 & below \\
+10   & $(4.4$--$5.1)\times 10^{-5}$ & 0.18--0.21 & below \\
+17.9--20.7 & $2.5 \times 10^{-5}$ & 0.10 & at the contact length \\
+100  & $(4.4$--$5.1)\times 10^{-6}$ & 0.02 & below both \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+\noindent
+Here $r_{\text{limit}}$ is the muon charge-radius limit \eqref{eq:muon-radius}.  At a
+gluino mass of $2.3$~TeV, near the present LHC exclusion for a light
+neutralino~\cite{PDG2024}, the composite lies just below it.  For equal squark
+masses the charge radius is half the separation, and the masses in the table halve.
+
+The benchmark has a further cost.  With $M=m_{\tilde g}$ both squarks are heavier
+than the gluino and decay to a quark and a gluino with the width
+$\Gamma=\tfrac23\alpha_sM_{\tilde q}(1-m_{\tilde g}^2/M_{\tilde q}^2)^2$.  For equal
+masses, $M_{\tilde q}=2m_{\tilde g}$, and $\alpha_s=0.09$ this is
+$0.07\,m_{\tilde g}$ per squark, more than the binding energy assumed.  The table
+gives the size that the exchange alone would produce.  A narrow composite needs
+squarks lighter than the gluino, for which the box diagram has to be computed with a
+propagating quark.
 
 \subsection{Implications for hadronic SUSY}
 
 In the frameworks of hadronic supersymmetry
 (Miyazawa~\cite{Miyazawa1966};
 Catto and G\"ursey~\cite{CattoGursey1985};
-Brodsky, de~T\'eramond, and Dosch~\cite{BdT2015}),
+Dosch, de~T\'eramond, and Brodsky~\cite{DoschBdT2015}),
 mesons and baryons are related by superalgebra.
-The universal mass scale of Brodsky--de~T\'eramond holographic QCD,
-$\kappa \approx 523$~MeV (with $M^2 = 4\kappa^2(n + L + S/2)$),
-sets the confining scale for hadronic composites.
+The universal mass scale of holographic light-front
+QCD~\cite{BdT2015,BrodskyScale2016}, $\kappa_h \approx 523$~MeV (with
+$M^2 = 4\kappa_h^2(n + L + S/2)$ for mesons), sets the confining scale for hadronic
+composites.
 
 The sBootstrap~\cite{sBootstrap} extends this to identify each
 elementary fermion of the Standard Model as the superpartner of a
 composite boson.  The key pairing is $\pi \leftrightarrow \mu$:
 \begin{itemize}
 \item Pion: bound by gluon exchange, $r_\pi = 0.659$~fm.
-\item Muon: bound by gluino exchange, $r_\mu < 0.025$~fm.
-\item Required ratio: $r_\mu / r_\pi < 0.038$.
+\item Muon: bound by gluino exchange, $r_\mu < 2.4\times10^{-4}$~fm.
+\item Required ratio: $r_\mu / r_\pi < 3.6\times10^{-4}$.
 \end{itemize}
-Our calculation gives $R_{\text{fer}}/R_{\text{Yuk}} = 0.17$ at the
-\emph{same mass scale}; with the additional suppression from the
-gluino being heavier than the gluon effective mass:
+At equal $|E|/m$ and $M/m$ the type of exchange contributes a factor $c$, and the
+rest has to come from the scale:
 \begin{equation}
   \frac{r_\mu}{r_\pi}
-  \approx \frac{R_{\text{fer}}}{R_{\text{Yuk}}}
-  \times \frac{m_{\text{gluon,eff}}}{m_{\tilde{g}}}
-  = 0.17 \times \frac{m_{\text{gluon,eff}}}{m_{\tilde{g}}}.
+  \approx c\,\frac{m_{\text{gluon,eff}}}{m_{\tilde{g}}}, \qquad
+  c=\begin{cases}
+  0.78\text{--}0.90, & \text{pair exchange, any cutoff},\\
+  1, & \text{tree-level exchange, degenerate partners}.
+  \end{cases}
 \end{equation}
-For $r_\mu/r_\pi < 0.038$, we need
-$m_{\tilde{g}} > 4.5\,m_{\text{gluon,eff}}$.
-If $m_{\text{gluon,eff}} \sim 2\kappa \approx 1$~GeV, then
-$m_{\tilde{g}} \gtrsim 4.7$~GeV suffices---comfortably below
-the electroweak scale.
+The second case is open to a spin-1/2 composite.  With
+$m_{\text{gluon,eff}} \sim 2\kappa_h \approx 1.05$~GeV the limit requires
+$m_{\tilde{g}} \gtrsim 2.2$ to $2.6$~TeV for pair exchange and $2.9$~TeV for $c=1$.
+The first range is the size of the present LHC limits.
 
 \subsection{Connection to holographic light-front QCD}
 
@@ -1227,46 +1568,25 @@ $\tau-1$ poles along the vector meson Regge trajectory:
   \qquad (Q^2 \to \infty).
   \label{eq:bdt-ff}
 \end{equation}
-Through the dispersive representation $F(Q^2) = \int \dd s\,
-\rho_F(s)/(s + Q^2)$, the large-$Q^2$ falloff $F \sim 1/Q^{2n}$
-requires the spectral function to vanish near threshold as
-$\rho \sim \delta^{n-1}$.  This gives the correspondence:
+The conformal dimension of the exchanged operator enters elsewhere, in the
+short-distance potential.  A bilinear of dimension $\Delta$ has
+$\rho(s)\propto s^{\Delta-2}$ at large $s$, and its exchange gives
+$V\propto r^{-(2\Delta-1)}$ at short distance: $r^{-5}$ for $\bar\psi\psi$
+($\Delta=3$) and $r^{-3}$ for $\phi^\dagger\phi$ ($\Delta=2$).  For free
+massive fields the extra unit of dimension and the parity barrier are the two
+ends of one factor, since
 \begin{equation}
-  \rho \sim \delta^\alpha
-  \qquad \Longleftrightarrow \qquad
-  \tau_{\text{eff}} = \alpha + 1.
+  \frac{\rho_F(s)}{\rho_S(s)}\ \propto\ s\beta^2\ =\ s-4m^2\ =\ \delta
 \end{equation}
+holds for all $s$.  The factor is the P-wave suppression at threshold and the
+additional power of $s$ at high energy.
 
-The key conformal-dimension result is that the free-field twist of a
-fermion bilinear $\bar\psi\psi$ is $\tau = 3$ (dimension~3, spin~0),
-while a scalar bilinear $\phi^\dagger\phi$ has $\tau = 2$ (dimension~2,
-spin~0).  The twist difference $\Delta\tau = 1$ exactly corresponds to
-$\Delta\alpha = 1$, i.e., $\rho \sim \delta^{3/2}$ vs.\ $\delta^{1/2}$.
-The parity-forced centrifugal barrier of
-Section~\ref{sec:partial-wave} is the physical mechanism implementing
-this conformal-dimension shift.
-
-Our variational form factor~\eqref{eq:F1} is a \textbf{dipole},
-corresponding to $\tau = 3$ in the BdT counting---consistent with the
-fermion-bilinear identification.  The pion's monopole form factor
-corresponds to $\tau = 2$ (scalar bilinear), matching the meson sector.
-
-The full $\sim 6\times$ size suppression decomposes into two
-contributions: (i)~the twist difference $\Delta\tau = 1$ accounts for
-the extra power of~$\delta$ in the spectral function and the steeper
-$1/r$ tail, contributing roughly a factor of~$2$--$3$ in the radius
-ratio; (ii)~the pair-production threshold ($2m_f$ instead of $m_f$)
-halves the potential range, contributing a further factor of~$\sim 2$.
-Only the first effect is captured by the conformal dimension; the
-second is a kinematic (phase-space) effect absent in the BdT framework
-(which assumes the same confinement scale~$\kappa$ for all states).
-
-Our result thus provides the missing dynamical explanation: if the binding
-is fermionic (gluino-mediated), the composite appears structureless
-because the parity-forced barrier suppresses the form factor.  The
-minimum mediator mass for undetectability ($\sim 3$--$5$~GeV) is well
-below the electroweak scale, making the mechanism viable for realistic
-SUSY scenarios.
+The elastic form factor of the composite is governed by its own wave function.
+For $2\kappa\ll q\ll\sqrt{s_{\max}}$ it approaches the zero-range form
+$F_1\simeq\pi\kappa/q$, with corrections of relative order $q/\sqrt{s_{\max}}$, and
+far beyond $\sqrt{s_{\max}}$ it falls as $q^{-4}$.  At $E=-0.05$ and
+$s_{\max}=200\,m_f^2$ this window is narrow: $qF_1/(\pi\kappa)$ peaks at $0.73$, near
+$q=2.4\,m_f$.
 
 % ====================================================================
 \section{Truncated Regge Trajectory}
@@ -1274,14 +1594,13 @@ SUSY scenarios.
 % ====================================================================
 
 Mesons in QCD exhibit approximately linear Regge trajectories: towers of
-excited states with $M^2 = M_0^2 + \alpha' J$, where
+excited states with $M^2 = M_0^2 + J/\alpha'$, where
 $\alpha' \approx 0.9~\text{GeV}^{-2}$.  This richness of excited states
 is a hallmark of the long-range confining potential.
 
-A natural question is whether fermion-exchange composites also exhibit
-Regge trajectories.  We address this by computing the excited-state
-spectrum of each potential type at matched L=0 binding energy, scanning
-from weak to strong binding (script: \texttt{regge\_analysis.py}).
+Do fermion-exchange composites also have Regge trajectories?  We compute the
+binding energy at which the first excited states appear for each potential
+(script: \texttt{matched\_binding.py}).
 
 \subsection{The Bargmann bound}
 
@@ -1296,12 +1615,13 @@ bound states in the $L$-th partial wave satisfies
   \label{eq:bargmann}
 \end{equation}
 If $I < 2L + 1$, there are \textbf{no bound states} at angular momentum~$L$.
+The condition $I\ge2L+1$ is necessary for a bound state and leaves its
+existence open.
 (The factor $2M$ converts to Bargmann's convention $u'' + [k^2 - U]u = 0$
-with $U = 2M|V|$.)
+with $U = 2MV$.)
 
 For the Yukawa potential $V = -\lambda \ee^{-mr}/(4\pi r)$ with $M = 1$,
-the Bargmann integral is computed analytically (verified with SymPy,
-script: \texttt{regge\_proof.py}):
+the Bargmann integral is computed analytically (Appendix~\ref{app:sympy}):
 \begin{equation}
   I_{\text{Yuk}} = \frac{\lambda}{2\pi m}.
   \label{eq:I-yukawa}
@@ -1311,302 +1631,223 @@ computed numerically from the full spectral representation.
 
 \subsection{Results at matched binding energy}
 
-At matched $L=0$ binding energy, we compute the Bargmann integrals
-for both potentials as a function of binding energy:
+At matched $L=0$ binding energy and $s_{\max}=500\,m_f^2$ the Bargmann
+integrals are:
 
 \medskip
 \begin{center}
-\begin{tabular}{rccccc}
+\begin{tabular}{rcc@{\qquad\qquad}rcc}
 \toprule
-$E_0$ & $I_{\text{Yuk}}$ & $I_{\text{fer}}$ & $I_{\text{fer}}/I_{\text{Yuk}}$
-  & $L_{\max}^{(\text{Y})}$ & $L_{\max}^{(\text{f})}$ \\
+$E_0$ & $I_{\text{Yuk}}$ & $I_{\text{fer}}$ &
+$E_0$ & $I_{\text{Yuk}}$ & $I_{\text{fer}}$ \\
 \midrule
-$-0.01$ & 2.00 & 1.80 & 0.90 & 0 & 0 \\
-$-0.05$ & 2.38 & 1.83 & 0.77 & 0 & 0 \\
-$-0.50$ & 3.84 & 1.93 & 0.50 & 1 & 0 \\
-$-2.0$  & 5.91 & 2.08 & 0.35 & 2 & 0 \\
-$-5.0$  & 8.30 & 2.25 & 0.27 & 3 & 0 \\
-$-10.0$ & 10.99 & 2.44 & 0.22 & 4 & 0 \\
-$-20.0$ & 14.81 & 2.70 & 0.18 & 6 & 0 \\
+$-0.01$ & 2.00 & 1.73 & $-5$  & 8.22 & 2.14 \\
+$-0.05$ & 2.38 & 1.75 & $-10$ & 10.87 & 2.32 \\
+$-0.5$  & 3.82 & 1.85 & $-20$ & 14.59 & 2.56 \\
+$-2$    & 5.87 & 1.98 & & & \\
 \bottomrule
 \end{tabular}
 \end{center}
 \medskip
 
 \noindent
-Here $L_{\max}$ is the maximum angular momentum supporting a bound
-state, determined from $I/(2L+1) \geq 1$.
+The integral of the fermion loop stays below $3$ over the whole range, so the
+bound \eqref{eq:bargmann} alone excludes every level with $L\ge1$ there.  For
+the Yukawa potential the bound becomes inconclusive once $I>3$, and the exact
+spectrum is needed.
 
-Two crucial features emerge:
-\begin{enumerate}
-\item The Yukawa Bargmann integral grows monotonically with binding
-  energy, crossing $I = 3$ near $E_0 \approx -0.3$ (enabling $L=1$) and
-  $I = 5$ near $E_0 \approx -1.3$ (enabling $L=2$), generating a rich
-  Regge tower.
-\item The fermion-loop Bargmann integral remains well below the
-  $I = 3$ threshold for $L=1$ at all binding energies tested.
-  This occurs because the short-range potential achieves deeper
-  binding by concentrating the wavefunction, not by increasing its
-  spatial reach.
-\end{enumerate}
+\subsection{Onset of the first excited state}
 
-\begin{proposition}[Truncated Regge trajectory]
+A level appears when its energy is zero.  At $E=0$ the radial equation is again
+linear in $\lambda$, and its eigenvalues are the couplings at which successive
+levels of a given $L$ appear.  Table~\ref{tab:onset} gives the ground-state
+energy at those couplings.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+ & & \multicolumn{2}{c}{2s appears} & \multicolumn{2}{c}{1p appears} \\
+Exchange & $s_{\max}/m_f^2$ & $-E_0$ & $I$ & $-E_0$ & $I$ \\
+\midrule
+Yukawa & & 2.610 & 6.447 & 6.433 & 9.082 \\
+Scalar loop & 200 & 157.1 & 6.323 & 497.3 & 9.671 \\
+Fermion loop & 200 & 290.5 & 6.411 & 778.7 & 9.288 \\
+Fermion loop & 500 & 706.5 & 6.409 & 1914 & 9.318 \\
+Fermion loop & 2000 & 2780 & 6.409 & 7584 & 9.340 \\
+\bottomrule
+\end{tabular}
+\caption{Ground-state binding energy (units $m_f^2/M$) at which the 2s and 1p
+levels appear, with the Bargmann integral at that coupling.}
+\label{tab:onset}
+\end{table}
+
+\begin{proposition}[One bound level]
 \label{prop:regge}
-At matched $L = 0$ binding energy, the fermion-loop spectral potential
-has a Bargmann integral $I_{\text{fer}} < 3$, and therefore supports
-\textbf{no} bound states at any $L \geq 1$.  The Regge trajectory is
-truncated at $L = 0$.
+For the potentials of Table~\ref{tab:onset} the ground state is the only bound
+state, in any partial wave, for every binding energy below the 2s onset.  For
+fermion-pair exchange with $s_{\max}\gg m_f^2$ the onset is at
+$|E|\simeq1.4\,s_{\max}/M$; for Yukawa exchange it is at $|E|=2.61\,m^2/M$.
 \end{proposition}
 
 \begin{proof}
-From the Bargmann bound \eqref{eq:bargmann}, $N_L = 0$ when $I < 2L+1$.
-The numerical computation (Table above) shows $I_{\text{fer}} \leq 2.70$
-at all binding energies tested ($E_0$ from $-0.01$ to $-20$).  Since
-$2.70 < 3 = 2\cdot 1+1$, we have $N_1 = 0$; and since $2.70 < 2L+1$
-for all $L \geq 1$, no higher partial waves bind either.
-
-The coupling $\lambda$ at each binding energy is determined exactly
-by bisecting on the Pr\"ufer phase: for a given target energy
-$E_{\text{target}}$, we find $\lambda$ such that
-$\theta(\infty; E_{\text{target}})/\pi = 1$, i.e., $E_{\text{target}}$
-is exactly the ground-state eigenvalue
-(script: \texttt{corrected\_bargmann.py}).
-The Bargmann integrals in the table are therefore exact
-(up to ODE integration tolerance), not variational upper bounds.
-
-An independent, exact confirmation comes from integrating the
-Pr\"ufer angle of the zero-energy radial equation
-(\texttt{calogero\_phase.py}): for all couplings in the physical
-regime $N_0 = 1$, the $L{=}1$ count gives $N_1 = 0$
-without exception.  This is an exact result (not a bound),
-verifying the truncated trajectory via Sturm oscillation theory.
+The number of levels of each $L$ is nondecreasing in $\lambda$, and the
+ground-state energy decreases strictly with $\lambda$.  Below the 2s onset no
+second s-wave level is bound.  The table shows that the first P-wave level
+appears later, and levels with $L\ge2$ appear later still because the
+centrifugal term grows with $L$.
 \end{proof}
+
+The order is general for a superposition of Yukawa potentials with positive
+weight and a finite cutoff.  Such a potential has $\nabla^2V<0$ for $r>0$ and
+$r^2V\to0$ at the origin, and then the level with
+$n$ nodes and angular momentum $L$ lies below the level with $n-1$ nodes and
+$L+1$~\cite{BGM1984}.  The first excitation of the ground state is the 2s
+level.  An independent count by integration of the Pr\"ufer angle
+(\texttt{calogero\_phase.py}) finds no $L=1$ level for any coupling with a
+single s-wave level, for either potential.
+
+Figure~\ref{fig:cutoff} shows the onset for all cutoffs.  For
+$s_{\max}\to4m_f^2$ it is the Yukawa value for mass $2m_f$,
+$|E|=10.4\,m_f^2/M$, and it grows with the cutoff.  The first excitation of a
+fermion-exchange composite thus requires at least four times the binding needed
+with a boson of the same mass.
 
 \subsection{Mathematical context}
 
 The Bargmann bound~\cite{Bargmann1952} is a trace estimate on the
-Birman--Schwinger kernel; the number of bound states below energy~$E$
-equals the number of eigenvalues of
+Birman--Schwinger kernel: the number of bound states below energy~$E$ of the
+potential $\lambda V$ equals the number of eigenvalues of
 $|V|^{1/2}(-\Delta-E)^{-1}|V|^{1/2}$ exceeding~$1/\lambda$, and
-the Bargmann bound follows from $N_L \leq \mathrm{Tr}(K_0)$
-restricted to the $L$-th partial wave.
-Schwinger~\cite{Schwinger1961} independently derived the same bound
-and extended it to energy-dependent state counting; his version gives
-the most restrictive condition near the single-bound-state threshold.
-Calogero~\cite{Calogero1965} obtained a complementary bound
-$n_L \lesssim \int |V|^{1/2}\,\dd r$ (under a monotonicity
-condition), which has the correct semiclassical scaling
-$n \propto \lambda^{1/2}$ with potential strength, and is sharper
-than Bargmann for deep potentials with many bound states.
-His \emph{variable-phase method} also provides an exact
-(non-perturbative) computation of the bound-state count through the
-phase equation
+\eqref{eq:bargmann} follows from the trace restricted to the $L$-th partial
+wave.  Schwinger~\cite{Schwinger1961} derived the same bound independently.
+Calogero~\cite{Calogero1965} obtained the complementary bound
+$N_0\le(2/\pi)\int_0^\infty\sqrt{2M|V|}\,\dd r$ for monotonic potentials, which
+has the semiclassical scaling $N\propto\lambda^{1/2}$.  His
+\emph{variable-phase method} counts the levels exactly, through the phase
+equation
 \begin{equation}
-  \delta_L'(r) = -\frac{r\,V(r)}{k}
-  \bigl[j_L \cos\delta_L - n_L \sin\delta_L\bigr]^2,
+  \delta_L'(r) = -\frac{2M\,V(r)}{k}
+  \bigl[\cos\delta_L\,\hat\jmath_L(kr) - \sin\delta_L\,\hat n_L(kr)\bigr]^2
 \end{equation}
-whose solution at $r \to \infty$ gives $\delta_L(\infty) = N_L\pi$
-by Levinson's theorem, confirming the Bargmann bound independently.
-At zero energy ($k = 0$), the equivalent Pr\"ufer substitution
-$u = \rho\sin\theta$, $u' = \rho\cos\theta$ yields
+with the Riccati--Bessel functions $\hat\jmath_L(x)=x\,j_L(x)$,
+$\hat n_L(x)=x\,y_L(x)$ and Levinson's theorem.
+At zero energy the equivalent Pr\"ufer substitution
+$u = \varrho\sin\theta$, $u' = \varrho\cos\theta$ yields
 \begin{equation}
   \theta_L'(r) = \cos^2\theta_L
-    + \bigl[{-2V(r)} - \tfrac{L(L+1)}{r^2}\bigr]\sin^2\theta_L,
+    + \bigl[{-2M\,V(r)} - \tfrac{L(L+1)}{r^2}\bigr]\sin^2\theta_L,
 \end{equation}
 with $\theta_L(0) = 0$ and $N_L = \lfloor\theta_L(\infty)/\pi\rfloor$
-by Sturm oscillation theory.  Numerical integration
-(\texttt{calogero\_phase.py}) confirms $N_1 = 0$ for all couplings
-in the physical regime $N_0 = 1$: the $L{=}1$ Pr\"ufer angle
-$\theta_1(\infty) \approx \pi/2 < \pi$ for the fermion potential,
-because the centrifugal barrier blocks phase accumulation at the
-short range where the fermion-exchange potential is concentrated.
-
-A more refined Birman--Schwinger analysis could potentially yield an
-analytic proof that $I < 3$ for the specific class of potentials
-$V \sim \ee^{-2m_f r}/r^{7/2}$, which would constitute a fully
-rigorous proof of the truncated Regge trajectory.
-
-\paragraph{Jost function criterion.}
-An independent route to bounding $N_L$ uses the \emph{Jost function}
-$f_L(k)$, whose zeros on the positive imaginary axis correspond to
-bound states.  Newton~\cite{Newton1982} shows that if
-$\int_0^\infty r^{2L+1} |V(r)|\,\dd r < (2L)!/(2\,(L!)^2)$,
-then $f_L$ has no such zeros.  For $L = 1$, this reduces to
-$J_1 \equiv \int_0^\infty r^3 |V|\,\dd r < 1$.
-Because $|V_{\text{fer}}| \sim \ee^{-2m_f r}/r^{7/2}$, the
-$r^3$-weighted integral converges much more strongly than the Bargmann
-integral.  Numerically, at matched binding energy
-(script: \texttt{corrected\_bargmann.py}):
-\begin{equation}
-  J_1^{(\text{fer})} \approx 0.009\text{--}0.014 \ll 1,
-\end{equation}
-which is two orders of magnitude below the threshold---far more
-decisive than the Bargmann bound ($I_{\text{fer}} \leq 2.70$
-vs.\ threshold~$3$).  By contrast,
-$J_1^{(\text{Yuk})} \approx 2\text{--}15 > 1$ at the same binding
-energies, consistent with the Yukawa potential supporting $L = 1$
-states.  The Jost criterion thus provides a sharp, independent
-confirmation that no $L \geq 1$ bound states exist for the fermion
-potential.
-
-\paragraph{Levinson's theorem.}
-Complementarily, \emph{Levinson's theorem} relates the number of
-bound states in partial wave~$L$ to the scattering phase shift at
-zero energy: $\delta_L(0) = N_L\pi$.  If $N_L = 0$ for all
-$L \geq 1$, then $\delta_L(0) = 0$ for all $L \geq 1$: the potential
-is ``invisible'' to all non-S-wave channels.  This is a clean
-formulation of the structurelessness claim---the composite scatters
-like a point particle in all partial waves except~$L = 0$.
-
-\paragraph{Sturm comparison.}
-The \emph{Sturm comparison theorem} provides yet another perspective:
-at matched $L = 0$ binding energy, the Yukawa potential dominates the
-fermion potential at large~$r$ (slower exponential decay).  Since the
-$L \geq 1$ wave function with zero bound states has no nodes, the
-comparison on the exterior region implies
-$n_L^{(\text{fer})} \leq n_L^{(\text{Yuk})}$ for all $L \geq 1$
-(cf.~Reed--Simon~\cite{ReedSimon1978}, Vol.~IV, \S XIII.3).
-
-\paragraph{Lieb--Thirring inequality.}
-A complementary bound is provided by the \emph{Lieb--Thirring
-inequality}~\cite{Simon1976}, which constrains the \textbf{total} number of
-bound states across all partial waves:
-$N_{\text{tot}} \leq L_{0,3}\int |V|^{3/2}\,\dd^3 r$, where
-$L_{0,3} \approx 0.116$ is a universal constant.
-For the fermion potential at weak binding ($E_0 = -0.01$), this
-gives $N_{\text{tot}} \leq 1.67$, i.e., at most one bound state
-across all partial waves combined.  Since the $L = 0$ ground state
-accounts for this single state, no other bound states can exist in
-any channel.  At deeper binding ($E_0 = -20$), the bound relaxes to
-$N_{\text{tot}} \leq 3.1$, which is less constraining but still
-consistent with the Pr\"ufer result.
+by Sturm oscillation theory.
 
 \subsection{Physical interpretation}
 
-The Bargmann integral measures the ``total strength'' of the potential
-(coupling $\times$ range).  At matched binding energy, the fermion-loop
-potential achieves the same ground-state binding with less total strength
-than Yukawa, because its short-range form concentrates the wavefunction
-efficiently.  The price is that this concentrated strength cannot
-overcome the centrifugal barrier at $L \geq 1$.
+At matched binding energy the fermion-loop potential needs less total strength
+$I$ than the Yukawa potential.  Its range is short compared with $1/\kappa$, so $I$
+stays near the value at which the first level appears.  Deeper binding is reached by raising a short-range core,
+and the 2s level has to wait until the binding energy is comparable with
+$s_{\max}/M$.
 
-This has a direct phenomenological consequence, connecting to the
-experimental absence of excited leptons at the
+The cutoff marks the momentum at which the pair exchange stops being
+instantaneous, at most of order $M$ for constituents of mass $M$.  With
+$s_{\max}\sim M^2$ the onset lies at $|E|\sim1.4\,M$, beyond the nonrelativistic
+domain.  Where the present treatment applies, a composite bound by fermion-pair
+exchange alone then has one bound level per channel, and its continuum starts $|E|$
+above the ground state.  For boson exchange the onset $2.61\,m^2/M$ is nonrelativistic
+as soon as $M\gg m$, and light mediators give towers of levels.  A long-range
+attraction does the same: the gluon term $-C_F\alpha_s/r$ of
+Section~\ref{sec:susy} binds infinitely many levels at any coupling, with spacings of
+order $(C_F\alpha_s)^2M$.  The single level is therefore a property of constituents
+without such a force.
+
+This connects with the experimental absence of excited leptons at the
 LHC~\cite{CMS_excitedLep2020,BaurSpiraZerwas1990}:
 \begin{itemize}
-\item Mesons (gluon exchange): large Bargmann integral, rich
-  Regge trajectory $\to$ observed towers
-  ($\rho$, $a_1$, $a_2$, \ldots)~\cite{ChewFrautschi1961}
-\item Leptons (gluino exchange): small Bargmann integral, truncated
-  trajectory $\to$ no excited states
-  (CMS: $m_{e^*} > 5.6$~TeV, $m_{\mu^*} > 5.7$~TeV,
-  $m_{\tau^*} > 4.7$~TeV~\cite{CMS_excitedTau2024})
+\item Mesons, bound by gluons, form Regge towers
+  ($\rho$, $a_1$, $a_2$, \ldots)~\cite{ChewFrautschi1961}.
+\item No excited lepton has been seen: $m_{e^*} > 5.6$~TeV,
+  $m_{\mu^*} > 5.7$~TeV~\cite{CMS_excitedLep2020} and
+  $m_{\tau^*} > 4.7$~TeV~\cite{CMS_excitedTau2024}.
 \end{itemize}
 
-The absence of excited leptons, long viewed as an argument against
-compositeness~\cite{BrodskyDrell1980,Harari1979}, is instead a
-\emph{natural prediction} of the fermionic-exchange mechanism.
+The absence of excited leptons is commonly read as a limit on compositeness.  For
+fermion-pair exchange without a long-range force it is the expected outcome at every
+binding energy below the onset.
 
 % ====================================================================
 \section{Applications Beyond SUSY QCD}
 \label{sec:beyond}
 % ====================================================================
 
-The mechanism of form factor suppression via fermionic exchange is not
-specific to SUSY QCD.  It applies to any hidden sector containing
-scalar or pseudo-scalar particles bound by fermion exchange.  Two
-applications are particularly relevant:
+The results apply to any hidden sector whose scalar or pseudoscalar particles
+are bound by fermion-pair exchange.
 
 \paragraph{Composite dark matter.}
 In hidden-valley models~\cite{Strassler2006}, dark matter may consist
-of composite states in a confining hidden sector.  If the dark sector
-binding is mediated by fermion exchange, the resulting ``dark mesons''
-would appear point-like in direct detection experiments, evading
-form-factor-dependent bounds on dark matter--nucleon scattering.
-An, Wise, and Zhang~\cite{An2017} have shown explicitly that when a
-scalar mediator couples to Dirac fermion dark matter in a
-parity-conserving manner, annihilation is dominated by the P-wave
-channel and suppressed as~$v^2$ at low velocity---precisely the
-parity-forced centrifugal barrier mechanism of
-Section~\ref{sec:partial-wave}.  Their CMB constraint on P-wave
-annihilation demonstrates that this suppression has direct
-observational consequences.
-The truncated Regge trajectory (Section~\ref{sec:regge}) predicts
-\emph{no excited states} in the dark spectrum, which has a distinctive
-signature: hidden-valley searches at the LHC would see only a single
-ground state, with no towers of excited resonances.
+of composite states of a hidden sector.  If their binding is dominated by
+fermion-pair exchange, the resulting ``dark mesons'' are
+close to the most compact states their binding energy allows, and the form-factor
+suppression in direct detection sets in only at momentum transfers above
+$2\kappa$.
+An, Wise, and Zhang~\cite{An2017} study Dirac dark matter coupled to a scalar
+mediator in a parity-conserving theory.  Its direct annihilation proceeds in the
+P wave and is suppressed as $v^2$ at low velocity, by the parity rule of
+Section~\ref{sec:partial-wave}.  Their CMB constraint comes from capture into
+bound states, whose annihilation proceeds in the S wave.
+Without a long-range dark force the spectrum has one bound level per channel below
+the onset of Section~\ref{sec:regge}.  A hidden-valley search at the LHC would then
+see a single state where a boson-exchange model predicts a tower.
 
 \paragraph{Running coupling invariance.}
 In any confining gauge theory with fermion mediators, the strong
 coupling runs: $\alpha_s(\mu)$ depends logarithmically on the
 renormalization scale.  The threshold exponent
-$\rho \sim \delta^{3/2}$ is protected by the Wigner threshold
-law~\cite{Wigner1948}, which is kinematic and therefore RG-invariant.
-The size ratio $R_{\text{fer}}/R_{\text{Yuk}}$ at matched binding
-energy is also insensitive to the overall coupling, since both
-potentials are rescaled.  The suppression mechanism is therefore
-robust against radiative corrections to the coupling.
+$\rho \sim \delta^{3/2}$ is kinematic~\cite{Wigner1948} and does not run.  The
+size ratio $R_{\text{fer}}/R_{\text{Yuk}}$ is defined at fixed binding energy,
+which eliminates the coupling; it depends on the shapes of the potentials.
 
 % ====================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 % ====================================================================
 
-We have shown that a composite particle bound by fermionic exchange is
-significantly more compact than one bound by bosonic exchange at the
-same mass scale and binding energy.  The primary mechanism is the
-\textbf{parity-forced centrifugal barrier}: the intrinsic parity
-$(-1)^{L+1}$ of a fermion--antifermion pair forces P-wave at threshold
-for natural-parity couplings, adding a centrifugal barrier that
-suppresses the spectral function and steepens the position-space tail.
+We have computed the size of composites bound by fermion-pair exchange from
+exact solutions of the radial equation at fixed binding energy.
 
-At matched binding energy, the fermion-exchange composite has:
-\begin{itemize}
-\item Charge radius $\sim 6\times$ smaller than Yukawa
-\item Mean-square radius $\sim 34\times$ suppressed
-\item Resolution scale $\sim 6\times$ higher in momentum transfer
-\end{itemize}
+\begin{enumerate}
+\item The intrinsic parity $(-1)^{L+1}$ of the pair forces a P wave for
+couplings of positive parity.  The spectral function opens as $\delta^{3/2}$
+and the potential falls as $\ee^{-2m_fr}/r^{7/2}$.
+\item At equal reduced mass, binding energy and mediator mass the radii are ordered,
+for every cutoff:
+$R_{\text{fer}}\le R_{\text{scl}}\le R_{\text{Yuk}}(2m_f)\le R_{\text{Yuk}}(m_f)$.
+\item Every attractive central potential gives
+$\sqrt{\vev{r^2}}\ge1/(\sqrt2\,\kappa)$, $\kappa=\sqrt{2M|E|}$, and fermion
+exchange reaches this minimum when the cutoff is removed at fixed binding
+energy.  For $|E|$ between $0.01$ and $2\,m_f^2/M$ and $s_{\max}=200\,m_f^2$ its
+radius is $1.5\%$ to $19\%$ above the minimum and $0.89$ to $0.64$ times the
+Yukawa radius.
+\item Fermion-pair exchange alone gives a single bound level up to
+$|E|\simeq1.4\,s_{\max}/M$, against $2.61\,m^2/M$ for Yukawa exchange.
+\item A radius limit $r$ requires $\sqrt{M|E|}\ge\hbar c/(2r)$, which is
+$0.41$~TeV for the published muon charge radius, if the charge sits on the lighter
+constituent.  With $M=m_f$, fermion-pair exchange then needs $m_f>1.84$~TeV at
+$|E|=0.05\,m_f$ and $0.58$~TeV at $|E|=0.5\,m_f$, for any cutoff.  Reading a contact
+scale of $8$~TeV as $1/r$ raises these numbers tenfold.
+\end{enumerate}
 
-These results are obtained from one-loop perturbative spectral functions
-with a hydrogen-like trial wavefunction.  The $\sim 6\times$ suppression
-is robust under change of trial: multi-parameter wavefunctions give
-size ratios within $\sim 30\%$, and quasi-bound resonances
-trapped behind the centrifugal barrier (Section~\ref{sec:barrier}) would
-further enhance the effect.
+Among the exchanges compared, at equal mediator mass and binding energy,
+fermion-pair exchange yields the most compact composite and the least excited one.
+The absence of visible structure in the muon then becomes a statement about a binding
+scale of at least $0.4$~TeV, or $0.2$~TeV for constituents of equal mass.
 
-Furthermore, the fermion-exchange composite has a \textbf{truncated Regge
-trajectory} (Section~\ref{sec:regge}): unlike bosonic-exchange composites,
-which develop towers of excited states at strong coupling, the
-fermion-exchange potential is too short-ranged to support $L > 0$ bound
-states.  This naturally explains the absence of excited leptons.
-
-The centrifugal barrier is not merely a calculational subtlety:
-it is the QFT analog of the nuclear barrier in alpha decay, and its
-consequences for near-threshold spectral functions are protected by the
-Wigner threshold law~\cite{Wigner1948}, making them robust against
-non-perturbative corrections.  The recent observation of quasi-bound
-toponium at the LHC~\cite{ATLAS-toponium2025} and theoretical advances
-in P-wave Sommerfeld enhancement~\cite{Beneke2023,Beneke2024} confirm
-that this barrier physics is experimentally relevant and theoretically
-well-understood.
-
-For mediator masses above $\sim 3$~GeV, the composite is below current
-experimental limits on lepton compositeness ($\Lambda > 8$~TeV).
-At the electroweak scale ($m_f = 100$~GeV), the suppression is
-$\sim 800\times$ below the limit.
-
-Applied to SUSY QCD (Section~\ref{sec:susy}), our model maps onto
-squarks bound by gluino exchange.  The Majorana nature of the gluino
-does not change the threshold exponent, and the mechanism reproduces
-the sBootstrap prediction: a gluino mass $\gtrsim 5$~GeV suffices for
-the muon composite to satisfy $r_\mu/r_\pi < 0.038$.  At the current
-LHC gluino limit ($2.3$~TeV), the composite is $\sim 800\times$ below
-the experimental bound.
-
-A muon-like particle can therefore be composite (as predicted by SUSY
-compositeness transfer from the pion) while appearing completely
-structureless in scattering, provided the mediating fermion is
-sufficiently heavy.
+Three questions stay open.  A muon much lighter than this scale needs a
+relativistic treatment and a symmetry that protects its mass.  The strength and
+the cutoff of the exchange have to be derived from the box diagram of the
+underlying theory, for squarks light enough to live longer than the binding time.  A
+spin-1/2 composite also feels the tree-level exchange of a
+single fermion, whose sign and size depend on the constituents.
 
 % ====================================================================
 \appendix
@@ -1623,8 +1864,10 @@ The following analytic results are verified symbolically using SymPy
   (Leading term $\propto \beta^3$.)
 
 \item \textbf{Pseudoscalar Feynman integral:}
-  $\int_{x_-}^{x_+} [m^2 + x(1{-}x)s]\,\dd x = \beta(s+8m^2)/6$.
-  (Leading term $\propto \beta$.)
+  $\int_{x_-}^{x_+} [3x(1{-}x)s - m^2]\,\dd x = s\beta/2$.
+  (Leading term $\propto \beta$.)  In both cases the loop momentum squared in
+  the numerator contributes $2[m^2-x(1{-}x)s]$ to the absorptive part; the
+  scalar numerator is then three times the integrand of item~1.
 
 \item \textbf{Laplace transform:}
   $\int_0^\infty \delta^\alpha \ee^{-b\delta}\,\dd\delta
@@ -1634,16 +1877,23 @@ The following analytic results are verified symbolically using SymPy
   $\beta(4m^2{+}\delta) = \sqrt{\delta}/(2m)
   - \delta^{3/2}/(16m^3) + \cdots$
 
-\item \textbf{Dipole form factor:}
-  $F_1(q) = [4\alpha^2/(4\alpha^2{+}q^2)]^2$ for trial
-  $u = r\ee^{-\alpha r}$.
+\item \textbf{Trial function} $u\propto r\ee^{-\alpha r}$:
+  $F_1(q) = [4\alpha^2/(4\alpha^2{+}q^2)]^2$,
+  $\vev{r^2} = 3/\alpha^2$ (from $-6\,\dd F_1/\dd q^2$ at $q=0$ and by direct
+  integration) and
+  $\vev{\ee^{-\mu r}/4\pi r} = \alpha^3/[\pi(2\alpha+\mu)^2]$, used in
+  Proposition~\ref{prop:cutoff}.
 
-\item \textbf{Charge radius:}
-  $\vev{r^2} = 3/\alpha^2$ (from both $-6\,F_1'(0)$ and direct
-  integration).
+\item \textbf{Zero-range state} $u\propto\ee^{-\kappa r}$:
+  $F_1(q)=(2\kappa/q)\arctan(q/2\kappa)$,
+  $\vev{r^n}=n!/(2\kappa)^n$.
 
-\item \textbf{Yukawa expectation:}
-  $\vev{V_{\text{Yuk}}} = -\alpha^3/[\pi(2\alpha+\mu)^2]$.
+\item \textbf{Sum rule of Theorem~\ref{thm:radius}(c):}
+  $\tfrac12[z,[H,z]]=1/(2M)$ for $H=p^2/(2M)+V$, whose ground-state expectation
+  is $\sum_n(E_n-E)|\langle n|z|0\rangle|^2$.
+
+\item \textbf{Bargmann integral} of the Yukawa potential:
+  $I=\lambda/(2\pi m)$ for $M=1$.
 \end{enumerate}
 
 % ====================================================================
@@ -1659,45 +1909,58 @@ All numerical results are reproduced by:
 \toprule
 Script & Content \\
 \midrule
+\texttt{radial\_solver.py}
+  & Exact radial states at prescribed energy \\
+\texttt{matched\_binding.py}
+  & Numbers of Sections~\ref{sec:bound-state}--\ref{sec:regge} \\
+\texttt{exact\_size\_ratio.py}
+  & Independent Numerov solution \\
 \texttt{fermionic\_composite\_form\_factor\_check.py}
-  & Spectral exponents \& tails \\
-\texttt{is\_it\_a\_point.py}
-  & Variational bound states \\
+  & Spectral exponents and tails \\
 \texttt{sympy\_verify.py}
   & Symbolic verification \\
 \texttt{generate\_plots.py}
-  & Publication figures \\
+  & Figures \\
 \texttt{barrier\_analysis.py}
-  & Barrier physics \& alpha-decay analogy \\
-\texttt{improved\_variational.py}
-  & Multi-parameter trial robustness \\
+  & Barrier and hypothetical resonance \\
 \texttt{sommerfeld\_analysis.py}
-  & Sommerfeld correction stability \\
+  & Interaction within the pair \\
 \texttt{susy\_qcd\_connection.py}
-  & SUSY QCD \& Majorana check \\
-\texttt{fine\_grid\_variational.py}
-  & Fine-grid (1000-pt) variational \\
-\texttt{regge\_analysis.py}
-  & Regge trajectory \& excited states \\
-\texttt{regge\_proof.py}
-  & Bargmann bound proof \\
-\texttt{exact\_size\_ratio.py}
-  & Numerov exact solver \\
+  & Gluino-pair partial waves, mass scales \\
 \texttt{calogero\_phase.py}
   & Pr\"ufer-angle bound-state count \\
-\texttt{corrected\_bargmann.py}
-  & Pr\"ufer-based Bargmann integral table \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \medskip
-Requirements: Python~3.12, NumPy, SciPy, SymPy.
+\begin{sloppypar}
+The script \texttt{matched\_binding.py} stores its output in
+\texttt{results/matched-binding.json}.  Six scripts belong to the February 2026
+version and are kept as a record: \texttt{is\_it\_a\_point.py},
+\texttt{fine\_grid\_variational.py}, \texttt{improved\_variational.py},
+\texttt{regge\_analysis.py}, \texttt{regge\_proof.py} and
+\texttt{corrected\_bargmann.py}.  They use trial functions or coarser grids.
+
+Run from the repository root with \texttt{python3.12 fermion/<script>.py};
+\texttt{matched\_binding.py} comes first, because other scripts read its output.
+The scripts are deterministic.  The numbers quoted here were obtained with
+Python~3.12.15, NumPy~2.5.5, SciPy~1.18.1, SymPy~1.14.0 and Matplotlib~3.11.2.
+\end{sloppypar}
+
+\paragraph{Confidence.}
+The theorems have short proofs and were tested on 40 combinations of energy and
+cutoff.  The Yukawa and three fermion-loop radii at $E=-0.05$ come from two
+discretizations that agree to $10^{-6}$.  The
+physical numbers of Sections~\ref{sec:physical} and~\ref{sec:susy} inherit the
+assumptions of Section~\ref{sec:model}, and those that need $|E|$ comparable with
+$M$ are orders of magnitude.
 
 \begin{thebibliography}{99}
 \bibitem{PDG2024}
-  R.~L.~Workman \textit{et al.} (Particle Data Group),
-  Prog.\ Theor.\ Exp.\ Phys.\ \textbf{2024}, 083C01 (2024).
+  S.~Navas \textit{et al.} (Particle Data Group),
+  ``Review of particle physics,''
+  Phys.\ Rev.\ D \textbf{110}, 030001 (2024).
 
 \bibitem{Gamow1928}
   G.~Gamow,
@@ -1708,27 +1971,30 @@ Requirements: Python~3.12, NumPy, SciPy, SymPy.
   Phys.\ Rev.\ \textbf{73}, 1002 (1948).
 
 \bibitem{Beneke2023}
-  M.~Beneke, C.~Binder and L.~Garny,
+  C.~H.~de~Lima, A.~Tonero, A.~Vasquez and R.~Rosenfeld,
   ``P-wave Sommerfeld enhancement near threshold: a simplified approach,''
-  Eur.\ Phys.\ J.\ C \textbf{83}, 1074 (2023)
+  Eur.\ Phys.\ J.\ C \textbf{83}, 939 (2023)
   [\texttt{arXiv:2208.13309}].
 
 \bibitem{Beneke2024}
-  M.~Beneke, C.~Binder, S.~De~Ros and L.~Garny,
+  M.~Beneke, T.~Binder, L.~De~Ros and M.~Garny,
   ``Enhancement of p-wave dark matter annihilation by quasi-bound states,''
   JHEP \textbf{06}, 207 (2024)
   [\texttt{arXiv:2403.07108}].
 
 \bibitem{ATLAS-toponium2025}
   ATLAS Collaboration,
-  ``Observation of excess $t\bar{t}$ production near threshold,''
-  (2025).
+  ``Observation of a cross-section enhancement near the $t\bar t$ production
+  threshold in $\sqrt s=13$~TeV $pp$ collisions with the ATLAS detector,''
+  Rept.\ Prog.\ Phys.\ \textbf{89}, 057801 (2026)
+  [\texttt{arXiv:2601.11780}].
 
 \bibitem{SUSY-Yukawa}
-  K.~Hagiwara \textit{et al.},
-  ``Squarks and gluinos at a TeV $e^+e^-$ collider:
-  testing the identity of Yukawa and gauge couplings in SUSY-QCD,''
-  Eur.\ Phys.\ J.\ C \textbf{56}, 161 (2008).
+  A.~Brandenburg, M.~Maniatis, M.~M.~Weber and P.~M.~Zerwas,
+  ``Squarks and gluinos at a TeV $e^+e^-$ collider: testing the identity of
+  Yukawa and gauge couplings in SUSY-QCD,''
+  Eur.\ Phys.\ J.\ C \textbf{58}, 291 (2008)
+  [\texttt{arXiv:0806.3875}].
 
 \bibitem{Goldman1985}
   T.~Goldman and H.~E.~Haber,
@@ -1742,8 +2008,10 @@ Requirements: Python~3.12, NumPy, SciPy, SymPy.
 
 \bibitem{CattoGursey1985}
   S.~Catto and F.~G\"ursey,
+  ``Algebraic treatment of effective supersymmetry,''
+  Nuovo Cimento A \textbf{86}, 201 (1985);
   ``New realizations of hadronic supersymmetry,''
-  Nuovo Cimento A \textbf{86}, 201 (1985).
+  Nuovo Cimento A \textbf{99}, 685 (1988).
 
 \bibitem{BdT2015}
   S.~J.~Brodsky, G.~F.~de~T\'eramond, H.~G.~Dosch, and J.~Erlich,
@@ -1784,11 +2052,6 @@ Requirements: Python~3.12, NumPy, SciPy, SymPy.
   ``Excited-quark and -lepton production at hadron colliders,''
   Phys.\ Rev.\ D \textbf{42}, 815 (1990).
 
-\bibitem{Harari1979}
-  H.~Harari,
-  ``A schematic model of quarks and leptons,''
-  Phys.\ Lett.\ B \textbf{86}, 83 (1979).
-
 \bibitem{EichtenLanePeskin1983}
   E.~Eichten, K.~D.~Lane and M.~E.~Peskin,
   ``New tests for quark and lepton substructure,''
@@ -1810,17 +2073,12 @@ Requirements: Python~3.12, NumPy, SciPy, SymPy.
   \emph{The Laplace Transform}
   (Princeton University Press, 1941).
 
-\bibitem{Simon1976}
-  B.~Simon,
-  ``The bound state of weakly coupled Schr\"odinger operators in one
-  and two dimensions,''
-  Ann.\ Phys.\ \textbf{97}, 279 (1976).
-
 \bibitem{Bystritskiy2005}
-  T.~Bystritskiy, E.~A.~Kuraev, G.~V.~Fedotovich and F.~V.~Ignatov,
-  ``Cross sections of muon and charged pion pair production
-  in $e^+e^-$ annihilation near the threshold,''
-  Phys.\ Rev.\ D \textbf{72}, 114019 (2005).
+  Yu.~M.~Bystritskiy, E.~A.~Kuraev, G.~V.~Fedotovich and F.~V.~Ignatov,
+  ``Cross sections of muon and charged pion pair production in $e^+e^-$
+  annihilation near the threshold,''
+  Phys.\ Rev.\ D \textbf{72}, 114019 (2005)
+  [\texttt{arXiv:hep-ph/0505236}].
 
 \bibitem{An2017}
   H.~An, M.~B.~Wise and Y.~Zhang,
@@ -1832,13 +2090,14 @@ Requirements: Python~3.12, NumPy, SciPy, SymPy.
   B.~Bellazzini, F.~Riva, J.~Serra and F.~Sgarlata,
   ``The other effective fermion compositeness,''
   JHEP \textbf{11}, 020 (2017)
-  [\texttt{arXiv:1710.09652}].
+  [\texttt{arXiv:1706.03070}].
 
 \bibitem{CMS_excitedTau2024}
   CMS Collaboration,
-  ``Search for excited tau leptons in $\tau\tau\gamma$ final state
-  in $pp$ collisions at $\sqrt{s}=13$~TeV,''
-  (2024) [\texttt{arXiv:2410.21137}].
+  ``Search for excited tau leptons in the $\tau\tau\gamma$ final state in
+  proton-proton collisions at $\sqrt s=13$~TeV,''
+  JHEP \textbf{06}, 006 (2025)
+  [\texttt{arXiv:2410.21137}].
 
 \bibitem{Schwinger1961}
   J.~Schwinger,
@@ -1873,16 +2132,98 @@ Requirements: Python~3.12, NumPy, SciPy, SymPy.
   ``A large mass hierarchy from a small extra dimension,''
   Phys.\ Rev.\ Lett.\ \textbf{83}, 3370 (1999).
 
-\bibitem{Newton1982}
-  R.~G.~Newton,
-  \emph{Scattering Theory of Waves and Particles},
-  2nd ed.\ (Springer, New York, 1982), Ch.~12.
+\bibitem{BertlmannMartin1980}
+  R.~A.~Bertlmann and A.~Martin,
+  ``Inequalities on heavy quark-antiquark systems,''
+  Nucl.\ Phys.\ B \textbf{168}, 111 (1980).
 
-\bibitem{ReedSimon1978}
-  M.~Reed and B.~Simon,
-  \emph{Methods of Modern Mathematical Physics},
-  Vol.~IV: Analysis of Operators (Academic Press, New York, 1978),
-  \S~XIII.3.
+\bibitem{BGM1984}
+  B.~Baumgartner, H.~Grosse and A.~Martin,
+  ``The Laplacian of the potential and the order of energy levels,''
+  Phys.\ Lett.\ B \textbf{146}, 363 (1984);
+  ``Order of levels in potential models,''
+  Nucl.\ Phys.\ B \textbf{254}, 528 (1985).
+
+\bibitem{Bachas1986}
+  C.~Bachas,
+  ``Concavity of the quarkonium potential,''
+  Phys.\ Rev.\ D \textbf{33}, 2723 (1986).
+
+\bibitem{tHooft1980}
+  G.~'t~Hooft,
+  ``Naturalness, chiral symmetry, and spontaneous chiral symmetry breaking,''
+  NATO Adv.\ Study Inst.\ Ser.\ B \textbf{59}, 135 (1980).
+
+\bibitem{AvronHerbstSimon1981}
+  J.~E.~Avron, I.~W.~Herbst and B.~Simon,
+  ``Schr\"odinger operators with magnetic fields. III. Atoms in homogeneous
+  magnetic field,''
+  Commun.\ Math.\ Phys.\ \textbf{79}, 529 (1981).
+
+\bibitem{WangJiaWuChen2026}
+  X.-K.~Wang, H.~Jia, S.~Wu and Z.-B.~Chen,
+  ``Beyond energy bounds: comparing Schr\"odinger eigenstates,''
+  \texttt{arXiv:2610.39136} (2026).
+
+\bibitem{QuiggRosner1979}
+  C.~Quigg and J.~L.~Rosner,
+  ``Quantum mechanics with applications to quarkonium,''
+  Phys.\ Rept.\ \textbf{56}, 167 (1979).
+
+\bibitem{LassautKeriakiLombard1998}
+  M.~Lassaut, M.~Keriaki and R.~J.~Lombard,
+  ``Bertlmann--Martin inequality for a weakly bound particle,''
+  J.\ Phys.\ A \textbf{31}, 1621 (1998);
+  R.~J.~Lombard and C.~Volpe,
+  ``Size of two-body weakly bound objects: short versus long range potentials,''
+  Phys.\ Rev.\ Lett.\ \textbf{88}, 190402 (2002)
+  [\texttt{arXiv:nucl-th/0112031}].
+
+\bibitem{Brau2004}
+  F.~Brau,
+  ``Upper and lower bounds on the mean square radius and criteria for the
+  occurrence of quantum halo states,''
+  Phys.\ Rev.\ A \textbf{70}, 062112 (2004)
+  [\texttt{arXiv:quant-ph/0411014}].
+
+\bibitem{FriarMartorellSprung1997}
+  J.~L.~Friar, J.~Martorell and D.~W.~L.~Sprung,
+  Phys.\ Rev.\ A \textbf{56}, 4579 (1997)
+  [\texttt{arXiv:nucl-th/9707016}].
+
+\bibitem{L3radius2000}
+  L3 Collaboration,
+  ``Search for manifestations of new physics in fermion-pair production at LEP,''
+  Phys.\ Lett.\ B \textbf{489}, 81 (2000)
+  [\texttt{arXiv:hep-ex/0005028}].
+
+\bibitem{LEP2combination2013}
+  ALEPH, DELPHI, L3 and OPAL Collaborations and LEP Electroweak Working Group,
+  ``Electroweak measurements in electron-positron collisions at W-boson-pair
+  energies at LEP,''
+  Phys.\ Rept.\ \textbf{532}, 119 (2013)
+  [\texttt{arXiv:1302.3415}], Table~3.15.
+
+\bibitem{MuonG2_2025}
+  Muon $g-2$ Collaboration,
+  Phys.\ Rev.\ Lett.\ \textbf{135}, 101802 (2025)
+  [\texttt{arXiv:2506.03069}].
+
+\bibitem{WhitePaper2025}
+  R.~Aliberti \textit{et al.},
+  ``The anomalous magnetic moment of the muon in the Standard Model: an update,''
+  Phys.\ Rept.\ \textbf{1143}, 1 (2025)
+  [\texttt{arXiv:2505.21476}].
+
+\bibitem{DoschBdT2015}
+  H.~G.~Dosch, G.~F.~de~T\'eramond and S.~J.~Brodsky,
+  Phys.\ Rev.\ D \textbf{91}, 085016 (2015)
+  [\texttt{arXiv:1501.00959}].
+
+\bibitem{BrodskyScale2016}
+  S.~J.~Brodsky, G.~F.~de~T\'eramond, H.~G.~Dosch and C.~Lorc\'e,
+  Phys.\ Lett.\ B \textbf{759}, 171 (2016)
+  [\texttt{arXiv:1604.06746}].
 
 \end{thebibliography}
 

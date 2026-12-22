@@ -24,7 +24,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.interpolate import interp1d
 
-_trapz = getattr(np, 'trapezoid', np.trapz)
+_trapz = getattr(np, 'trapezoid', None) or np.trapz
 
 # ======================================================================
 # Potentials on a fine grid
@@ -206,9 +206,9 @@ print(f"""
     Check: N_1 = 0 whenever N_0 = 1: {check}
     (tested over {len(N1_when_N0_is_1)} coupling values in the N_0=1 range)
 
-  This is an EXACT numerical result (not a bound). It confirms the
-  Bargmann bound analysis and proves that the fermion-exchange composite
-  has a truncated Regge trajectory: only L = 0 states exist.
+  This numerical count agrees with the Bargmann bound and with the order of
+  levels of Baumgartner, Grosse and Martin (paper, Section 12): with a single
+  s-wave level, only the L = 0 state is bound.
 
   The centrifugal barrier L(L+1)/r^2 effectively blocks P-wave binding
   because the fermion-exchange potential is too short-ranged to

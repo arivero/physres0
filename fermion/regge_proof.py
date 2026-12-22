@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+Superseded (February 2026 version of the paper): see matched_binding.py for the exact
+couplings, counts and onsets.  Kept as a record.
+
 Rigorous proof that fermion-exchange composites have a truncated Regge
 trajectory, using the Bargmann--Schwinger bound.
 
@@ -14,7 +17,12 @@ Strategy:
 1. Compute the Bargmann integral analytically for Yukawa.
 2. Compute it numerically for the full spectral-integral fermion potential.
 3. At matched L=0 binding energy, compare the integrals.
-4. Show the fermion integral is smaller, proving fewer L-states.
+4. Compare the integrals.
+
+The bound is a necessary condition for binding: I < 2L+1 excludes an L-wave
+state, while I >= 2L+1 leaves open whether one exists.  The column "L allowed"
+is the largest L not excluded by Bargmann.  The onset of excited states is
+computed in matched_binding.py.
 """
 
 import sympy as sp
@@ -23,7 +31,7 @@ from scipy.integrate import quad
 from scipy.optimize import minimize_scalar, brentq
 
 # Compatibility
-_trapz = getattr(np, 'trapezoid', np.trapz)
+_trapz = getattr(np, 'trapezoid', None) or np.trapz
 
 print("=" * 70)
 print("Bargmann Bound Analysis: Truncated Regge Trajectory")
@@ -148,7 +156,7 @@ def bargmann_integral(V_grid, lam_val):
     return 2 * M_red_bargmann * lam_val * _trapz(r_grid * np.abs(V_grid), r_grid)
 
 # ── Scan over binding energies ──
-print(f"\n  {'E_target':>8}  {'lam_Y':>9}  {'lam_F':>9}  {'I_Yuk':>7}  {'I_fer':>7}  {'I_f/I_Y':>7}  {'L_max(Y)':>8}  {'L_max(f)':>8}")
+print(f"\n  {'E_target':>8}  {'lam_Y':>9}  {'lam_F':>9}  {'I_Yuk':>7}  {'I_fer':>7}  {'I_f/I_Y':>7}  {'L allowed(Y)':>12}  {'L allowed(f)':>12}")
 
 for E_target in [-0.01, -0.05, -0.1, -0.5, -1.0, -2.0, -5.0, -10.0, -20.0]:
     l_y = find_lam(V_yuk_grid, E_target)
@@ -164,11 +172,11 @@ for E_target in [-0.01, -0.05, -0.1, -0.5, -1.0, -2.0, -5.0, -10.0, -20.0]:
     # Analytical check for Yukawa: I = 2*M*lam/(4*pi*m) = lam/(2*pi*m)
     I_y_analytic = 2 * M_red_bargmann * l_y / (4 * np.pi * 1.0)
 
-    # Maximum L from Bargmann: I/(2L+1) >= 1 => L <= (I-1)/2
+    # Largest L not excluded by Bargmann: I/(2L+1) >= 1 => L <= (I-1)/2
     L_max_y = max(0, int(np.floor((I_y - 1) / 2)))
     L_max_f = max(0, int(np.floor((I_f - 1) / 2)))
 
-    print(f"  {E_target:>8.2f}  {l_y:>9.4f}  {l_f:>9.4f}  {I_y:>7.3f}  {I_f:>7.3f}  {I_f/I_y:>7.4f}  {L_max_y:>8}  {L_max_f:>8}")
+    print(f"  {E_target:>8.2f}  {l_y:>9.4f}  {l_f:>9.4f}  {I_y:>7.3f}  {I_f:>7.3f}  {I_f/I_y:>7.4f}  {L_max_y:>12}  {L_max_f:>12}")
 
 # ── Analytical verification ──
 print(f"\n  Analytical check: I_Yuk = 2*M*lam/(4*pi*m) = lam/(2*pi*m)")
