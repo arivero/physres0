@@ -98,4 +98,4 @@ So the amplitude stays finite at fixed $\varepsilon$ and passes smoothly from on
 
 ## Open
 
-The statements hold for finitely many variables. The number of variables that take part in a merger of classical paths, and the limit of many slices near a caustic, are not treated.
+The statements hold for finitely many variables. The number of variables that take part in a merger of classical paths, and the limit of many slices near a caustic, are treated in [mergers with many slices](2026-12-23-claim1-mergers-with-many-slices.md).
