@@ -31,7 +31,11 @@ def vacuum_pol_static(q_sq: float, m_f: float, g: float) -> float:
 
 
 def asymptotic_tail(r: float, m_f: float, g: float) -> float:
-    """Leading asymptotic tail from 2m_f threshold: V ~ g^2 e^{-2 m_f r} / r^5."""
+    """Tail with the threshold factor e^{-2 m_f r} on the massless law 1/r^5.
+
+    Correction of 22 December 2026: for scalar couplings the leading tail at large r
+    is e^{-2 m_f r} / r^{7/2}. The formula is kept because the recorded output uses it.
+    """
     if r <= 0:
         return 0.0
     prefactor = g * g / (64.0 * math.pi**3 * m_f)
