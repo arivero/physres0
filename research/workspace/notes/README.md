@@ -85,6 +85,8 @@ This folder stores analysis artifacts derived from source documents.
 
 ## Current Theorem Notes
 
+- [Removing the extra paths at a discrete cusp](theorems/2026-12-26-claim1-phase-fitting.md) · [Checks](../simulations/claim1_phase_fit.py)
+
 - `theorems/2026-02-08-claim1-scoped-bridge-statement.md`
 - `theorems/2026-02-08-claim1-discrete-variational-delta-lemmas.md`
 - `theorems/2026-02-08-claim1-manifold-halfdensity-convolution.md`
