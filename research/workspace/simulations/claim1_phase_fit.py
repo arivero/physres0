@@ -1,6 +1,5 @@
 """One-dimensional cusp. Run python3.12 claim1_phase_fit.py. No random input."""
 from math import pi, sqrt, sin
-from fractions import Fraction
 import numpy as np
 from scipy.optimize import brentq
 from scipy.special import gamma, jv
@@ -78,8 +77,6 @@ def fft_kernel(n,mode,eps,length=10,band=1.5):
 
 
 def check():
-    # Quartic-order phase difference in the half-trace.
-    assert Fraction(1,720)-Fraction(1,864)==Fraction(1,4320)
     for n in [8,16,32,64]:
         _, v, _ = shoot(n,'verlet',0.)
         _, fitted, c = shoot(n,'fit',0.)
